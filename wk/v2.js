@@ -75,7 +75,7 @@ var css=''+
 '#v2h .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,16,.55) 0,rgba(11,13,16,.08) 30%,rgba(11,13,16,.55) 58%,rgba(11,13,16,.96) 100%)}'+
 '#v2h .in{position:relative;z-index:2;width:100%;max-width:var(--max,1180px);margin:0 auto;padding:110px 18px calc(22px + env(safe-area-inset-bottom))}'+
 '#v2h .br{font-size:.72rem;letter-spacing:.26em;font-weight:700;color:#ffd9db}'+
-'#v2h h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.3rem,9vw,4.4rem);line-height:1.02;margin:10px 0 8px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}'+
+'#v2h h1.lg{font-size:clamp(1.65rem,6.4vw,2.7rem)}#v2h h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,8.4vw,3.8rem);line-height:1.02;margin:10px 0 8px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.45)}'+
 '#v2h .sb{font-size:1.02rem;color:#f6f2ec;opacity:.92;margin:0 0 14px}'+
 '#v2h .st{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}#v2h .st span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(17,21,26,.72);border:1px solid rgba(255,255,255,.12);font-size:.8rem;font-weight:600;color:#f6f2ec;backdrop-filter:blur(8px)}'+
 '#v2h .st i{width:8px;height:8px;border-radius:50%;background:#9aa4b0;display:inline-block}#v2h .st .ok i{background:#2fd27a;box-shadow:0 0 0 3px rgba(47,210,122,.22)}'+
@@ -124,7 +124,7 @@ function renderHero(){var d=D(),s=status(),min=Math.min.apply(null,PZ.map(functi
  var ct=focus==='book'?'<a class="v2c" href="#reserver" data-c="hero_v2_book">'+esc(d.book.toUpperCase())+'</a><a class="v2s" href="'+ORD+'" target="_blank" rel="noopener" data-c="hero_v2_order">'+esc(d.cta)+'</a>':
  focus==='event'?'<a class="v2c" href="#evenements" data-c="hero_v2_event">'+esc((L()==='it'?'SALA EVENTI':L()==='en'?'EVENT ROOM':L()==='nl'?'EVENEMENTENZAAL':'SALLE ÉVÉNEMENTS'))+'</a><a class="v2s" href="'+ORD+'" target="_blank" rel="noopener" data-c="hero_v2_order">'+esc(d.cta)+'</a>':
  '<a class="v2c" href="'+ORD+'" target="_blank" rel="noopener" data-c="hero_v2_order">🍕 '+esc(d.cta)+'</a><a class="v2s" href="#v2m" data-c="hero_v2_menu">'+esc(d.cta2)+'</a>';
- H.querySelector('.in').innerHTML='<div class="br">'+esc(d.brand)+'</div><h1>'+esc(s.msg)+'</h1><p class="sb">'+esc(d.sub)+'</p>'+
+ H.querySelector('.in').innerHTML='<div class="br">'+esc(d.brand)+'</div><h1'+(s.msg.length>36?' class="lg"':'')+'>'+esc(s.msg)+'</h1><p class="sb">'+esc(d.sub)+'</p>'+
  '<div class="st">'+(s.sTxt?'<span class="'+(s.salaOpen?'ok':'')+'"><i></i>'+esc(s.sTxt)+'</span>':'')+(s.oTxt?'<span class="'+(s.orderOpen?'ok':'')+'"><i></i>'+esc(s.oTxt)+'</span>':'')+
  '<span>🍕 '+esc(d.from)+' '+min.toFixed(2).replace('.',',')+' €</span><span>🛵 '+esc(d.dl)+'</span>'+(s.orderOpen?'<span>⏱ '+esc(d.prep.replace('{n}','20'))+'</span>':'')+'<span>'+esc(d.del.replace('{f}','3').replace('{m}','30'))+'</span></div>'+
  '<div class="ct">'+ct+'</div>'+(focus==='order'?'<a class="bk" href="#reserver" data-c="hero_v2_book">'+esc(d.book)+'</a>':'')+
