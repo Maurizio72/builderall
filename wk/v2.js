@@ -139,7 +139,7 @@ function list(){var r=PZ.filter(function(z){return (F.c==='all'||CAT[F.c](z))&&(
  if(F.c==='all'&&!F.t)r.sort(function(a,b){var ia=BEST.indexOf(a.n),ib=BEST.indexOf(b.n);ia=ia<0?99:ia;ib=ib<0?99:ib;return ia-ib;});return r;}
 function card(z){var d=D(),l=L(),bi=BEST.indexOf(z.n);return '<article class="v2k" data-pz="'+esc(z.n)+'"><div class="im">'+(bi>=0?'<span class="bs">★ '+esc(d.bs)+'</span>':'')+
  '<button type="button" class="fv'+(FAV[z.n]?' on':'')+'" data-fav="'+esc(z.n)+'" aria-label="'+esc(FAV[z.n]?d.unfav:d.fav)+'" aria-pressed="'+(FAV[z.n]?'true':'false')+'">'+(FAV[z.n]?'♥':'♡')+'</button>'+
- '<img src="'+IMG+z.id+'.png" alt="'+esc(z.n)+'" loading="lazy" decoding="async"></div><div class="bd"><h3><span>'+esc(z.n)+'</span><em>'+z.pr.toFixed(2).replace('.',',')+' €</em></h3><p>'+esc(z[l]||z.fr)+'</p>'+
+ '<img src="'+IMG+z.id+'.png" alt="'+esc(z.n)+'" loading="lazy" decoding="async"></div><div class="bd"><h3><span translate="no">'+esc(z.n)+'</span><em>'+z.pr.toFixed(2).replace('.',',')+' €</em></h3><p>'+esc(z[l]||z.fr)+'</p>'+
  '<div class="al">'+esc(d.allerg)+' · <a href="tel:'+TEL+'" data-c="tel">067 84 40 07</a></div><a class="ob" href="'+ORD+'" target="_blank" rel="noopener" data-c="order_card">'+esc(d.order)+'</a></div></article>';}
 function chips(items,cur,attr){return items.map(function(x){return '<button type="button" '+attr+'="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'" aria-pressed="'+(cur===x[0])+'">'+esc(x[1])+'</button>';}).join('');}
 function renderMenu(){var d=D(),r=list();var cs=[['all',d.all],['best','★ '+d.best]].concat(Object.keys(d.cats).map(function(k){return [k,d.cats[k]];}));if(Object.keys(FAV).length)cs.push(['fav','♥ '+d.favs]);

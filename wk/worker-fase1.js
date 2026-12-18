@@ -442,7 +442,7 @@ return `<!DOCTYPE html><html lang="${L}"><head><meta charset="utf-8"><meta name=
 .lk{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:.88rem}.lk a{text-decoration:underline;text-underline-offset:3px;color:#c9cfd6}
 footer{padding:16px 18px 28px;max-width:560px;margin:0 auto;font-size:.78rem;color:#9aa4b0}footer a{color:#c9cfd6}</style></head><body>
 <section class="h"><div class="bg"><img src="${esc(img)}" alt="${esc(title)}" fetchpriority="high" decoding="async"></div><div class="sh"></div><img class="lg" src="/img/hlogo.png?v=1" alt="ROSSO Pizza Caffè Gelato">
-<div class="in"><h1>${esc(title)}</h1><p class="sb">${esc(desc)}</p><div class="st"><span id="os"><i></i>…</span><span>🍕 ${esc(T.from)} ${price.toFixed(2).replace('.',',')} €</span><span>🛵 ${esc(T.dl)}</span></div>
+<div class="in"><h1${z?' translate="no"':''}>${esc(title)}</h1><p class="sb">${esc(desc)}</p><div class="st"><span id="os"><i></i>…</span><span>🍕 ${esc(T.from)} ${price.toFixed(2).replace('.',',')} €</span><span>🛵 ${esc(T.dl)}</span></div>
 <a class="cta" id="cta" href="${esc(goUrl)}" data-c="order_landing">🍕 ${esc(T.cta)}</a><div class="lk"><a href="/#carte" data-c="menu_landing">${esc(T.menu)}</a><a href="tel:+3267844007" data-c="tel">📞 ${esc(T.call)}</a></div></div></section>
 <footer>ROSSO Pizzeria Gourmet · ${esc(T.addr)} · Rosso Group SRL · BE1020414165 · <a href="/">${esc(T.site)}</a> · <a href="/#confidentialite">${esc(T.priv)}</a></footer>
 <script>(function(){var T=${JSON.stringify({open:T.open,next:T.next,nextd:T.nextd,tom:T.tom,days:T.days})};var ONL=[[[1090,1300]],[[730,870],[1090,1300]],[[730,870],[1090,1300]],[[730,870],[1090,1300]],[[730,870],[1090,1300]],[[730,870],[1090,1300]],[[1090,1290]]];
