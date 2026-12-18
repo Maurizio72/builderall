@@ -115,7 +115,7 @@ if(paid||/ads|paid/.test(um))document.documentElement.classList.add('v2ads');
 /* hero */
 var hero=document.getElementById('hero');var H=document.createElement('section');H.id='v2h';H.setAttribute('aria-label','ROSSO');
 H.innerHTML=PH.map(function(p,i){return '<div class="ph'+(i?'':' on')+'" data-ph="'+p.id+'"><img src="'+p.src+'" alt="" '+(i?'loading="lazy"':'fetchpriority="high"')+' decoding="async" style="object-position:'+p.pos+'"></div>';}).join('')+'<div class="sh"></div><div class="in"></div>';
-if(hero&&hero.parentNode)hero.parentNode.insertBefore(H,hero);else document.body.insertBefore(H,document.body.firstChild);
+if(hero&&hero.parentNode)hero.parentNode.insertBefore(H,hero);else document.body.insertBefore(H,document.body.firstChild);document.documentElement.classList.add('v2r');
 var M=document.createElement('section');M.id='v2m';M.className='sec';H.parentNode.insertBefore(M,H.nextSibling);
 var pf=null,ph0=Date.now(),pi=0;function phEv(){try{if(window.rEv)window.rEv('photo',PH[pi].id,Date.now()-ph0,'hero_v2');}catch(_){}}
 window.RPH=function(){return PH[pi].id;};
