@@ -31,7 +31,7 @@ if(u.pathname==='/office.js')return new Response('window.OF_V3='+((u.hostname.en
 if(u.pathname==='/a')return ofTrack(req,env,u);
 if(u.pathname==='/pizza'||u.pathname==='/pizza/')return new Response(ofLandingHtml(u),{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex','x-content-type-options':'nosniff'}});
 if(u.pathname==='/api/order/menu')return soMenu(env);if(u.pathname==='/api/order')return soCreate(req,env,u);if(u.pathname==='/api/order/st')return soStatus(env,u);
-if(u.pathname==='/go')return ofGo(req,env,u); if(u.pathname==='/recensioni'||u.pathname==='/recensioni/'||u.pathname==='/avis')return ofRevGo(req,env,u);
+if(u.pathname==='/menu'||u.pathname==='/menu/')return new Response(null,{status:302,headers:{location:u.origin+'/'+u.search+'#/menu','cache-control':'no-store'}});if(u.pathname==='/go')return ofGo(req,env,u); if(u.pathname==='/recensioni'||u.pathname==='/recensioni/'||u.pathname==='/avis')return ofRevGo(req,env,u);
 if(u.pathname==='/office/oauth/cb')return ofOAuthCb(req,env,u);
 if(u.pathname==='/hit'){if(req.method!=='POST')return new Response(null,{status:405});try{const t=await req.text();if(t.length<600&&env.AE){const o=JSON.parse(t);const S=x=>String(x==null?'':x).slice(0,60);env.AE.writeDataPoint({blobs:[S(o.c),S(o.l),S(o.t),u.hostname,S(req.cf&&req.cf.country),o.s?'app':'web'],doubles:[1],indexes:[S(o.c)]});}}catch(e){}return new Response(null,{status:204});}
 if(u.pathname==='/robots.txt')return new Response(test?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: https://rossopizzeria.be/sitemap.xml\n',{headers:{'content-type':'text/plain'}});
