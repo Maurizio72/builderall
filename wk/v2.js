@@ -105,7 +105,7 @@ var css=''+
 '.v2u{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}@media(min-width:700px){.v2u{grid-template-columns:repeat(3,1fr)}}'+
 '.v2u a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;background:#11151a;border:1px solid rgba(255,255,255,.08)}.v2u b{font-size:.98rem}.v2u small{color:#9aa4b0}.v2u i{font-style:normal;color:#ff3b44;font-weight:700;font-size:.82rem}'+
 'html.v2 .mbar{transform:none!important;display:grid!important;align-items:end;grid-template-columns:1fr 1.35fr 1fr}html.v2 .mbar .main{background:var(--red,#d7262f);color:#fff;transform:translateY(-10px);padding:12px 4px;font-size:.84rem;font-weight:800;box-shadow:0 12px 26px -8px rgba(215,38,47,.9)}'+
-'@media(min-width:901px){html.v2 .mbar{display:none!important}}@media(max-width:900px){html.v2 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}'+
+'@media(min-width:621px){html.v2 .mbar{display:none!important}}@media(max-width:620px){html.v2 body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}'+
 'html.v2.v2ads #arcade,html.v2.v2ads #rejoindre{display:none}.v2full{display:block;margin:18px auto;text-align:center;text-decoration:underline;color:#c9cfd6}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);document.documentElement.classList.add('v2');
 /* provenienza */
