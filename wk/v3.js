@@ -248,7 +248,7 @@ function buildMENU(){var l=L(),cn=CATN[l]||CATN.fr;var prs={};if(SO)SO.cat.forEa
  var P=pz.map(function(z){var c=prs[z.id];return {id:z.id,cat:'pz',name:z.n,price:Math.round((c?c.p:z.pr)*100),descr:z[l]||z.fr,kw:[z.it,z.fr,z.en,z.nl].join(' '),top:pzImg(z),diet:(' '+z.t+' ').indexOf(' veg ')>=0?'v':''};});
  if(SO)SO.cat.forEach(function(c){if(c.c==='pz'||LSI.indexOf(c.id)<0)return;P.push({id:c.id,cat:c.c,name:c.n,price:Math.round(c.p*100),descr:c.d||'',kw:c.d||'',top:LSI.indexOf(c.id)>=0?'/img/lsi'+c.id+'.png?v=1':null});});
  window.MENU={products:P,cats:['pz','ga','bi','vi','de'].filter(function(k){return P.some(function(p){return p.cat===k;});}).map(function(k){return {slug:k,name:cn[k]};})};}
-var LSI='bi1 bi2 bi3 bi4 bi5 bi6 bi7 bi8 bi9 bi10 bi11 bi12 bi13 bi14 bi15 bi16 bi20 bi23 bi24 bi25 de1 de3 de4 ga1 ga2 ga3'.split(' ');
+var LSI='bi1 bi2 bi3 bi4 bi5 bi6 bi7 bi8 bi9 bi10 bi11 bi12 bi13 bi14 bi15 bi16 bi20 bi23 bi24 bi25 de1 de3'.split(' ');
 function pzImg(z){return IMG+z.id+'.png';}
 function eur(x){return x.toFixed(2).replace('.',',');}
 window.DZM={add:function(o){if(!SO){window.open(ORD,'_blank','noopener');return;}cAdd(o.id,o.q);sThump();},count:function(){return SO?cartN():0;},panel:function(){go3('carrello');},
