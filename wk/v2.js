@@ -65,7 +65,7 @@ function status(){var n=now(),d=D(),o=CFG.override||'auto';var os=within(ONL[n.w
  r.sTxt=r.salaOpen?d.sOpen.replace('{t}',hm(ss[1])):(function(){var x=nextOpen(SALA,n.wd,n.m);return x&&x.k===0?d.sClosed.replace('{t}',hm(x.t)):'';})();
  var slot=n.m<690?'morning':n.m<870?'lunch':n.m<1050?'afternoon':'evening';var key=slot;
  if(n.m>=870){if(n.wd===4)key='fri';else if(n.wd===5)key='sat';else if(n.wd===6)key='sun';}
- var any=nextOpen(function(w){return ONL[w];},n.wd,n.m);if(!onl&&(!any||any.k>0))key='closed';if(o==='closed')key='closed';
+ var any=nextOpen(function(w){return ONL[w];},n.wd,n.m);if(!onl&&(!any||any.k>0))key='closed';if(n.m<360&&!onl)key='closed';if(o==='closed')key='closed';
  var cm=(CFG.msgs&&CFG.msgs[L()])||{};r.msg=cm[key]||d.m[key];r.key=key;return r;}
 var css=''+
 'html.v2 section.hero{display:none!important}html.v2 .scroll-hint{display:none}'+
