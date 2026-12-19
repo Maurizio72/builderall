@@ -290,8 +290,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* il tiramisù porta ai giochi */
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.rpz-fab')){e.preventDefault();e.stopPropagation();go3('sub','arcade');}},true);
 /* tastiera: nascondi la barra mentre si scrive */
-document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('#v3 input,#v3 textarea,#v3 select')){document.documentElement.classList.add('v3typing');setTimeout(function(){try{e.target.scrollIntoView({block:'center'});}catch(_){}},300);}});
-document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!(a&&a.matches&&a.matches('#v3 input,#v3 textarea,#v3 select')))document.documentElement.classList.remove('v3typing');},120);});
+document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('#v3 input:not([type=range]):not([type=checkbox]):not([type=radio]),#v3 textarea')){document.documentElement.classList.add('v3typing');setTimeout(function(){try{e.target.scrollIntoView({block:'center'});}catch(_){}},300);}});
+document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!(a&&a.matches&&a.matches('#v3 input:not([type=range]):not([type=checkbox]):not([type=radio]),#v3 textarea')))document.documentElement.classList.remove('v3typing');},120);});
 
 function all3(){renderTabs();renderHome();renderMenu();renderMore();bookStep();if(CUR==='sub'&&SUBK){var d3=D3(),t=d3.tiles.filter(function(x){return x[0]===SUBK;})[0];$3('v3sb').innerHTML=ICO.back+esc(d3.backMore);$3('v3st').textContent=t?t[1]:'';}}
 function fitTop(){var h=document.getElementById('hdr');if(h){var b=Math.round(h.getBoundingClientRect().bottom);if(b>30&&b<120)W.style.top=b+'px';}}
