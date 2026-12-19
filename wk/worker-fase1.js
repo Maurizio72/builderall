@@ -45,7 +45,8 @@ await build(env);
 if(u.pathname==='/franchising'||u.pathname==='/franchising/')return new Response(F,{headers:HD});
 {const sp=await seoPage(env,u);if(sp)return sp;}
 if(u.pathname!=='/'&&u.pathname!=='/index.html')return Response.redirect(u.origin+'/',302);
-return new Response(H.split('__ORIGIN__').join(u.origin),{headers:{...HD,'x-patches':String(NP)}});}
+let OUT=H;if(u.hostname.endsWith('workers.dev')){try{const ps=await env.SITE.get('patch_stage',{cacheTtl:30});for(const [x,y] of JSON.parse(ps||'[]')){if(OUT.split(x).length===2)OUT=OUT.replace(x,()=>y);}}catch(e){}}
+return new Response(OUT.split('__ORIGIN__').join(u.origin),{headers:{...HD,'x-patches':String(NP)}});}
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 async function seo(env){if(SEO&&Date.now()-SEOT<60000)return SEO;let t=await env.SITE.get('seo',{cacheTtl:30});if(!t){const src=await env.SITE.get('seo_src');if(src){const r=await fetch(src);if(r.ok){t=await r.text();await env.SITE.put('seo',t);}}}try{SEO=JSON.parse(t||'{"pages":{},"groups":{}}');}catch(e){SEO={pages:{},groups:{}};}SEOT=Date.now();return SEO;}
