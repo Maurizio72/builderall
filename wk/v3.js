@@ -214,6 +214,7 @@ var css3=''+
 
 var st3=document.createElement('style');st3.textContent=css3;document.head.appendChild(st3);var st4=document.createElement('style');st4.textContent=CSS_STAGE;document.head.appendChild(st4);
 document.documentElement.classList.add('v3');
+setTimeout(function(){document.documentElement.classList.add('v3ok');},2500);
 
 var main=document.getElementById('top')||document.querySelector('main');
 var SEC={};[].slice.call(main.children).forEach(function(s){if(s.tagName!=='SECTION')return;var h=s.querySelector('h2[data-i18n-html],h2[data-i18n]');var k=h?(h.getAttribute('data-i18n-html')||h.getAttribute('data-i18n')):'';
@@ -496,7 +497,7 @@ function cartN(){var n=0;for(var k in CART)if(cItem(k))n+=CART[k];return n;}
 function cartSub(){var s=0;for(var k in CART){var c=cItem(k);if(c)s+=c.p*CART[k];}return Math.round(s*100)/100;}
 function cAdd(id,d){var q=(CART[id]||0)+d;if(q<=0)delete CART[id];else CART[id]=Math.min(20,q);cSave();}
 function prodOf(id){var M=window.MENU;return M&&M.products.filter(function(x){return x.id===id;})[0];}
-function soLoad(cb){fetch('/api/order/menu',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.ok){var was=!!SO;SO=j;if(!was){renderTabs();renderMenu();}if(cb)cb();}}).catch(function(){});}
+function soLoad(cb){fetch('/api/order/menu',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.ok){var was=!!SO;SO=j;if(!was){renderTabs();renderMenu();}requestAnimationFrame(function(){document.documentElement.classList.add('v3ok');});if(cb)cb();}}).catch(function(){});}
 /* ---------- barra unica ---------- */
 var PZDISC='https://s3.eu-west-1.amazonaws.com/com.ikentoo.prod.rich-content-store/75688_b5a0023e-b11b-43c0-93d3-b98347513bfb.png';
 var ICO_TBL='<svg viewBox="0 0 24 24"><path d="M3 10h18M6 10v9M18 10v9M8 14h8"/><path d="M5 10 4 4M19 10l1-6"/></svg>',ICO_BAG='<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
