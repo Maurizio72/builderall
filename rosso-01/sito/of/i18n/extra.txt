@@ -82,3 +82,4 @@ ordini,=>commandes,
 altri=>autres
 da confermare=>à confirmer
 in corso=>en cours
+🎁 Punti richiesti=>🎁 Points demandés

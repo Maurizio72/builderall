@@ -5,7 +5,7 @@ const b=await start();const {calls,blocked,stub}=b;test.after(()=>b.stop());
 let ipn=10,ph=470000001;const J=async(path,body)=>{const r=await b.call(path,{method:body?'POST':'GET',headers:{'content-type':'application/json','cf-connecting-ip':'198.51.100.'+(ipn++)},body:body?JSON.stringify(body):undefined});return {status:r.status,j:await r.json().catch(()=>null)};};
 const PIN='246813';const O=(p,x)=>J('/api/banco/'+p,{pin:PIN,...x});
 const menu=(await J('/api/order/menu')).j;const id=n=>menu.cat.find(x=>x.n===n);
-const order=(mode,extra={})=>J('/api/order',{lang:'it',mode,pay:'cash',slot:menu.slots[2]||menu.slots[0],name:'Cliente Finto',phone:String(ph++),addr:mode==='delivery'?'Rue de la Preuve 1, 1400 Nivelles':'',note:'banco locale',email:'finto@example.test',items:[{id:id('Margherita').id,q:1},{id:id('Diavola').id,q:1},{id:id('Coca-Cola').id,q:1}],...extra});
+const order=(mode,extra={})=>J('/api/order',{lang:'it',mode,pay:'cash',slot:menu.slots[2]||menu.slots[0],name:'Cliente Finto',phone:String(ph++),addr:mode==='delivery'?'Rue de la Preuve 1, 1400 Nivelles':'',note:'banco locale',email:'finto@example.test',pts:true,items:[{id:id('Margherita').id,q:1},{id:id('Diavola').id,q:1},{id:id('Coca-Cola').id,q:1}],...extra});
 const row=async oid=>(await b.db()).prepare('SELECT * FROM site_orders WHERE id=?1').bind(oid).first();
 const rows=async()=>(await (await b.db()).prepare('SELECT id,num,status,total,email,pass FROM site_orders ORDER BY ts').all()).results;
 const last=async()=>{const r=await rows();return r[r.length-1];};
