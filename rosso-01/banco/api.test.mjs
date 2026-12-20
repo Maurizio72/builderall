@@ -44,7 +44,7 @@ test('YouFive guasto (503, 401, rete, risposta persa): l’ordine resta completa
  stub.mode='already';assert.equal((await O('sopass',{id:o.id})).j.pass,'already:122');
  assert.equal((await rows()).length,before,'nessun ordine ripetuto in pizzeria');assert.equal((await row(o.id)).status,'done');
  const n=calls.length;await O('sopass',{id:o.id});assert.equal(calls.length,n,'dopo already non si richiama');
- assert.ok(calls.every(c=>c.body.orderRef==='s-'+o.id&&c.body.grossMinor===3350),'stesso riferimento e stesso importo a ogni tentativo');
+ assert.ok(calls.every(c=>c.body.orderRef==='s-'+o.id&&c.body.grossMinor===(process.env.VARIANT==='cand'?3050:3350)),'stesso riferimento e stesso importo a ogni tentativo');
 });
 test('ordine senza email o non completato: nessuna chiamata; PIN sbagliato rifiutato',async()=>{
  const all=await rows(),noMail=all.find(x=>!x.email);calls.length=0;

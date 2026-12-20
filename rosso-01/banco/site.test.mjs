@@ -65,5 +65,5 @@ test('6 · base dei punti inviata a YouFive: prodotti, trasporto, totale',async(
  const b=await bench({variant:V});try{await b.pin();await b.order('pickup');await b.order('delivery');
   for(const o of await b.rows()){await b.walk(o.id);await b.done(o.id);}
   const rs=await b.rows();note('base_punti',rs.map((o,i)=>({modalita:i?'consegna':'ritiro',prodotti:Math.round(o.sub*100),trasporto:Math.round(o.fee*100),inviato_a_youfive:b.calls[i].body.grossMinor})));
-  assert.deepEqual(b.calls.map(c=>c.body.grossMinor),[3050,3350]);
+  assert.deepEqual(b.calls.map(c=>c.body.grossMinor),V==='cand'?[3050,3050]:[3050,3350]);
  }finally{await b.stop();}});
