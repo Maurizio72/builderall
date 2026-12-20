@@ -118,3 +118,8 @@ table.tz td:first-child{grid-column:1/-1;font-size:16px}
 .os-fun .os-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.os-fun .os-fg div{background:#0d1118;border:1px solid #2a3240;border-radius:12px;padding:10px;display:grid;gap:2px}.os-fun .os-fg span{font-size:.78rem;color:#aeb6c0}.os-fun .os-fg b{font-size:1.5rem}.os-fun .os-fg em{font-style:normal;font-size:.78rem;color:#7f8a99}
 @media(min-width:861px){.dk-bar{justify-content:center}.dk-sheet{left:max(10px,calc(50% - 380px));right:max(10px,calc(50% - 380px))}#subnav{justify-content:center}}
 .tabs{display:none!important}
+
+/* Selettore lingua dell'Office: due bottoni veri, in alto a destra, nel flusso (non copre nulla) */
+.olang{display:flex;justify-content:flex-end;gap:6px;margin:0 0 10px}.olang button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid #2a3240;background:#171c26;color:#9aa3b2;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer}.olang button.on{background:#12222e;border-color:#22d3ee;color:#fff;box-shadow:0 0 0 1px #22d3ee33,0 0 14px #22d3ee33}
+/* Schede degli ordini: su schermo stretto il testo va a capo senza essere tagliato (es. «Da confermare (0)») */
+.os-ch button{height:auto;min-height:44px;padding:5px 6px;line-height:1.15;font-size:.84rem}

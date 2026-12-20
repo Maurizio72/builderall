@@ -32,11 +32,11 @@ export async function start({variant=process.env.VARIANT||'base',port=0,secret='
   if(u.pathname==='/'||u.pathname==='/t.html'){s.writeHead(200,{'content-type':'text/html; charset=utf-8'});return s.end(html);}
   if(u.pathname==='/v3.js'){s.writeHead(200,{'content-type':'application/javascript; charset=utf-8'});return s.end(readFileSync(new URL('./'+F[variant].v,import.meta.url)));}
   const chunks=[];for await(const c of q)chunks.push(c);
-  const r=await call(u.pathname+u.search,{method:q.method,headers:{'content-type':q.headers['content-type']||'application/json','cf-connecting-ip':'203.0.113.'+(1+Math.floor(Math.random()*200))},body:['GET','HEAD'].includes(q.method)?undefined:Buffer.concat(chunks),redirect:'manual'});
+  const r=await call(u.pathname+u.search,{method:q.method,headers:{'content-type':q.headers['content-type']||'application/json','cookie':q.headers.cookie||'','cf-connecting-ip':'203.0.113.'+(1+Math.floor(Math.random()*200))},body:['GET','HEAD'].includes(q.method)?undefined:Buffer.concat(chunks),redirect:'manual'});
   const h={};r.headers.forEach((v,k)=>{if(!['content-encoding','transfer-encoding','content-length'].includes(k))h[k]=v;});
   s.writeHead(r.status,h);s.end(Buffer.from(await r.arrayBuffer()));
  }catch(e){s.writeHead(500);s.end(String(e));}});
  await new Promise(r=>server.listen(port,'127.0.0.1',r));
  return {mf,call,calls,blocked,stub,variant,server,port:server.address().port,db:()=>mf.getD1Database('DB'),kv:()=>mf.getKVNamespace('SITE'),stop:async()=>{server.close();await mf.dispose();}};
 }
-if(import.meta.url==='file://'+process.argv[1]){const b=await start({variant:process.argv[3]||'base',port:Number(process.argv[2]||8788)});console.log('banco locale ('+b.variant+') su http://127.0.0.1:'+b.port);}
+if(import.meta.url==='file://'+process.argv[1]){const b=await start({variant:process.argv[3]||'base',port:Number(process.argv[2]||8788)});await (await b.kv()).put('prize_live','1');console.log('banco locale ('+b.variant+') su http://127.0.0.1:'+b.port);}

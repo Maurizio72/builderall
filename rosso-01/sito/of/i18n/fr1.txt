@@ -1,0 +1,594 @@
+4|Ouverture
+5|Trois façons de vivre ROSSO
+6|Carte des pizzas
+7|Jeux
+8|Esprit ROSSO (salle)
+9|Mes pâtes
+10|Réservation
+11|Avis
+12|Travaillez avec nous
+13|Questions fréquentes
+14|Préparez la visite
+16|Commander
+17|Réserver
+18|Téléphone
+19|Itinéraire
+20|Carte / menu
+21|Nouveau premier écran
+22|Nouvelle sélection de pizzas
+24|Page d’accueil (ouverture)
+25|Barre inférieure
+26|Fiche pizza
+27|Liste des pizzas
+28|Carte
+31|Promotions
+32|Menu latéral
+33|Les deux PIN ne correspondent pas.
+34|Le PIN doit avoir de 6 à 10 chiffres.
+35|PIN déjà créé.
+36|Trop de tentatives, réessayez dans 15 minutes.
+38|🛎 Commandes
+40|🍰 Comptoir
+41|🧭 Parcours
+42|🍕 Produits
+43|✅ Que faire aujourd’hui
+44|📈 Publicité
+45|🎯 Attribution
+46|🗺 Comportement
+47|📅 Demande
+48|💶 Récupération
+49|📣 Campagnes
+50|🗓 Posts
+51|🧠 Directeur IA
+52|🤖 Analyse ChatGPT
+53|📄 Rapport
+54|🔌 Intégrations
+55|🔌 État
+57|Il doit être différent du PIN du comptoir.
+58|Le PIN doit avoir de 6 à 12 chiffres.
+59|PIN administrateur créé. Désormais le PIN du comptoir n’ouvre que l’onglet Comptoir.
+60|Aucune donnée sur la période.
+61|Live en cours de chargement…
+62|Chargement…
+63|⚠ Mise à jour échouée (
+64|) : j’affiche les données de 
+65|Erreur : 
+66|Mis à jour 
+67| · site : 
+68| · commandes Lightspeed : 
+69|en ligne maintenant
+70|visiteurs uniques
+71|consentement requis
+72|durée moyenne
+73|partent en 3 s
+74|visites avec clic Commander
+75|clics téléphone
+76|clics itinéraire
+77|commandes en ligne reçues
+78|commandes confirmées
+79|commandes payées en ligne
+80| à payer au retrait
+81|commandes payées
+82|mettre à jour avec le favori
+83|chiffre d’affaires en ligne
+84|ticket moyen
+85|dépense publicitaire
+86|coût par commande (estimation)
+87|Provenance
+88|Sessions · temps moyen · sorties en 3 s · terminées sur Commander
+89|Carte horaire (15 minutes)
+90|Visites
+91|Clics Commander
+92|Commandes
+93|Recette
+94|Heure retrait/livraison
+95|Heure de Bruxelles. Ce sont des données observées, pas des prévisions.
+96|Boutons cliqués
+97|Action · position · clics · sessions
+98| clics · 
+99|Où ils regardent et où ils partent
+100|% de sessions qui voient la section · temps moyen · sorties à cet endroit (dont abandons réels)
+101| · partent 
+102|Comment se termine la visite
+103|Sortie vers la commande
+104|Sortie vers WhatsApp
+105|Sortie vers le téléphone
+106|Abandon ou issue inconnue
+107| parties · 
+108|Comparaison par jour de la semaine
+109|Lundi
+110|Mardi
+111|Mercredi
+112|Jeudi
+113|Vendredi
+114|Samedi
+115|Dimanche
+116|Comparer
+117|Choisissez le jour : je compare les 8 dernières semaines.
+118|Publicité : chargement…
+119|Photos : chargement…
+120|Lun
+121|Mar
+122|Mer
+123|Jeu
+124|Ven
+125|Sam
+126|Dim
+127|partent en 3 s
+128|temps moyen
+129|Test A/B · boutons à l’ouverture
+130|Fiable à partir de 100 visites par version
+131|A · site actuel
+132|B · boutons Commander / Voir la carte
+133|Erreur
+134|Jour
+135|Sessions avec clic Commander
+136|Commandes en ligne
+137|→ Commande
+139|→ Téléphone
+140|Parcours des visites
+141|80 dernières visites de la période. Identifiant anonyme, aucune donnée personnelle. Touchez une visite pour voir la séquence.
+142|Direct / inconnu
+143|Ordinateur
+144| · page 
+145| actions · dernière section : 
+146|Aucune visite sur la période.
+147| — Arrivée depuis 
+148|Clic 
+149| → passage à Lightspeed
+150|Ouvre la fiche 
+151|Ferme 
+152|Commence 
+153|Fin de partie 
+154|Gagne un jeu (
+155|Sortie vers la commande (achat non vérifiable)
+156|Fin de visite : abandon ou issue inconnue
+157| · dernière section 
+158|Chaque pizza
+159|Vues de la fiche · temps moyen · clics Commander depuis la fiche · vendues et recette (du CSV Lightspeed
+160| : pas encore importé
+161|). Une vue n’est jamais comptée comme une vente.
+163|Vues
+164|Temps
+165|Vendues
+166|Les plus regardées
+167|Les plus vendues
+168|Meilleure recette
+169|Très regardées, peu vendues
+170|Peu vues
+171|La marge par pizza sera calculée quand vous saisirez le coût des ingrédients dans l’onglet Campagnes.
+172|Campagnes et liens suivis (UTM)
+173|Sessions · terminées sur Commander · temps moyen. Achats vérifiés : indisponibles tant que Lightspeed ne renvoie pas l’identifiant de la visite.
+174|Source
+175|Support
+176|Campagne
+177|Sessions
+178|Sur Commander
+179|Dépense
+180|Aucune visite avec UTM sur la période.
+181|Liens prêts : rossopizzeria.be/fb (post Facebook) · /ig (Instagram) · /g (Google Maps) · /qr (QR code) · /wa (WhatsApp)
+182|Nom de la campagne (identique à utm_campaign)
+183|Dépenses publicitaires (saisie manuelle)
+184|Tant que Meta Ads et Google Ads ne sont pas connectés.
+188|Flyers / presse
+189|Autre
+190|Ajouter
+191|Plateforme
+192|Montant
+193|Aucune dépense saisie.
+194|Coûts pour calculer la rentabilité
+195|Valeurs moyennes modifiables. Laissez vide si vous ne savez pas.
+196|Ingrédients (% du prix)
+197|Emballage (€ par commande)
+198|Commissions de paiement (%)
+199|Commissions de plateforme (%)
+200|Coût de livraison (€ par livraison)
+201|Autres coûts variables (%)
+202|Enregistrer les coûts
+203|Rentabilité de la période
+204|chiffre d’affaires en ligne confirmé
+205|coûts variables estimés
+206|marge de contribution
+207|publicité
+208|marge après publicité
+209|coût maximal par commande
+210|commandes pour couvrir la publicité
+211|Coûts enregistrés.
+217|Aujourd’hui · 
+218|Texte copié.
+219|Le Directeur IA lit les données… (20–60 secondes)
+220|Clé Anthropic manquante.
+221|Limite de 12 analyses atteinte pour aujourd’hui.
+222|Claude n’a pas répondu : 
+223|Base de données non connectée.
+224|Aucune analyse enregistrée aujourd’hui pour cette période. Appuyez sur « Analyser maintenant ».
+225|Analyse de 
+226|non disponible
+227|RAPPORT ROSSO OFFICE · 
+228|, EUR) · généré 
+229|Rapport copié.
+232|Comparaison : 
+233|Révoquer
+234|Aucun accès créé.
+235|Accès créé. Copiez-le maintenant, il ne sera plus affiché :
+236|Usage : GET https://rossopizzeria.be/api/report?range=d7 avec l’en-tête « Authorization: Bearer &lt;accès&gt; ». Valeurs de range : now, hour, today, yesterday, d7, d30, month, prevmonth, custom (&amp;from=AAAA-MM-JJ&amp;to=AAAA-MM-JJ). Lecture seule, sans données personnelles.
+237|Suivi du site
+242|État des intégrations
+243|Service
+244|État
+245|Dernière synchronisation
+246|Ce qu’il manque pour terminer
+247|Contrôles
+248|Aucun problème détecté.
+249|Actifs : exclusion des visites de l’administration et du personnel, filtre robots, filtre double clic (1,5 s), commandes sans doublons (code unique), lignes CSV sans doublons (empreinte unique).
+253|Quand
+254|Type
+255|Comment
+256|Lignes
+257|Fichier
+258|Aucune importation.
+259|Code de commande
+260|Type (retrait/livraison)
+261|Date/heure de commande
+262|Date/heure de retrait
+263|Frais de livraison
+264|Pourboire
+265|Référence commande/ticket
+266|Produit
+267|Quantité
+268|Total de la ligne
+269|Canal
+270|Paiement
+271|Fichier vide ou illisible.
+272|— aucune —
+273| lignes dans le fichier «
+274|». Aperçu :
+275|Importées 
+276| doublons ignorés
+277|🎁 Tiramisù gagnés avec les commandes en ligne
+278|Impossible de lire l’historique (
+279|✕ annulé
+280|✓ remis
+281|⏳ à remettre
+282|gagnés aujourd’hui
+283|gagnés au total
+284|🛵 livraison
+285|🛍 à emporter
+286|Encore aucun tiramisù gagné avec les commandes. La première commande du jour d’au moins 50 € gagne automatiquement.
+287|Annulés : 
+288| (commande refusée ou annulée, le tiramisù redevient disponible).
+289|Aujourd’hui : 
+290|Encore aucun gagnant.
+291| · gagné 
+292| · expire 
+293|✓ Remettre
+294|Aucun tiramisù à remettre pour l’instant.
+295|✅ Remis 
+296|⌛ Expiré
+297|⏳ À remettre
+298|Touchez encore pour confirmer
+299|Gagné le 
+300| · expire le 
+301|Code valide
+302|Retiré à l’instant.
+303|Déjà retiré
+304|Expiré
+305|Code inexistant.
+306|Date
+307|Code
+308|Nom
+311|Jeu
+312|Langue
+313|Clic Réserver
+314|Clic WhatsApp
+315|Clic téléphone
+316|Clic itinéraire
+317|Ouverture de la carte
+318|Favori
+319|Filtre de la carte
+320|Regarde 
+321|A regardé 
+322|Photo 
+323|Début du jeu
+324|Fin du jeu
+325|Gagne un tiramisù
+326|(60 dernières s · 
+327|Heure
+328|Visite
+329|Action
+330|Où
+331|Aucune action dans la dernière heure.
+332|📸 Quelle photo génère le plus de commandes ?
+333|(nouveau premier écran, visites en aperçu uniquement)
+334|Photo
+335|Visites qui l’ont vue
+336|Temps moyen
+337|Visites avec clic Commander
+338|⚠ Données insuffisantes : il faut au moins 200 visites par photo pour une comparaison fiable.
+339|Pas encore de données : le nouveau premier écran n’est actif qu’en aperçu.
+340|Matin (jusqu’à 11h30)
+341|Midi (11h30–14h30)
+342|Après-midi (14h30–17h30)
+343|Soir
+344|Vendredi (dès l’après-midi)
+345|Samedi (dès l’après-midi)
+346|Dimanche (dès l’après-midi)
+347|Commandes fermées
+380|Enregistré : le site l’affiche en moins d’une minute.
+381|Échouées
+382|Perdues
+383|€ perdus
+384|💶 RÉCUPÉRATION DU CHIFFRE D’AFFAIRES · 
+385| · perte 
+386|% · orange 
+387|% · rouge &gt; 
+388|commandes reçues
+389|refusées / non acceptées
+390|paiements échoués
+391|commandes récupérées
+392| certaines · 
+393|récupérations incertaines
+394|comptées comme perdues
+395|commandes potentiellement perdues
+396|chiffre d’affaires potentiellement perdu
+397|chiffre d’affaires récupéré
+398|pourcentage de perte
+399|✅ Données vérifiées · 📐 Estimations · ❓ À vérifier
+400|Vérifiées
+401| (de Lightspeed) : états des commandes, montants, modes, horaires et motifs enregistrés par Lightspeed/Adyen.
+402|Estimations
+403| : les récupérations. « Certaine » = même client (identifiant pseudonymisé) dans les 30 minutes ; « probable » = même mode + montant similaire (±15 %) + produits en commun ≥ 50 % ; « incertaine » = une seule des deux conditions (comptée comme perdue). Chaque commande réussie compte au maximum pour une récupération.
+404|À vérifier
+405| : commandes sans motif enregistré. Couverture de l’identifiant client sur les commandes échouées : 
+406| — mettez à jour avec le favori « ↻ ROSSO ordini » pour l’ajouter.
+407|Motifs des pertes
+408|Motif
+409|Qualité de la donnée
+410|✅ vérifié
+411|❓ à vérifier
+412|Carte des pertes
+413|Jour de la semaine
+414|Tranche horaire (heure de la commande)
+415|Moyen de paiement
+416|Mode
+417|Produits dans les commandes échouées
+418|Commandes échouées
+419|🧮 Simulateur
+420|Perte cible 
+421|Marge sur le chiffre d’affaires 
+422|Calcul : commandes perdues évitées × ticket moyen des commandes abouties (
+423|), projeté sur 12 mois à partir de la période choisie (
+424| jours). C’est une estimation.
+425|🔔 Alertes internes (3 dernières heures)
+426|Commande
+427|Aucune commande échouée ou en attente ces 3 dernières heures (selon la dernière mise à jour Lightspeed).
+428|Les alertes dépendent de la dernière mise à jour avec le favori « ↻ ROSSO ordini » : ce n’est pas du temps réel. Aucun message n’est envoyé aux clients.
+429|Commandes échouées (80 dernières de la période)
+430|Récupération
+431|✅ certaine
+432|🟡 probable
+433|❔ incertaine
+434|❌ perdue
+435|En ramenant la perte de 
+436| commandes en plus sur la période = 
+437| de marge. Sur 12 mois : environ 
+438|Seuil VERT sous … %
+439|Seuil ROUGE au-dessus de … %
+440|Valeurs non valides
+441|📐 estimation
+442|⬜ manquant
+443|prélèvement Meta d’aujourd’hui ; la diffusion d’aujourd’hui se verra demain
+444| commandes en ligne · salle : non disponible
+445|COMBIEN AURAIS-JE ENCAISSÉ SANS PUBLICITÉ ?
+446|fiabilité 
+447|COMBIEN AI-JE GAGNÉ EN PLUS ?
+448|marge incrémentale − dépense
+449| commandes échouées aujourd’hui
+450|💰 Publicité et recette d’aujourd’hui
+451|Détails dans l’onglet 📈 Publicité.
+452|dépense (diffusion estimée)
+453|commandes en ligne
+454|recette en ligne
+455|Calcul en cours (tout l’historique)…
+456|📈 QUE RAPPORTE LA PUBLICITÉ ?
+457| donnée enregistrée · 
+458| calcul ou estimation · 
+459| donnée non disponible
+460|Synthèse sur tout l’historique
+461|dépense Meta (prélèvements)
+462|commandes en ligne abouties
+463|commandes dues à la publicité
+464|commandes qui auraient eu lieu de toute façon
+465|marge incrémentale
+466|marge par commande 
+467|retour après la dépense
+468| La corrélation ne prouve pas une cause.
+469|2 · Relation publicité → commandes
+470|Décalage
+471|Commandes en plus par 100 €
+472|± erreur
+473|Fiabilité
+474|Corrélation brute
+475|Corrélation corrigée (saison, jour, jours fériés)
+476|même jour
+477|1 · Évolution hebdomadaire (60 dernières semaines)
+478|Dépense diffusée 
+479|Prélèvements 
+480|Payées en ligne
+481|Recette en ligne
+482|Salle
+483|Ticket
+484|Jours ouverts
+485|Heures de service*
+486|Commandes dues à la publicité 
+487|Par mois
+488|Mois
+489|* heures entre la première et la dernière commande en ligne du jour (estimation). « Jours ouverts » = jours avec au moins une commande en ligne.
+490|Par semaine
+491|Semaine du
+492|Par jour (120 derniers)
+493|Prélèvement
+494|Diffusion estimée
+495|Notes
+496|aucune commande en ligne
+497|Par jour de la semaine
+498|3 · Contrôle du gaspillage
+499|Dépense élevée, commandes sous le niveau attendu 
+500|Attendues
+501|Dépense presque nulle, commandes au-dessus du niveau attendu 
+502|Dépense les jours sans commande en ligne 
+503|Campagnes : visites du site et sorties vers la commande (achats vérifiés : 
+504| Order Anywhere ne renvoie pas la visite)
+505|Vers la commande
+506|Partent en 3 s
+507|Aucune visite issue de la publicité suivie pour l’instant : utilisez les liens /fb et /ig avec UTM dans les annonces.
+508|Tranches horaires des visites issues de la publicité
+509|Du 
+510| visites sorties vers la commande, 
+511| commandes abouties sur la même période (tous canaux). La différence inclut ceux qui ne terminent pas 
+512|5 · Simulateur d’investissement
+513|Marge par commande : 
+514| (ticket moyen 
+515|%). Scénarios = effet estimé − erreur / effet estimé / + erreur, avec rendements décroissants au-delà de la dépense habituelle.
+516|Commandes en plus pour l’équilibre
+517|Prudent
+518|Intermédiaire
+519|Optimiste
+520| : commandes · bénéfice
+521|Nom (ex. Stop trafic)
+522|7 · Expériences (14 ou 28 jours)
+523|Notez ici quand vous lancez, arrêtez ou modifiez une campagne : l’Office compare la période d’essai avec une période de contrôle de même durée (précédente ou choisie par vous). Aucune campagne n’est modifiée d’ici.
+524|Trafic
+525|Ventes
+527|Recherche Google
+528|Trafic organique
+529|contrôle à partir du
+530|➕ Enregistrer
+531|Expérience
+532|Essai
+533|Contrôle
+534|Commandes/jour essai vs contrôle
+535|Bénéfice incrémental
+536|Aucune expérience enregistrée.
+537|Vérifiez la date de début et le type.
+538|Supprimer cette expérience de la liste ? Les données de vente restent.
+539|⚠ Comparaison non homogène : la période de comparaison commence avant le début du suivi (
+540|). Les variations en pourcentage des visites ne sont pas fiables.
+541|⚠ La période demandée commence avant le début du suivi : les données du site ne couvrent que 
+542|% de la période.
+543|🧪 Qualité des données
+544|début du suivi
+545|dernier événement reçu
+546|période demandée
+547|période couverte
+548| 2 h à l’heure du dîner
+549| (peut être une absence de visites)
+550|événements sans provenance
+551|événements sans position
+552|Visites exclues des tests A/B : 
+553|🕒 Tranches horaires
+554|(heure de Bruxelles ; les commandes comptent dans la tranche où elles ont été envoyées)
+555|Tranche
+556|Commandes reçues
+557|Dépense publicitaire
+558|Coût par commande vérifié
+559|La dépense Meta n’est disponible que par jour (prélèvements), pas par heure : elle n’est pas répartie sur les tranches pour ne pas attribuer des commandes du midi à des campagnes du soir.
+560|🚪 Comment se terminent les visites
+561|Issue
+562|Achat confirmé
+563|🔘 Boutons
+564|clics Commander au total : 
+565| · visites avec au moins un clic Commander : 
+566|Bouton
+567|Clics
+568|Secondes moyennes avant le clic
+569|Identifiants actifs depuis ce soir : les données arrivent avec les prochaines visites.
+571|Variante
+572|Taux
+573|Intervalle 95 %
+574| · échantillon minimal 
+575| · fiabilité 
+576|. Aucun gagnant n’est déclaré tant que la fiabilité n’est pas au moins moyenne avec 100+ visites par variante.
+577|⚡ Vitesse réelle (RUM)
+578|médianes ; LCP/INP/CLS au 75e centile
+579|Groupe
+580|Chargement
+581|Première photo
+582|Commander visible
+583|Erreurs JS
+584|Erreurs d’images
+585|Sorties avant Commander
+586|Mesures actives depuis ce soir. Objectifs : LCP ≤ 2,5 s · INP ≤ 200 ms · CLS ≤ 0,1.
+587|🛣 Parcours
+588|Parcours
+589|Passages à Lightspeed
+590|B = rossopizzeria.be/pizza (prête, pas encore utilisée dans les campagnes) · C = rossopizzeria.be/go (mène directement à Lightspeed en comptant le passage, UTM conservés). Pour C chaque visite est déjà un passage : non comparable 1:1 avec A et B. Commandes attribuées aux parcours : N/D.
+591|Analyse en cours…
+592|✅ QUE DOIS-JE FAIRE AUJOURD’HUI ?
+593|Conseils calculés à partir des données réelles à 
+594|. Aucune campagne, aucun réglage ni aucune communication n’est modifié d’ici. Les bénéfices sont des données historiques, pas des prévisions.
+595|Priorité 
+596|Problème / constat
+597|Causes possibles
+598|Action conseillée
+599|Coût prévu
+600|Bénéfice potentiel
+601|À vérifier ensuite
+602|Carton de table
+603|Autocollant boîte
+604|Lien direct
+605|⭐ Avis Google — scans du QR
+606|Compte les personnes qui ouvrent le QR (une fois toutes les 15 minutes par personne, sans robots). Ne compte pas les avis publiés : ceux-ci se voient sur Google.
+607|Aujourd’hui
+608|Total
+609|D’où
+610|Encore aucun scan : ils arriveront quand le carton et l’autocollant seront utilisés.
+611|14 derniers jours
+612|dépense publicité
+613|coût par commande attribuée
+614|aucune commande attribuable
+615|ROAS (non attribué)
+616|marge estimée après publicité
+617| visiteurs actifs ces 5 dernières minutes
+618|dernière donnée reçue : 
+619| · mise à jour automatique · Europe/Brussels · EUR
+620|Aujourd’hui vs hier
+621|Hier vs avant-hier
+622|7 derniers jours vs 7 précédents
+623|30 derniers jours vs 30 précédents
+624|Les visites du site sont enregistrées depuis le 18/12/2026 18:00 : les comparaisons avec des périodes antérieures ne sont pas homogènes jusqu’à cette date.
+625|Vérification des connexions…
+626|🔌 CENTRE D’INTÉGRATIONS
+627| vert = automatique et données reçues · 
+628| jaune = partiel ou manuel · 
+629| rouge = absent ou erreur · 
+630| gris = en attente d’autorisation. Toutes les connexions sont en lecture seule.
+631|Dernière synchronisation réussie
+632|Prochaine mise à jour
+633|Enregistrements importés
+634|Erreurs
+635|Autorisations
+636|Coûts
+637|🔗 Connecter
+638|↻ Synchroniser maintenant
+639|⛔ Déconnecter
+640|📋 Ce que je dois autoriser
+641|Utilisez le favori ci-dessous, dans la section Lightspeed.
+642|⚙️ Références des comptes
+643|Propriété GA4
+644|Site Search Console
+645|Compte Meta Ads
+646|Client Google Ads (sans tirets)
+647|Fiche Business Profile (ID location : la pizzeria, pas la gelateria)
+648|💾 Enregistrer
+649|Adresse de retour OAuth à enregistrer dans les apps Google et Meta : 
+650|Nouveau PIN analyste (6–12 chiffres)
+651|👓 Accès analyste (lecture seule)
+652|Un PIN séparé qui voit les données et les rapports, mais ne peut rien modifier ni voir les données des clients du comptoir.
+653|Créer / changer
+654|Supprimer
+655|💾 Sauvegarde
+656|Copie quotidienne automatique des commandes, dépenses, lignes produit et des 90 derniers jours de visites (conservée 60 jours). La restauration n’ajoute que les lignes manquantes, sans rien écraser. En plus, Cloudflare D1 conserve 30 jours de « Time Travel ».
+657|💾 Sauvegarder maintenant
+658|Il faut une app Meta de type Business avec l’autorisation ads_read. Dans developers.facebook.com : Créer une app → Business → ajoutez « Facebook Login for Business » et Marketing API ; adresse de retour : 
+659|. Puis dans Cloudflare → Workers → rosso-sito → Paramètres → Variables et secrets : ajoutez META_APP_ID et META_APP_SECRET (type Secret). Enfin appuyez sur Connecter ici.

@@ -24,3 +24,10 @@ Nulla di questo ramo va in produzione senza la revisione di Codex (scheda Mauriz
 `e2e.test.mjs` richiede il server locale di YouFive (`tests/local-pg/site-pass-server.ts`, nel repository privato di YouFive: vedi scheda #638).
 
 Il banco legge `worker.js`/`v3.js` (partenza) e `worker.candidato.js`/`v3.candidato.js` (candidato) nella cartella `banco/`, e la pagina `../sito/v3/t.html`.
+
+## Office in francese (terzo commit)
+`sito/of/i18n/`: dizionario italiano → francese (`it.json` + `fr1.txt`, `fr2.txt`, `extra.txt`) e `build_fr.cjs`, che genera la versione francese
+di `office.js` e del corpo sostituendo solo i testi del dizionario (i valori inviati al server restano quelli italiani).
+Il Worker serve la versione scelta con il cookie `ol` (bottoni «Italiano / Français» in alto nell'Office).
+Prova: `node bench.mjs 8793 cand & python3 office_fr.py 8793 staff fr` (anche `admin`, e `it` per il confronto).
+Non tradotti: i testi di analisi calcolati dal server (consigli, report, Direttore AI).

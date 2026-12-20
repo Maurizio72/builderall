@@ -1,0 +1,259 @@
+660|Il faut un client OAuth Google. Dans console.cloud.google.com : créez un projet « ROSSO Office », activez Google Analytics Data API, Search Console API, Business Profile Performance API ; écran de consentement « Externe » avec vous comme utilisateur de test ; créez des identifiants « ID client OAuth – application web » avec l’URI de redirection 
+661|. Puis dans Cloudflare ajoutez GOOGLE_CLIENT_ID et GOOGLE_CLIENT_SECRET (Secrets) et appuyez sur Connecter.
+662|Même client OAuth Google que GA4 (voir GA4).
+663|Même client OAuth Google + demande d’accès aux API Business Profile (formulaire Google gratuit, réponse en quelques jours).
+664|Même client OAuth Google + developer token : dans Google Ads → Outils → Centre API demandez le token (gratuit, accès de base). Puis dans Cloudflare ajoutez GOOGLE_ADS_DEV_TOKEN (Secret).
+665|Configuration manquante : 
+666|Synchronisation en cours…
+667|Reçus 
+668| enregistrements. ✅
+669|Déconnecter ? Les données déjà importées restent.
+670|Fait
+671|Enregistré.
+672|PIN analyste actif : avec ce PIN on voit tout en lecture seule.
+673|Il doit être différent des autres PIN.
+674|Accès analyste supprimé.
+675|Tables
+676|Aucune sauvegarde pour l’instant.
+677|Restaurer les lignes manquantes de 
+678| depuis la sauvegarde du 
+679| ? Rien n’est écrasé.
+680|Ajoutées 
+681| lignes manquantes.
+682|Sauvegarde en cours…
+683|Sauvegarde faite : 
+684|🎯 De la publicité à la commande · 
+685|Le passage du site aux commandes est une comparaison, pas un lien : un clic sur Commander n’est pas un achat.
+686|Niveaux d’attribution
+687|Niveau
+688|Explication
+689|Comment obtenir une attribution certaine
+690|Ouverture classique
+691|Trois façons (retrait/livraison/salle)
+692|Carte (pizzas)
+693|L’esprit ROSSO
+694|Secrets de la pâte
+695|Questions
+696|Où nous sommes
+698|🗺 Plan du site · 
+699|Chaque bloc est une section de la page, dans l’ordre où elle apparaît. Rouge = très vue, jaune = moyenne, bleu = peu vue. Touchez un bloc pour les détails.
+700| visites · 
+701| s en moyenne · 
+702| partent ici
+703|aucun clic enregistré dans cette section
+704|Profondeur de défilement
+705|Mobile vs ordinateur
+706|durée moyenne (s)
+707|défilement moyen (%)
+708|partent en 3 s (%)
+709|vers Lightspeed (%)
+710|Pizzas les plus consultées
+711|Photos
+712|Parcours les plus fréquents
+713|Pour la comparaison des variantes A/B voir le Dashboard → Test A/B.
+714|📅 Demande (12 derniers mois de commandes en ligne)
+715|Commandes confirmées par jour et quart d’heure (10:00–22:30). Passez sur une case pour les détails.
+716|Jours
+717|Jours avec commandes
+718|Observé
+719|10 % des commandes arrivent avant 
+720|, 90 % avant 
+721|Pic maximal : 
+722| commandes en ligne dans le même quart d’heure ; quarts d’heure avec 3 commandes ou plus : 
+723|Hypothèse
+724|Début de la publicité vers 
+725|, arrêt vers 
+726|Risque de saturation de la cuisine (en ligne uniquement) : 
+727|Produits à promouvoir
+728|90 derniers j
+729|Tendance
+730|Recette 180 j
+731|Les « recherches sur Google » par heure ne sont pas disponibles : Search Console ne donne que des données quotidiennes.
+732|État des sources…
+733|Recette en salle (caisse Lightspeed) : non importée
+734|Attribution certaine commande ↔ visite : non disponible (Order Anywhere)
+735|Visiteurs uniques : il faut le consentement et GA4
+736|🤖 ANALYSE CHATGPT
+737|Données structurées et détaillées de la période choisie, sans noms, téléphones, e-mails, tokens ni données bancaires. Utilisez les boutons ci-dessous (copier, JSON, CSV, Excel) et la comparaison entre périodes. Pour l’accès direct en lecture seule : créez un token en bas de cette page et utilisez 
+739| (ou l’en-tête 
+741| ; range : today, yesterday, d7, d30, month, prevmonth, custom avec from/to AAAA-MM-JJ).
+742|État des sources
+743|Couverture de la période
+744| · suivi depuis le 
+745| · dernier événement 
+746|Informations manquantes
+748|Comptoir
+749|Publicité
+751|Données
+752|Paramètres
+753|Sections Office
+754| sur le site maintenant
+755|Voir le site
+756|Quitter
+757|Chiffres clés
+758|Pages de la section
+759|🟠 À confirmer
+760|🕒 Horaire proposé
+761|🟢 Confirmée
+762|🔵 En préparation
+763|🟣 Prête
+764|🛵 En livraison
+765|✅ Terminée
+766|🔴 Refusée
+767|🔴 Annulée
+768|✓ ACCEPTER
+769|🕒 PROPOSER UN AUTRE HORAIRE
+770|✕ REFUSER
+771|✓ Le client accepte
+772|✕ Annuler
+773|🔵 EN PRÉPARATION
+774|🟣 PRÊTE
+775|🛵 EN LIVRAISON
+776|✅ TERMINÉE
+805|⏳ Pass en cours…
+806|🎁 Points crédités : 
+807| · ✉️ e-mail au client non parti
+808|⚠️ Invitation au Pass NON partie (e-mail)
+809|🎁 Pass envoyé par e-mail (
+810| RC en attente d’inscription)
+811|🎁 Points déjà crédités : 
+812|⚠️ Pass non parti
+813| (connexion YouFive non active)
+814| (site de test : aucun envoi à YouFive)
+815|↻ Réessayer
+816|🛎 NOUVELLE COMMANDE #
+817|Livraison
+818|À emporter
+819|🛎 Nouvelle commande #
+820|notifications actives
+821|notifications bloquées par le navigateur
+822|écran toujours allumé
+823|Alertes actives : son
+824|Dès que possible
+825|TIRAMISÙ OFFERT
+826|Commande 
+828|Commande du site
+829|Reçue 
+830|Note :
+831|Ce n’est pas un ticket fiscal
+832|À encoder dans la caisse Lightspeed
+833|Le navigateur a bloqué la fenêtre d’impression : autorisez les popups pour rossopizzeria.be
+834|commandes aujourd’hui
+835|total aujourd’hui
+836|temps moyen de confirmation
+837|🔔 Activer les alertes
+838|▶ Rouvrir les commandes du site
+839|⏸ Cuisine pleine : pause commandes
+840|🖨 Impression automatique : 
+841|📱 WhatsApp réception : 
+842|Commandes du site en pause : les clients voient « commandes fermées ».
+843|Commandes ouvertes maintenant.
+844|Hors horaires : les clients peuvent seulement choisir un horaire d’aujourd’hui.
+845| Mode WhatsApp : manuel (le client appuie sur Envoyer ; les mises à jour, c’est vous qui les envoyez avec le bouton 📱).
+846|À confirmer (
+847|En cours (
+848|Clôturées (
+849|🛵 Livraison
+850|🍽 Table 
+851|🛍 À emporter
+852|Proposé 
+853|À 
+854| Livraison
+855| TIRAMISÙ OFFERT (gagné en ligne)
+856|💳 Carte (terminal) à encaisser
+857|💶 Espèces à encaisser
+858|Reçue à 
+859|📱 Prévenir le client
+860|🖨 Imprimer le ticket
+861|Aucune commande à confirmer. Quand une commande arrive du site, l’alerte sonne et elle apparaît ici.
+862|Aucune commande en cours.
+863|Aucune commande clôturée aujourd’hui.
+864|👀 Visites du site
+865|📖 Menu ouvert
+866|🍕 Produits vus
+867|🛒 Ajouts au panier
+868|➡️ Clics sur Envoyer/Commander
+869|✅ Commandes envoyées
+870|📅 Réservations
+871|↗️ Passages à Lightspeed
+872|📈 Parcours des clients sur le site
+873| personnes différentes · aujourd’hui / 7 derniers jours
+874|Mettre en pause les commandes du site ? Les clients verront « commandes fermées ».
+875|Numéro WhatsApp qui reçoit les commandes (avec préfixe, ex. 32495883938) :
+876|Numéro non valide
+877|Nouvel horaire à proposer (HH:MM) :
+878|Refuser cette commande ?
+879|Annuler cette commande ?
+880|Prévenir le client sur WhatsApp maintenant ? (WhatsApp s’ouvre avec le message prêt, c’est vous qui appuyez sur Envoyer)
+881|Horaire non valide (utilisez HH:MM)
+882|Nouveau PIN
+883|Répétez le PIN
+884|Nouveau PIN administrateur
+885|Répétez
+886|Nom (ex. ChatGPT)
+887|Créez le PIN du comptoir
+888|De 6 à 10 chiffres.
+889|Enregistrer le PIN
+890|Entrer
+891|🔐 Créez le PIN administrateur
+892|Pour séparer les droits : le PIN du comptoir (personnel) n’ouvrira que l’onglet Comptoir ; ce nouveau PIN, rien qu’à vous, ouvre tout. De 6 à 12 chiffres, différent de celui du comptoir.
+893|Créer le PIN administrateur
+894|Période
+895|Maintenant
+896|Dernière heure
+897|Hier
+898|7 derniers jours
+899|30 derniers jours
+900|Mois en cours
+901|Mois précédent
+902|Personnalisé…
+903|Comparer avec
+904|🍰 À remettre
+905|Vérifier un code à la main
+906|(seulement si nécessaire)
+907|Vérifier
+908|✓ Marquer retiré
+909|Gagnants
+911|← Aujourd’hui
+912|📋 Copier le texte
+913|⬇ Télécharger l’image
+914|Sur le téléphone : maintenez l’image appuyée et « Enregistrer l’image », puis publiez avec le texte copié.
+915|Prochains jours
+916|🧠 ROSSO – Directeur Marketing IA
+917|Répond aux 12 questions du jour et propose les actions (donnée, problème, action, priorité, fiabilité, indicateur). N’autorise jamais de dépenses ni de publications. Coût d’environ 5–10 centimes par analyse.
+918|🧠 Analyser maintenant
+919|📄 Rapport pour ChatGPT
+920|Texte structuré de la période choisie, sans noms, téléphones ni e-mails des clients.
+921|📋 Copier le rapport complet
+924|Rapport quotidien
+925|Rapport hebdomadaire
+926|Comparer des périodes
+927|🔑 Accès en lecture seule (API)
+928|Pour connecter plus tard ChatGPT ou un autre programme. Chaque accès peut être révoqué à tout moment.
+929|Créer un accès
+930|Créé
+931|Dernière utilisation
+932|🌐 SITE – PREMIER ÉCRAN (aperçu)
+933|Le nouveau premier écran n’est visible qu’en aperçu : 
+934| · pour quitter l’aperçu : 
+935|. Les clients voient encore le site actuel.
+936|État des commandes affiché 
+937|Automatique (horaires Lightspeed)
+938|Forcer « ouvert »
+939|Forcer « fermé » (ex. congés)
+940|Langue 
+941|Français
+942|Italien
+943|Anglais
+944|Néerlandais
+945|Laissez vide pour utiliser le texte par défaut (en gris).
+946|💾 Enregistrer les textes
+947|LIGHTSPEED – CONNECTER LE COMPTE
+948|L’API officielle de Lightspeed (K-Series) doit être activée par Lightspeed pour votre compte : en attendant, utilisez l’une de ces deux méthodes officielles, sans données simulées.
+949|1 · Favori « ↻ ROSSO ordini »
+950|Glissez-le une fois dans la barre de favoris de Chrome. Sur la page « Commandes » d’Order Anywhere, touchez-le : il importe les commandes visibles (code, état, type, horaires, montants), sans noms.
+952|2 · Importer un rapport officiel (CSV ou Excel)
+953|Exportez depuis Lightspeed (Rapports) et chargez le fichier : choisissez les colonnes, regardez l’aperçu, importez. Les doublons sont ignorés.
+954|Lignes produit (pizzas vendues)
+955|Importer
+956|Historique des importations
