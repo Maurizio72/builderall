@@ -298,9 +298,9 @@ if(u.pathname==='/api/banco/setanalyst'){if(role!=='admin')return PZJ({ok:false,
 if(u.pathname==='/api/banco/sotira'){if(role!=='admin')return PZJ({ok:false,reason:'forbidden'},403);await soTable(env);const tt=u.hostname.endsWith('workers.dev')?1:0;const rows=(await env.DB.prepare("SELECT id,code,num,day,ts,name,phone,mode,total,status FROM site_orders WHERE test=?1 AND prize=1 ORDER BY ts DESC LIMIT 300").bind(tt).all()).results||[];return PZJ({ok:true,today:pzDay(),max:SO_PMAX,rows});}
 if(u.pathname==='/api/banco/siteev')return soEv(env);
 if(['/api/banco/siteorders','/api/banco/siteorder','/api/banco/sopause','/api/banco/sowa','/api/banco/sopass'].includes(u.pathname)){if(role==='analyst'&&u.pathname!=='/api/banco/siteorders')return PZJ({ok:false,reason:'sola_lettura'},403);return soOffice(env,u,b);}
-if(role==='analyst'){if(u.pathname==='/api/banco/role')return PZJ({ok:true,role,needAdmin:false});if(!ofAnalystOk(u.pathname,b))return PZJ({ok:false,reason:'sola_lettura'},403);const r=await ofAdmin(u,env,ns,b,u.hostname);if(r)return r;return PZJ({ok:false,reason:'forbidden'},403);}
-if(role==='staff'&&u.pathname==='/api/banco/live'){const r=await ofAdmin(u,env,ns,b,u.hostname);if(r)return r;}
-if(u.pathname.startsWith('/api/banco/')&&!['/api/banco/verify','/api/banco/redeem','/api/banco/list'].includes(u.pathname)){if(role!=='admin')return PZJ({ok:false,reason:'forbidden'},403);const r=await ofAdmin(u,env,ns,b,u.hostname);if(r)return r;}
+if(role==='analyst'){if(u.pathname==='/api/banco/role')return PZJ({ok:true,role,needAdmin:false});if(!ofAnalystOk(u.pathname,b))return PZJ({ok:false,reason:'sola_lettura'},403);const r=await ofAdmin(u,env,ns,b,ofHost(u.hostname));if(r)return r;return PZJ({ok:false,reason:'forbidden'},403);}
+if(role==='staff'&&u.pathname==='/api/banco/live'){const r=await ofAdmin(u,env,ns,b,ofHost(u.hostname));if(r)return r;}
+if(u.pathname.startsWith('/api/banco/')&&!['/api/banco/verify','/api/banco/redeem','/api/banco/list'].includes(u.pathname)){if(role!=='admin')return PZJ({ok:false,reason:'forbidden'},403);const r=await ofAdmin(u,env,ns,b,ofHost(u.hostname));if(r)return r;}
 if(u.pathname==='/api/banco/verify'||u.pathname==='/api/banco/redeem'){const code=String(b.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^TIRA/,'');const key=ns+'code_TIRA-'+code;const t=await env.SITE.get(key);if(!t)return PZJ({ok:true,status:'none'});const r=JSON.parse(t);
  let st=r.redeemed?'used':(Date.now()>r.exp?'expired':'valid');
  if(u.pathname==='/api/banco/redeem'&&st==='valid'){r.redeemed=Date.now();await env.SITE.put(key,JSON.stringify(r),{expirationTtl:60*86400});st='redeemed_now';}
@@ -632,6 +632,8 @@ async function soState(env){let ov='auto';try{const c=JSON.parse(await env.SITE.
  return {open,slots,pause,closed:ov==='closed',nextDay};}
 const SO_LAST=30;
 function soSlots(wd,from){const out=[];for(const [a,b] of SO_ONL[wd]){let s=Math.ceil(Math.max(a,from)/15)*15;for(let t=s;t<=b-SO_LAST;t+=15)out.push(soHm(t));}return out;}
+/* L'Office aperto da office.<dominio> legge le statistiche del sito <dominio>: le visite sono registrate con il dominio del sito. */
+function ofHost(h){h=String(h||'');return h.startsWith('office.')&&h.split('.').length>2?h.slice(7):h;}
 async function soLive(env,u){try{const r=await env.DB.prepare('SELECT COUNT(*) n FROM sess WHERE host=?1 AND upd>=?2').bind(u.hostname,Date.now()-90000).first();return SOJ({ok:true,n:Math.max(1,(r&&r.n)|0)});}catch(e){return SOJ({ok:false,n:1});}}
 async function soMeteo(env){try{const c=JSON.parse(await env.SITE.get('meteo_now')||'null');if(c&&Date.now()-c.ts<20*60000)return c.w;const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),1500);const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.598&longitude=4.328&current=temperature_2m,weather_code,is_day&timezone=Europe%2FBrussels',{signal:ac.signal});clearTimeout(tm);const j=await r.json();const cu=j&&j.current;if(!cu)return c?c.w:null;const w={t:Math.round(cu.temperature_2m),c:cu.weather_code|0,d:cu.is_day?1:0};await env.SITE.put('meteo_now',JSON.stringify({ts:Date.now(),w}));return w;}catch(e){return null;}}
 // Aggiunte della pizza: elenco e prezzi letti da Lightspeed il 20/12/2026 (stessi per tutte le pizze). Il prezzo lo decide sempre il server.
