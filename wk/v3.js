@@ -322,7 +322,7 @@ for(var i=P.length-1;i>=0;i--){var q=P[i];q.l++;q.x+=q.vx+Math.sin((q.l+i)*.08)*
 x.globalCompositeOperation='source-over';}requestAnimationFrame(fr);}
 /* Ingredienti in orbita (scheda 638): la ricetta la decide l'ID della pizza, mai le parole della descrizione. Fino a tre immagini diverse; le altre entrano a turno quando un ingrediente passa dietro la pizza. Un solo ciclo per scena, fermo se la scheda è nascosta, la scena è fuori vista o si sta personalizzando. */
 /* Tre foglie di basilico attorno a ogni pizza, come decoro (Maurizio, 22/12/2026), negli spazi fra gli ingredienti. Nel pannello delle aggiunte no: lì si vede solo ciò che il cliente ha scelto. */
-var LEAF=['/img/sat11.png?v=1','/img/sat13.png?v=1','/img/sat14.png?v=1'],TL=[[.02,.262,.64,.225,-.05,.2,27,70,.9,2.1,.8],[.12,.27,.575,.285,.045,.17,-22,200,1.15,.7,.95],[-.1,.266,.655,.2,0,.185,19,310,.75,3.4,.7]];
+var LEAF=['/img/sat11.png?v=1','/img/sat13.png?v=1','/img/sat14.png?v=1'],TL=[[.02,.262,.51,.245,-.05,.2,27,70,.9,2.1,.8],[.12,.27,.47,.3,.045,.17,-22,200,1.15,.7,.95],[-.1,.266,.52,.225,0,.185,19,310,.75,3.4,.7]];
 function orbMount(hero,plate,pz,getId,getKeys){
 var box=document.createElement('div');box.className='orb';box.setAttribute('aria-hidden','true');hero.appendChild(box);
 var mq=matchMedia('(prefers-reduced-motion: reduce)'),vis=true,gone=false,paused=false,raf=0,last=null,age=0,pull=1,queue=[],items=[],geo=null,active='',TAU=6.2832;
