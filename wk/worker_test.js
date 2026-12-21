@@ -30,7 +30,7 @@ if(u.pathname==='/api/report')return ofApiReport(req,env,u);
 if(u.pathname==='/office.js')return new Response('window.OF_V3='+((u.hostname.endsWith('workers.dev')||(await env.SITE.get('office_v3_live'))==='1')?1:0)+';'+(officeFr(req)?OFFICE_JS_FR:OFFICE_JS),{headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 if(u.pathname==='/a')return ofTrack(req,env,u);
 if(u.pathname==='/pizza'||u.pathname==='/pizza/')return new Response(ofLandingHtml(u),{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex','x-content-type-options':'nosniff'}});
-if(u.pathname==='/api/live')return soLive(env,u);if(u.pathname==='/api/order/menu')return soMenu(env,u);if(u.pathname==='/api/order/quote')return soQuote(req,env,u);if(u.pathname==='/api/order')return soCreate(req,env,u);if(u.pathname==='/api/order/st')return soStatus(env,u,req);
+if(u.pathname==='/api/live')return soLive(env,u);if(u.pathname==='/api/order/menu')return soMenu(env,u);if(u.pathname==='/api/order/quote')return soQuote(req,env,u);if(u.pathname==='/api/me'||u.pathname.startsWith('/api/me/'))return soMe(req,env,u);if(u.pathname==='/api/order')return soCreate(req,env,u);if(u.pathname==='/api/order/st')return soStatus(env,u,req);
 if(u.pathname==='/menu'||u.pathname==='/menu/')return new Response(null,{status:302,headers:{location:u.origin+'/'+u.search+'#/menu','cache-control':'no-store'}});if(u.pathname==='/go')return ofGo(req,env,u); if(u.pathname==='/recensioni'||u.pathname==='/recensioni/'||u.pathname==='/avis')return ofRevGo(req,env,u);
 if(u.pathname==='/office/oauth/cb')return ofOAuthCb(req,env,u);
 if(u.pathname==='/hit'){if(req.method!=='POST')return new Response(null,{status:405});try{const t=await req.text();if(t.length<600&&env.AE){const o=JSON.parse(t);const S=x=>String(x==null?'':x).slice(0,60);env.AE.writeDataPoint({blobs:[S(o.c),S(o.l),S(o.t),u.hostname,S(req.cf&&req.cf.country),o.s?'app':'web'],doubles:[1],indexes:[S(o.c)]});}}catch(e){}return new Response(null,{status:204});}
@@ -719,3 +719,45 @@ async function soEv(env){const T=['menu_open','view_item','add_to_cart','begin_c
  for(const r of a.results||[]){const k=r.type;out.week[k]=(out.week[k]||0)+r.s;if(r.t)out.today[k]=(out.today[k]||0)+r.s;}
  const v=await env.DB.prepare("SELECT day>=?1 AS t,COUNT(*) n FROM sess WHERE day>=?2 AND host NOT LIKE '%workers.dev' GROUP BY day>=?1").bind(d0,w0).all();for(const r of v.results||[]){out.week.visit=(out.week.visit||0)+r.n;if(r.t)out.today.visit=(out.today.visit||0)+r.n;}}catch(e){return SOJ({ok:false,reason:String(e).slice(0,80)});}
  return SOJ({ok:true,...out});}
+
+/* ROSSO-03 · «il cliente torna e vede i suoi punti». Il sito genera e verifica un codice a 6 cifre (YouFive spedisce solo la mail);
+   dopo la verifica una sessione di 30 giorni (cookie HttpOnly, in D1 solo l'impronta) e il saldo letto da YouFive, sola lettura.
+   Nessun saldo sulla sola email digitata. Niente codice, email o saldo nei log. */
+let ME_READY=false;
+async function meTable(env){if(ME_READY)return;await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_login (e TEXT PRIMARY KEY,h TEXT,exp INTEGER,tries INTEGER,ts INTEGER)").run();await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_me (h TEXT PRIMARY KEY,email TEXT,ts INTEGER,exp INTEGER)").run();ME_READY=true;}
+const ME_DAYS=30,ME_CODE_MS=600000;
+function meJ(o,s,cookie){const h={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};if(cookie!==undefined)h['set-cookie']='rme='+cookie+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+(cookie?ME_DAYS*86400:0);return new Response(JSON.stringify(o),{status:s||200,headers:h});}
+function meTok(req){const m=/(?:^|;\s*)rme=([0-9a-f]{64})(?:;|$)/.exec(req.headers.get('cookie')||'');return m?m[1]:'';}
+function meHex(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function meCode(){const a=new Uint32Array(1);for(;;){crypto.getRandomValues(a);if(a[0]<4294000000)return String(a[0]%1000000).padStart(6,'0');}}
+function meSame(a,b){if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0;}
+async function meFive(env,path,body,ms){const key=env.FIVE_SITE_PASS_SECRET,pu=env.FIVE_PASS_URL||'https://five-staging-git-astra-centralization-c01-mauriziopilloni-4341.vercel.app/api/public/site-pass';if(!key)return null;
+ try{const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),ms);const r=await fetch(pu.replace(/\/site-pass$/,path),{method:'POST',signal:ac.signal,headers:{authorization:'Bearer '+key,'content-type':'application/json'},body:JSON.stringify(body)});clearTimeout(tm);if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+async function meView(env,email){const b=await meFive(env,'/site-balance',{email},4000);const base={ok:true,in:true,email};
+ if(!b||!Number.isSafeInteger(b.points)||!Number.isSafeInteger(b.pendingPoints))return Object.assign(base,{down:true});
+ return Object.assign(base,{member:b.member===true,points:b.points,eur:b.valueMinor/100,pend:b.pendingPoints,pendEur:b.pendingValueMinor/100});}
+async function soMe(req,env,u){const p=u.pathname,ip=req.headers.get('cf-connecting-ip')||'x',now=Date.now();
+ if(p==='/api/me'){if(req.method!=='GET')return meJ({ok:false},405);const t=meTok(req);if(!t)return meJ({ok:true,in:false});await meTable(env);
+  const r=await env.DB.prepare('SELECT email FROM site_me WHERE h=?1 AND exp>?2').bind(await pzSha('me'+t),now).first();if(!r)return meJ({ok:true,in:false},200,'');return meJ(await meView(env,r.email));}
+ if(req.method!=='POST')return meJ({ok:false},405);
+ const og=req.headers.get('origin');if(og&&og!==u.origin)return meJ({ok:false},403);
+ let b;try{const t=await req.text();if(t.length>400)return meJ({ok:false},413);b=JSON.parse(t);}catch(e){return meJ({ok:false},400);}if(!b||typeof b!=='object')return meJ({ok:false},400);
+ await meTable(env);
+ if(p==='/api/me/out'){const t=meTok(req);if(t)await env.DB.prepare('DELETE FROM site_me WHERE h=?1').bind(await pzSha('me'+t)).run();return meJ({ok:true,in:false},200,'');}
+ const email=String(b.email||'').trim().toLowerCase();if(email.length<6||email.length>254||!/^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/.test(email))return meJ({ok:false,reason:'email'},400);
+ const eh=await pzSha('ml'+email),secret=env.FIVE_SITE_PASS_SECRET||'';if(!secret)return meJ({ok:false,reason:'off'},503);
+ if(p==='/api/me/start'){const lang=['fr','it','en','nl','es'].includes(b.lang)?b.lang:'fr';
+  if(!await pzRate(env,'mi_',(await pzSha('mi'+ip+pzDay())).slice(0,16),8,900)||!await pzRate(env,'me_',eh.slice(0,24),3,900))return meJ({ok:false,reason:'wait'},429);
+  const code=meCode();await env.DB.prepare('INSERT INTO site_login (e,h,exp,tries,ts) VALUES (?1,?2,?3,0,?4) ON CONFLICT(e) DO UPDATE SET h=?2,exp=?3,tries=0,ts=?4').bind(eh,await pzSha('mc'+code+'|'+email+'|'+secret),now+ME_CODE_MS,now).run();
+  const sent=await meFive(env,'/site-login-code',{email,code,language:lang},8000);if(!sent||sent.sent!==true){await env.DB.prepare('DELETE FROM site_login WHERE e=?1').bind(eh).run();return meJ({ok:false,reason:'mail'},502);}
+  return meJ({ok:true,minutes:ME_CODE_MS/60000});}
+ if(p==='/api/me/verify'){const code=String(b.code||'');if(!/^\d{6}$/.test(code))return meJ({ok:false,reason:'code'},400);
+  if(!await pzRate(env,'mv_',(await pzSha('mv'+ip+pzDay())).slice(0,16),30,900))return meJ({ok:false,reason:'wait'},429);
+  const hit=await env.DB.prepare('UPDATE site_login SET tries=tries+1 WHERE e=?1 AND exp>?2 AND tries<5 RETURNING h,tries').bind(eh,now).first();
+  if(!hit)return meJ({ok:false,reason:'expired'},410);
+  if(!meSame(hit.h,await pzSha('mc'+code+'|'+email+'|'+secret)))return meJ({ok:false,reason:'code',left:5-hit.tries},401);
+  await env.DB.prepare('DELETE FROM site_login WHERE e=?1').bind(eh).run();
+  const t=meHex(32);await env.DB.prepare('INSERT INTO site_me (h,email,ts,exp) VALUES (?1,?2,?3,?4)').bind(await pzSha('me'+t),email,now,now+ME_DAYS*86400000).run();
+  await env.DB.prepare('DELETE FROM site_me WHERE exp<?1').bind(now).run();
+  return meJ(await meView(env,email),200,t);}
+ return meJ({ok:false},404);}
