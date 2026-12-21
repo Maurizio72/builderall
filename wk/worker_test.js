@@ -626,12 +626,13 @@ async function soState(env){let ov='auto';try{const c=JSON.parse(await env.SITE.
  // Orari (21/12/2026, Maurizio): pranzo 12:00-14:00 da martedì a sabato, sera 18:00-22:00 tutti i giorni, come su Google.
  // L'ordine si può fare a qualsiasi ora: si sceglie un orario di preparazione. Il primo è l'apertura (12:00 o 18:00), l'ultimo mezz'ora prima della chiusura.
  // Finiti gli orari di oggi si propongono quelli di domani, scritti con la data («22/12 18:00»).
- if(ov!=='closed'&&!pause){for(const [a,b] of sl){if(n.m>=a&&n.m<b-SO_LAST)open=true;}slots=soSlots(n.wd,n.m+SO_PREP);
+ if(ov!=='closed'&&!pause){for(const [a,b] of sl){if(n.m>=a&&n.m<b-soLast(b))open=true;}slots=soSlots(n.wd,n.m+SO_PREP);
   if(!slots.length){nextDay=pzDay(Date.now()+864e5);const lab=nextDay.slice(8,10)+'/'+nextDay.slice(5,7);slots=soSlots((n.wd+1)%7,0).map(t=>lab+' '+t);}
   if(ov==='open'&&!open){open=true;}}
  return {open,slots,pause,closed:ov==='closed',nextDay};}
-const SO_LAST=30;
-function soSlots(wd,from){const out=[];for(const [a,b] of SO_ONL[wd]){let s=Math.ceil(Math.max(a,from)/15)*15;for(let t=s;t<=b-SO_LAST;t+=15)out.push(soHm(t));}return out;}
+/* Ultimo orario prenotabile: la sera 21:45 (15 minuti prima della chiusura), a pranzo 13:30. */
+const soLast=b=>b>=1200?15:30;
+function soSlots(wd,from){const out=[];for(const [a,b] of SO_ONL[wd]){let s=Math.ceil(Math.max(a,from)/15)*15;for(let t=s;t<=b-soLast(b);t+=15)out.push(soHm(t));}return out;}
 /* L'Office aperto da office.<dominio> legge le statistiche del sito <dominio>: le visite sono registrate con il dominio del sito. */
 function ofHost(h){h=String(h||'');return h.startsWith('office.')&&h.split('.').length>2?h.slice(7):h;}
 /* Ultimo tiramisù vinto oggi, per l'avviso pubblico sul sito: solo il nome di battesimo e quanti premi restano. */
