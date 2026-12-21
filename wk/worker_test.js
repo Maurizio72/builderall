@@ -696,6 +696,8 @@ function fvBuild(m,map){const items=(Array.isArray(m&&m.items)?m.items:[]).filte
   /* Elenchi importati grezzi («#salsa pomodoro», doppi in due lingue): non si mostrano, vale l'elenco comune del locale. */
   if(!rm.some(r=>r.startsWith('#')))for(const r of rm){const k=fvN(r);let n=san.get(k);if(!n){n=[nid('n',k),'Sans '+fvCap(r),k];san.set(k,n);}s.push(n[0]);}else s.raw=1;
   itx.set(id,{x,s});cat.push({id,c,n:i.name.trim().slice(0,120),p:i.priceMinor/100,...(o&&o.d?{d:o.d}:!o&&i.description?{d:String(i.description).slice(0,400)}:{}),...(img?{img}:{}),...(!o||up?{nu:1}:{}),...(!o&&i.vegetarian?{v:1}:{})});}
+ /* Le voci già note restano nell'ordine del sito; le nuove in coda, nell'ordine di YouFive. */
+ const at=new Map(SO_CAT.map((c,i)=>[c.id,i]));cat.sort((a,b)=>(at.has(a.id)?at.get(a.id):1e4)-(at.has(b.id)?at.get(b.id):1e4));
  const top=l=>{const q=new Map();let b=null,n=0;for(const v of l){const k=JSON.stringify(v),c=(q.get(k)||0)+1;q.set(k,c);if(c>n){n=c;b=v;}}return b;},pz=cat.filter(c=>c.c==='pz').map(c=>itx.get(c.id));
  const cs=top(pz.filter(v=>!v.s.raw).map(v=>[...v.s]))||[],cx=top(pz.map(v=>v.x))||{};for(const v of pz)if(v.s.raw)v.s=[...cs];
  const inv=new Map([...ext.values()].map(e=>[e[0],e])),ins=new Map([...san.values()].map(n=>[n[0],n]));
