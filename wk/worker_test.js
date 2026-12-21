@@ -622,13 +622,22 @@ const soHm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart
 const SO_PMIN=50,SO_PMAX=3;
 async function soPrize(env,test){await soTable(env);const d=pzDay();const w=await env.DB.prepare("SELECT COUNT(*) n FROM site_orders WHERE day=?1 AND test=?2 AND prize=1 AND status NOT IN ('cancelled','refused')").bind(d,test?1:0).first();const a=await env.DB.prepare("SELECT AVG(sub) a,COUNT(*) n FROM site_orders WHERE ts>?1 AND test=?2 AND status NOT IN ('cancelled','refused')").bind(Date.now()-30*864e5,test?1:0).first();const avg=a&&a.n>=3&&a.a?Math.round(a.a*100)/100:35;return {min:SO_PMIN,left:Math.max(0,SO_PMAX-(w?w.n:0)),avg,first:!(w&&w.n>0)};}
 async function soTable(env){await env.DB.prepare("CREATE TABLE IF NOT EXISTS site_orders (id TEXT PRIMARY KEY,k TEXT,ts INTEGER,day TEXT,num INTEGER,test INTEGER,status TEXT,mode TEXT,name TEXT,phone TEXT,addr TEXT,slot TEXT,pay TEXT,note TEXT,items TEXT,sub REAL,fee REAL,total REAL,lang TEXT,src TEXT,upd INTEGER,wa INTEGER DEFAULT 0)").run();for(const c of ['code TEXT','ptime TEXT','tbl TEXT','hist TEXT','confts INTEGER','prize INTEGER','email TEXT','pass TEXT','rk TEXT','passts INTEGER','pts INTEGER','ptsts INTEGER']){try{await env.DB.prepare('ALTER TABLE site_orders ADD COLUMN '+c).run();}catch(e){}}try{await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS so_rk ON site_orders(rk,test) WHERE rk IS NOT NULL').run();}catch(e){}}
-async function soState(env){let ov='auto';try{const c=JSON.parse(await env.SITE.get('v2cfg_img')||'{}');ov=c.override||'auto';}catch(e){}const pause=(await env.SITE.get('so_pause'))==='1';const n=soNow();const sl=SO_ONL[n.wd];let open=false,slots=[],nextDay='';
+/* Tetto di comande per orario (21/12/2026, Maurizio): 2 ogni 15 minuti. Un orario pieno sparisce dall'elenco; «prima possibile» conta sull'orario in cui sarà pronto. */
+const SO_CAP=2;
+function soMinAt(ts){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(ts));const g=t=>parseInt(p.find(x=>x.type===t).value,10);return (g('hour')%24)*60+g('minute');}
+async function soFull(env,test,today,nextDay){const full=new Set();try{const cv=await env.SITE.get('so_cap'),cap=cv==null||cv===''?SO_CAP:Math.max(0,parseInt(cv,10)||0);if(!cap)return full; // 0 = nessun tetto (impostazione del locale)
+ const r=(await env.DB.prepare("SELECT day,slot,ptime,ts FROM site_orders WHERE test=?1 AND day IN (?2,?3) AND status NOT IN ('cancelled','refused') LIMIT 500").bind(test?1:0,today,nextDay||today).all()).results||[];const c=new Map();
+ for(const o of r){const s=String(o.ptime||o.slot||''),m=s.match(/(\d{1,2}):(\d\d)$/);const hm=m?m[1].padStart(2,'0')+':'+m[2]:soHm(Math.ceil((soMinAt(Number(o.ts)+SO_PREP*60000))/15)*15);const k=o.day+'|'+hm;c.set(k,(c.get(k)||0)+1);}
+ for(const [k,n] of c)if(n>=cap)full.add(k);}catch(e){}return full;}
+async function soState(env,test){let ov='auto';try{const c=JSON.parse(await env.SITE.get('v2cfg_img')||'{}');ov=c.override||'auto';}catch(e){}const pause=(await env.SITE.get('so_pause'))==='1';const n=soNow();const sl=SO_ONL[n.wd];let open=false,slots=[],nextDay='';
  // Orari (21/12/2026, Maurizio): pranzo 12:00-14:00 da martedì a sabato, sera 18:00-22:00 tutti i giorni, come su Google.
  // L'ordine si può fare a qualsiasi ora: si sceglie un orario di preparazione. Il primo è l'apertura (12:00 o 18:00), l'ultimo mezz'ora prima della chiusura.
  // Finiti gli orari di oggi si propongono quelli di domani, scritti con la data («22/12 18:00»).
- if(ov!=='closed'&&!pause){for(const [a,b] of sl){if(n.m>=a&&n.m<b-soLast(b))open=true;}slots=soSlots(n.wd,n.m+SO_PREP);
-  if(!slots.length){nextDay=pzDay(Date.now()+864e5);const lab=nextDay.slice(8,10)+'/'+nextDay.slice(5,7);slots=soSlots((n.wd+1)%7,0).map(t=>lab+' '+t);}
-  if(ov==='open'&&!open){open=true;}}
+ if(ov!=='closed'&&!pause){for(const [a,b] of sl){if(n.m>=a&&n.m<b-soLast(b))open=true;}const today=pzDay(),tom=pzDay(Date.now()+864e5),full=await soFull(env,test,today,tom);
+  const raw=soSlots(n.wd,n.m+SO_PREP);slots=raw.filter(t=>!full.has(today+'|'+t));
+  if(ov==='open'&&!open){open=true;}
+  if(open&&raw.length&&full.has(today+'|'+raw[0]))open=false; // il primo orario utile è pieno: niente «prima possibile», si sceglie un orario libero
+  if(!slots.length){nextDay=tom;const lab=nextDay.slice(8,10)+'/'+nextDay.slice(5,7);slots=soSlots((n.wd+1)%7,0).filter(t=>!full.has(tom+'|'+t)).map(t=>lab+' '+t);}}
  return {open,slots,pause,closed:ov==='closed',nextDay};}
 /* Ultimo orario prenotabile: la sera 21:45 (15 minuti prima della chiusura), a pranzo 13:30. */
 const soLast=b=>b>=1200?15:30;
@@ -646,7 +655,7 @@ function soItem(id){const a=String(id==null?'':id).split('~');if(a.length>2)retu
  if(c.c!=='pz'||!/^[en]\d{1,2}(\.[en]\d{1,2}){0,13}$/.test(a[1]))return null;const ids=a[1].split('.');if(new Set(ids).size!==ids.length)return null;
  let p=c.p;const add=[],no=[];for(const k of ids){const e=SO_EXT.find(x=>x[0]===k),n=SO_SANS.find(x=>x[0]===k);if(e){p+=e[2];add.push('+ '+e[1]);}else if(n)no.push(n[1]);else return null;}
  return {id:c.id,n:c.n,p:Math.round(p*100)/100,m:[...add,...no].join(', ')};}
-async function soMenu(env,u){const st=await soState(env);return SOJ({ok:true,prize:await soPrize(env,!!(u&&u.hostname.endsWith('workers.dev'))),meteo:await soMeteo(env),cat:SO_CAT,ext:SO_EXT.map(x=>({id:x[0],p:x[2],g:x[3]})),sans:SO_SANS.map(x=>x[0]),fee:SO_FEE,min:SO_MIN,prep:SO_PREP,open:st.open,slots:st.slots,pause:st.pause,closed:st.closed});}
+async function soMenu(env,u){const st=await soState(env,u&&u.hostname.endsWith('workers.dev')?1:0);return SOJ({ok:true,prize:await soPrize(env,!!(u&&u.hostname.endsWith('workers.dev'))),meteo:await soMeteo(env),cat:SO_CAT,ext:SO_EXT.map(x=>({id:x[0],p:x[2],g:x[3]})),sans:SO_SANS.map(x=>x[0]),fee:SO_FEE,min:SO_MIN,prep:SO_PREP,open:st.open,slots:st.slots,pause:st.pause,closed:st.closed});}
 const SO_W={fr:{gift:'TIRAMISÙ OFFERT (gagné en ligne)',h:'NOUVELLE COMMANDE',c:'Client',m:'Mode',t:'Heure souhaitée',tot:'TOTAL',ask:'Merci de confirmer ma commande et l’heure de disponibilité.',md:{pickup:'À emporter',delivery:'Livraison',table:'Sur place'},a:'Adresse',tb:'Table',p:'Paiement',pc:'espèces',pk:'carte',asap:'dès que possible',n:'Note',fee:'Livraison'},
 it:{gift:'TIRAMISÙ IN OMAGGIO (vinto online)',h:'NUOVO ORDINE',c:'Cliente',m:'Modalità',t:'Ora richiesta',tot:'TOTALE',ask:'Grazie di confermare il mio ordine e l’orario di disponibilità.',md:{pickup:'Asporto',delivery:'Consegna',table:'Al tavolo'},a:'Indirizzo',tb:'Tavolo',p:'Pagamento',pc:'contanti',pk:'carta',asap:'prima possibile',n:'Nota',fee:'Consegna'},
 en:{gift:'FREE TIRAMISÙ (won online)',h:'NEW ORDER',c:'Customer',m:'Mode',t:'Requested time',tot:'TOTAL',ask:'Please confirm my order and the ready time.',md:{pickup:'Pickup',delivery:'Delivery',table:'Dine in'},a:'Address',tb:'Table',p:'Payment',pc:'cash',pk:'card',asap:'as soon as possible',n:'Note',fee:'Delivery'},
@@ -666,7 +675,10 @@ async function soCreate(req,env,u){if(req.method!=='POST')return SOJ({ok:false},
  const items=[];let sub=0,cnt=0;for(const it of (Array.isArray(b.items)?b.items.slice(0,40):[])){const c=soItem(it.id);const q=Math.floor(Number(it.q));if(!c||!(q>=1&&q<=20))continue;cnt+=q;sub+=c.p*q;items.push({id:c.id,n:c.n,p:c.p,q,...(c.m?{m:c.m}:{})});}
  if(!items.length)return SOJ({ok:false,reason:'empty'});if(cnt>60)return SOJ({ok:false,reason:'many'});sub=Math.round(sub*100)/100;
  if(mode==='delivery'&&sub<SO_MIN)return SOJ({ok:false,reason:'min',min:SO_MIN});
- const st=await soState(env);if(st.pause||st.closed)return SOJ({ok:false,reason:'closed'});let slot=String(b.slot||'asap');if(slot==='asap'){if(!st.open)return SOJ({ok:false,reason:'closed',slots:st.slots});}else if(!st.slots.includes(slot))return SOJ({ok:false,reason:'slot',slots:st.slots});
+ const st=await soState(env,test);if(st.pause||st.closed)return SOJ({ok:false,reason:'closed'});let slot=String(b.slot||'asap');
+ // Un invio ripetuto dello stesso ordine (stesso rk) non va respinto perché l'orario si è riempito proprio con lui.
+ let seen=false;if(/^[0-9a-f]{16,40}$/.test(String(b.rk||''))){try{seen=!!(await env.DB.prepare('SELECT 1 x FROM site_orders WHERE rk=?1 AND test=?2').bind(String(b.rk),test?1:0).first());}catch(e){}}
+ if(!seen){if(slot==='asap'){if(!st.open)return SOJ({ok:false,reason:'closed',slots:st.slots});}else if(!st.slots.includes(slot))return SOJ({ok:false,reason:'slot',slots:st.slots});}
  const fee=mode==='delivery'?SO_FEE:0,total=Math.round((sub+fee)*100)/100;
  const PZ0=await soPrize(env,test);const elig=sub>=SO_PMIN&&PZ0.left>0;let win=false;if(elig&&PZ0.first){win=true;}else if(elig){const pr=Math.min(.6,Math.max(.15,.15+.3*(sub-SO_PMIN)/Math.max(PZ0.avg,20)));const rnd=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296;win=rnd<pr;}
  await soTable(env);const day=/^\d\d\/\d\d /.test(slot)&&st.nextDay?st.nextDay:pzDay();const ij=JSON.stringify(items);
@@ -723,7 +735,7 @@ async function soOffice(env,u,b){const test=u.hostname.endsWith('workers.dev')?1
  if(p==='/api/banco/sowa'){if(b.set!=null){const n=String(b.set).replace(/\D/g,'');if(n.length<8)return SOJ({ok:false,reason:'num'});await env.SITE.put('so_wa',n);}return SOJ({ok:true,wa:(await env.SITE.get('so_wa'))||SO_WA});}
  if(p==='/api/banco/sopause'){if(typeof b.set==='boolean'){if(b.set)await env.SITE.put('so_pause','1');else await env.SITE.delete('so_pause');}return SOJ({ok:true,pause:(await env.SITE.get('so_pause'))==='1'});}
  const day=pzDay();const rows=(await env.DB.prepare("SELECT id,ts,day,num,status,mode,name,phone,addr,slot,pay,note,items,sub,fee,total,lang,upd,wa,code,ptime,tbl,confts,prize,email,pass,hist,src FROM site_orders WHERE test=?1 AND (status IN ('pending','proposed','confirmed','preparing','ready','delivering','new','accepted') OR day=?2) ORDER BY ts DESC LIMIT 120").bind(test,day).all()).results||[];
- const st=await soState(env);return SOJ({ok:true,now:Date.now(),day,pmax:SO_PMAX,rows,pause:st.pause,open:st.open,wa:(await env.SITE.get('so_wa'))||SO_WA});}
+ const st=await soState(env,test);return SOJ({ok:true,now:Date.now(),day,pmax:SO_PMAX,rows,pause:st.pause,open:st.open,wa:(await env.SITE.get('so_wa'))||SO_WA});}
 
 /* ===== Percorso clienti (eventi sito) ===== */
 async function soEv(env){const T=['menu_open','view_item','add_to_cart','begin_checkout','booking','lightspeed','purchase'];const out={today:{},week:{}};const d0=pzDay();const w0=pzDay(Date.now()-6*864e5);
