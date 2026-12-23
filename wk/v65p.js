@@ -267,7 +267,7 @@ function camRank(p){var l=p.cat==='bi'?CAM.bev:CAM.star[p.cat]?[CAM.star[p.cat]]
 function camSort(P){var o=P.map(function(p,i){return [p,i];}).sort(function(a,b){return a[0].cat===b[0].cat?camRank(a[0])-camRank(b[0])||a[1]-b[1]:a[1]-b[1];}),q={};o.forEach(function(x){(q[x[0].cat]=q[x[0].cat]||[]).push(x[0]);});for(var i=0;i<P.length;i++)P[i]=q[P[i].cat].shift();}
 function camHas(k){return !!(window.MENU&&MENU.products.some(function(p){return p.cat===k;}));}
 /* Che cosa ha già preso: carrello + ordini inviati e non rifiutati. */
-function camTook(){var t={},at=0,by={};SO.cat.forEach(function(c){by[c.n]=camCat(c);});var add=function(k){t[k]=1;};
+function camTook(){var t={},at=0,by={};SO.cat.forEach(function(c){by[c.n]=camCat(c);if(c.b)by[c.b]=camCat(c);});var add=function(k){t[k]=1;};
  for(var id in CART){var c=cItem(id);if(c)add(camCat(c));}
  ((TM&&TM.orders)||[]).forEach(function(o){if(o.status==='rejected')return;var food=false;(o.lines||[]).forEach(function(l){var k=by[l.name];if(!k)return;add(k);if(k==='pz'||k==='ga')food=true;});if(food)at=Math.max(at,Date.parse(o.createdAt)||0);});
  t.food=!!(t.pz||t.ga);t.at=at;return t;}
