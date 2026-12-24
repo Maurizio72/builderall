@@ -1121,7 +1121,7 @@ const dmMax=(c,goods)=>c&&goods>=DM_MIN?Math.min(c.p,Math.floor(goods/2)):0;
 /* L'ordine finto sta tutto nel suo codice: niente database. */
 const dmPack=o=>'d'+btoa(JSON.stringify(o)).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_'),dmOpen=t=>{try{return JSON.parse(atob(String(t).slice(1).replace(/-/g,'+').replace(/_/g,'/')));}catch(e){return null;}};
 const DM_ST=[[0,'pending'],[8,'confirmed'],[18,'preparing'],[28,'ready'],[38,'delivering'],[50,'done']];
-const DM_TAG='<style>#dmtag{position:fixed;left:8px;top:calc(56px + env(safe-area-inset-top));z-index:190;padding:6px 10px;border-radius:12px;background:#4c1d95;border:1px solid #a78bfa;color:#fff;font:700 12px/1.25 Inter,sans-serif;pointer-events:none;box-shadow:0 0 16px rgba(167,139,250,.5)}#v3cart .v3b.wa,#v3cart .v3b.wa+small{display:none!important}html.v3 body #v3me~#dmtag,#dmtag{max-width:62vw}</style><div id="dmtag">🧪 PROVA · codice '+DM_CODE+'</div>';
+const DM_TAG='<style>#dmtag{position:fixed;right:0;top:34%;writing-mode:vertical-rl;z-index:320;padding:10px 4px;border-radius:10px 0 0 10px;background:#4c1d95;border:1px solid #a78bfa;color:#fff;font:700 12px/1.25 Inter,sans-serif;pointer-events:none;box-shadow:0 0 16px rgba(167,139,250,.5)}#v3cart .v3b.wa,#v3cart .v3b.wa+small{display:none!important}</style><div id="dmtag">🧪 PROVA · codice '+DM_CODE+'</div>';
 async function prova(req,env,ctx){const u=new URL(req.url),p=u.pathname;
  const own=p==='/api/me'||p.startsWith('/api/me/')||p==='/api/order'||p==='/api/order/st'||p==='/api/order/find'||p==='/api/order/quote'||p==='/api/order/gift';
  if(own){const c=dmGet(req);let b={};if(req.method==='POST')try{b=JSON.parse((await req.text()).slice(0,16000))||{};}catch(e){return DM_J({ok:false},400);}await fvLoad(env,true,ctx);
@@ -1140,6 +1140,8 @@ async function prova(req,env,ctx){const u=new URL(req.url),p=u.pathname;
    const items=b.items.map(i=>{const x=soItem(i.id);return {id:String(i.id),n:x.n,q:Math.floor(Number(i.q)),p:x.p,...(x.m?{m:x.m}:{})};});
    return DM_J({ok:true,id,k:'prova',num:1,code,total,fee,used:use,mode,slot:String(b.slot||'asap').slice(0,14),items,pts:b.pts===true,again:false,prize:{elig:false,left:0,win:false,gift:false},wa:'#/carrello'},200,c?{e:c.e,p:c.p-use}:undefined);}
   return DM_J({ok:false},404);}
+ // telefono che ricorda ancora il QR di un tavolo: «nessun tavolo», così la pagina torna da sola a consegna e asporto
+ if(p==='/api/table')return DM_J({ok:false,reason:'none'});
  // il resto del sito si guarda soltanto: ogni invio verso il negozio, l'Office, i tavoli o i premi è spento
  if(req.method!=='GET'&&req.method!=='HEAD')return p==='/hit'||p==='/a'?new Response(null,{status:204}):DM_J({ok:false,reason:'prova'},403);
  if(p.startsWith('/t/')||p.startsWith('/office')||p==='/banco'||p==='/stop')return new Response('Sito di prova: questa pagina è spenta.',{status:403,headers:{'content-type':'text/plain; charset=utf-8'}});
