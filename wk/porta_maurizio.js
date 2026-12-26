@@ -221,6 +221,18 @@ var css3=''+
 
 var st3=document.createElement('style');st3.textContent=css3;document.head.appendChild(st3);var st4=document.createElement('style');st4.textContent=CSS_STAGE;document.head.appendChild(st4);
 document.documentElement.classList.add('v3');
+/* Il browser interno di Facebook e Instagram (Android) ingrandisce tutti i caratteri secondo le impostazioni del telefono e taglia nomi e prezzi; Chrome non lo fa.
+   Si misura l'ingrandimento vero e lo si toglie, così il sito è identico nei due posti. */
+(function(){if(!/Android/i.test(navigator.userAgent)||!/FBAN|FBAV|FB_IAB|MetaIAB|Instagram|Messenger|; wv\)/i.test(navigator.userAgent))return;try{
+ var H=document.documentElement,X=document.createElement('canvas').getContext('2d'),T='MMMMMMMMMMMMMMMMMMMM';
+ function k(size,px){var s=document.createElement('span');s.textContent=T;s.style.cssText='position:absolute;left:0;top:-999px;white-space:nowrap;letter-spacing:0;font:400 '+size+' sans-serif';document.body.appendChild(s);var w=s.getBoundingClientRect().width;s.remove();X.font='400 '+px+'px sans-serif';return w/X.measureText(T).width;}
+ function ok(v){return v>.95&&v<1.05;}
+ var a=k('40px',40);if(ok(a))return;var tries=['100%',(100/a).toFixed(2)+'%'];for(var i=0;i<tries.length;i++){H.style.setProperty('-webkit-text-size-adjust',tries[i]);H.style.setProperty('text-size-adjust',tries[i]);if(ok(k('40px',40))&&ok(k('1rem',16)))return;}
+ H.style.removeProperty('-webkit-text-size-adjust');H.style.removeProperty('text-size-adjust');var b=k('1rem',16);
+ function fix(s){var v=s.fontSize,m;if(!v&&(m=/(clamp\([^)]*\)|[\d.]+(?:px|rem))(?=[\s\/])/.exec(s.getPropertyValue('font'))))v=m[1];if(!v||/^(inherit|initial|unset|[\d.]+(em|%))$/.test(v)||/var\(/.test(v))return;s.setProperty('font-size','calc(('+v+') / '+(/rem/.test(v)?b:a).toFixed(4)+')',s.getPropertyPriority('font-size'));}
+ function walk(rs){for(var i=0;i<rs.length;i++){if(rs[i].style)fix(rs[i].style);if(rs[i].cssRules)walk(rs[i].cssRules);}}
+ [].forEach.call(document.styleSheets,function(s){try{walk(s.cssRules);}catch(_){}});var u=document.createElement('style');u.textContent=':where(body){font-size:calc(16px / '+a.toFixed(4)+')}:where(button,input,select,textarea){font-size:calc(13.333px / '+a.toFixed(4)+')}';document.head.insertBefore(u,document.head.firstChild);
+}catch(_){}})();
 
 var main=document.getElementById('top')||document.querySelector('main');
 var SEC={};[].slice.call(main.children).forEach(function(s){if(s.tagName!=='SECTION')return;var h=s.querySelector('h2[data-i18n-html],h2[data-i18n]');var k=h?(h.getAttribute('data-i18n-html')||h.getAttribute('data-i18n')):'';
@@ -1486,10 +1498,11 @@ function instPaint(){var row=document.querySelector('#stage .stg-tags'),b=docume
  b.classList.toggle('hot',INSTQ);var h='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(IAB?'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5':'M12 3v12M7 10l5 5 5-5M5 20h14')+'"/></svg>'+esc(IAB?instT().full:instT().inst);if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;}}
 function instSteps(h,a,s,cp){var t=instT();sheet('<h3>'+esc(h)+'</h3>'+(a?'<p>'+esc(a)+'</p>':'')+'<ol class="v3ins">'+s.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>'+(cp?'<button type="button" class="v3b" id="sinstc" style="width:100%">'+esc(t.cp)+'</button>':''));
  var c=document.getElementById('sinstc');if(c)c.addEventListener('click',function(){var u='https://'+instUrl(),ok=function(){c.textContent=t.cpd;},old=function(){var i=document.createElement('textarea');i.value=u;i.style.cssText='position:fixed;opacity:0';document.body.appendChild(i);i.select();try{if(document.execCommand('copy'))ok();}catch(_){}i.remove();};try{navigator.clipboard.writeText(u).then(ok,old);}catch(_){old();}});}
-function instGo(){var t=instT();vib(12);try{T3('click',{k:IAB?'install_browser':'install'});}catch(_){}
- if(IAB){var left=false,out=function(){if(document.hidden)left=true;};document.addEventListener('visibilitychange',out);addEventListener('blur',function(){left=true;},{once:true});
+var INSTT=0;function instGo(){var t=instT();vib(12);try{T3('click',{k:IAB?'install_browser':'install'});}catch(_){}
+ if(IAB){if(INSTT){clearTimeout(INSTT);INSTT=0;instSteps(t.h1,t.a,t.s1,true);return;}var left=false,out=function(){if(document.hidden)left=true;};document.addEventListener('visibilitychange',out);addEventListener('blur',function(){left=true;},{once:true});
   try{location.href=AND?'intent://'+instUrl()+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end':'x-safari-https://'+instUrl();}catch(_){}
-  setTimeout(function(){document.removeEventListener('visibilitychange',out);if(!left)instSteps(t.h1,t.a,t.s1,true);},1400);return;}
+  /* Su Android Facebook chiede prima «Continua»: i passi compaiono solo se dopo un po' siamo ancora qui, o subito al secondo tocco. */
+  INSTT=setTimeout(function(){INSTT=0;document.removeEventListener('visibilitychange',out);if(!left)instSteps(t.h1,t.a,t.s1,true);},AND?8000:1400);return;}
  var e=window.__bip;if(e){window.__bip=null;e.prompt();e.userChoice.then(function(c){try{T3('click',{k:'install_'+(c&&c.outcome)});}catch(_){}instPaint();},instPaint);return;}
  instSteps(t.h2,'',t.s2,false);}
 addEventListener('rbip',instPaint);addEventListener('appinstalled',function(){window.__bip=null;instPaint();});
