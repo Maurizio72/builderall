@@ -1,0 +1,38 @@
+[
+ [
+  "<script>try{history.scrollRestoration='manual'}catch(e){}</script>",
+  "<style>html:not(.v3ok) section.hero img,html:not(.v3ok) .pz img{display:none}</style><script>try{history.scrollRestoration='manual'}catch(e){}\nwindow.__som=fetch('/api/order/menu',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});\naddEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;dispatchEvent(new Event('rbip'))});\ntry{if((/workers\\.dev$/.test(location.hostname)||!sessionStorage.getItem('rosso_door'))&&!/[?&](utm_source=(meta|facebook|fb|ig|instagram)(&|$)|inst=1|cadeau=)/i.test(location.search)){var l=document.createElement('link');l.rel='preload';l.as='image';l.href='/img/doormtp.png?v=1';l.fetchPriority='high';document.head.appendChild(l)}}catch(e){}\nsetTimeout(function(){if(!document.documentElement.classList.contains('v3')&&window.__gi){var g=window.__gi;window.__gi=null;g.forEach(function(f){f()})}},6000)</script>"
+ ],
+ [
+  "<img src=\"/img/hf1.png?v=1\" alt=\"Pizza burrata ROSSO sortie du four\" fetchpriority=\"high\" decoding=\"async\">",
+  "<img src=\"/img/hf1.png?v=1\" alt=\"Pizza burrata ROSSO sortie du four\" loading=\"lazy\" decoding=\"async\">"
+ ],
+ [
+  "alt=\"Clients à table dans la salle ROSSO à Nivelles\" loading=\"eager\"",
+  "alt=\"Clients à table dans la salle ROSSO à Nivelles\" loading=\"lazy\""
+ ],
+ [
+  "alt=\"Pizza ROSSO à emporter\" loading=\"eager\"",
+  "alt=\"Pizza ROSSO à emporter\" loading=\"lazy\""
+ ],
+ [
+  "alt=\"La Gelateria ROSSO pour vos événements\" loading=\"eager\"",
+  "alt=\"La Gelateria ROSSO pour vos événements\" loading=\"lazy\""
+ ],
+ [
+  "<i class=\"rot\"><img src=\"${z.src}\" alt=\"\" draggable=\"false\"></i>",
+  "<i class=\"rot\"><img loading=\"lazy\" src=\"${z.src}\" alt=\"\" draggable=\"false\"></i>"
+ ],
+ [
+  "const load=src=>{const im=new Image();im.src=src;return im;};",
+  "const load=src=>{const im=new Image();(window.__gi=window.__gi||[]).push(()=>{im.src=src;});return im;};"
+ ],
+ [
+  "im.src=z.src;return im;});\nvar W=0,H=0,R=10,",
+  "(window.__gi=window.__gi||[]).push(function(){im.src=z.src;});return im;});\nvar W=0,H=0,R=10,"
+ ],
+ [
+  "im.src=z.src;return im;});\nvar COLS=6,W=0,",
+  "(window.__gi=window.__gi||[]).push(function(){im.src=z.src;});return im;});\nvar COLS=6,W=0,"
+ ]
+]
