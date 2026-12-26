@@ -1604,7 +1604,7 @@ function fitTop(){var h=document.getElementById('hdr');if(h){var b=Math.round(h.
 buildBook();all3();fromHash();fitTop();
 (function(){var p=W.querySelector('.v3p.on');if(p)p.style.animation='none';})(); /* la prima schermata non entra in dissolvenza: è già pronta */
 /* La prima immagine è già a schermo dalla testata: si scopre la pagina appena c'è l'ingresso o la pizza, senza un attimo di nero. */
-(function(){var ok=function(){document.documentElement.classList.add('v3ok');},z=document.getElementById('pz');if(document.getElementById('v3door')||CUR!=='menu'||!z||(z.complete&&z.naturalWidth)){ok();return;}z.addEventListener('load',ok,{once:true});z.addEventListener('error',ok,{once:true});setTimeout(ok,1500);})();
+(function(){var ok=function(){var s=document.getElementById('stage'),H=document.documentElement;if(s&&CUR==='menu'){s.style.transition='none';try{window.__dzfit&&window.__dzfit();}catch(_){}H.classList.add('stg-ready');}H.classList.add('v3ok');},z=document.getElementById('pz');if(document.getElementById('v3door')||CUR!=='menu'||!z||(z.complete&&z.naturalWidth)){ok();return;}z.addEventListener('load',ok,{once:true});z.addEventListener('error',ok,{once:true});setTimeout(ok,1500);})();
 addEventListener('resize',fitTop);setTimeout(fitTop,400);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-lang]'))setTimeout(all3,90);});
 setInterval(function(){if(!document.hidden&&CUR==='altro')renderMore();},60000);
