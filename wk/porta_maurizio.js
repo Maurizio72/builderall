@@ -1447,14 +1447,11 @@ function demoFx(){if(window.__demo||!/workers\.dev$/.test(location.hostname))ret
 function party(){sChord();sApplause();vib([30,40,30,40,60]);var c=document.createElement('canvas');c.id='v3party';document.body.appendChild(c);var X=c.getContext('2d'),W,H,dp=Math.min(2,devicePixelRatio||1);function rs(){W=innerWidth;H=innerHeight;c.width=W*dp;c.height=H*dp;X.setTransform(dp,0,0,dp,0,0);}rs();
  var P=[],cols=['#ff3b44','#ffd23f','#2ee59d','#3fa7ff','#ffffff','#ff8a3d'];function drop(n,top){for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*top,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:3+Math.random()*4,c:cols[i%6]});}drop(170,.6);
  var t0=performance.now(),nb=0;(function f(now){var t=now-t0;if(nb<3&&t>900+nb*900){drop(70,.25);nb++;}X.clearRect(0,0,W,H);P=P.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;X.save();X.translate(p.x,p.y);X.rotate(p.r);X.fillStyle=p.c;X.fillRect(-p.w/2,-p.h/2,p.w,p.h);X.restore();return p.y<H+20;});if(t<6500&&P.length)requestAnimationFrame(f);else c.remove();})(t0);}
-/* ingresso: video a tutto schermo al posto della porta, logo ROSSO in alto, bottone discreto per andare al menu.
-   I video si danno il cambio a ogni ingresso sullo stesso dispositivo: prima la pizza, poi il tiramisù. Si scarica solo quello scelto. */
-var DOORV=['doormp','doormt'];
-function doorPick(){var i=0;try{i=(parseInt(localStorage.getItem('rosso_doorv'),10)||0)%DOORV.length;localStorage.setItem('rosso_doorv',String((i+1)%DOORV.length));}catch(_){}return DOORV[i];}
+/* ingresso: video a tutto schermo al posto della porta, logo ROSSO in alto, bottone discreto per andare al menu. */
 function doors(){if(document.getElementById('v3door'))return;var d=DQ(),pz=SO&&SO.prize,ok=pz&&pz.left>0,lg=document.querySelector('.hdr-logo img');
  var t={fr:['Aller au menu','Activer le son','Couper le son'],it:['Vai al menu','Attiva audio','Spegni audio'],en:['Go to the menu','Sound on','Sound off'],nl:['Naar het menu','Geluid aan','Geluid uit']};t=t[L()]||t.fr;
- var o=document.createElement('div'),dk=doorPick();o.id='v3door';
- o.innerHTML='<video class="dv" src="/img/'+dk+'.png?v=1" poster="/img/'+dk+'p.png?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="dsh" aria-hidden="true"></div>'+
+ var o=document.createElement('div');o.id='v3door';
+ o.innerHTML='<video class="dv" src="/img/doormt.png?v=1" poster="/img/doormtp.png?v=1" autoplay muted loop playsinline webkit-playsinline preload="auto"></video><div class="dsh" aria-hidden="true"></div>'+
   (lg&&lg.src?'<img class="dlg" src="'+esc(lg.src)+'" alt="ROSSO">':'')+(ok?'<p class="dpz">🍰 '+esc(d.pzT.replace('{m}',pz.min))+'</p>':'')+
   '<button type="button" class="dsn" aria-label="'+esc(t[1])+'"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>'+
   '<button type="button" class="v3rd">'+esc(t[0])+' <span aria-hidden="true">→</span></button>';
