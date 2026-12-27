@@ -96,9 +96,26 @@ r("""'<div><span>'+esc(d.note.split(' (')[0])+'</span><b>'+esc(f.note)""","""'<d
 r("function fitF(){","function lbC(){return {fr:'Adresse',it:'Indirizzo',en:'Address',nl:'Adres'}[L()]||'Adresse';}\nfunction fitF(){")
 r("""<span class="v3lb">'+lbA(d.addr)+'</span>""","""<span class="v3lb"><em>'+esc(d.addr)+'</em><b>'+esc(lbC())+'</b></span>""")
 r("""setTimeout(function(){GEO.q='';geoCheck(true)""","""P.classList.toggle('dl',CMODE==='delivery');setTimeout(function(){GEO.q='';geoCheck(true)""")
+
+# ---- 27/12/2026 17:57 Maurizio: «questo doppio orario è fastidioso e non serve a nulla» -> un solo elenco, un tocco
+i=c.index("function slOre(v,k,s,as){");j=c.index("/* Cambiare giorno o ora non sceglie",i)
+c=c[:i]+"""function slOre(v,k,s,as){return '<div class="v3sl v3sq v3s1r" role="group">'+(as?'<button type="button" class="az'+(v==='asap'?' on':'')+'" data-sl="asap">⚡ '+SO.prep+' min</button>':'')+s.map(function(t){return '<button type="button" data-sl="'+t+'" class="'+(v===t?'on':'')+'">'+t.replace(SDY,'')+'</button>';}).join('')+'</div>';}
+"""+c[j:]
+r("/* Orari tutti in vista (27/12/2026): una riga con le ore, una con i quattro quarti dell'ora scelta. Pieno o passato = spento. */\nfunction slHr(t){return t.replace(SDY,'').slice(0,2);}\n","/* Un solo elenco di orari (Maurizio, 27/12/2026): si vedono tutti quelli liberi, un tocco sceglie. Pieno o passato non compare. */\n")
+i=c.index("function slOra(x){");c=c[:i]+c[c.index("\n",i)+1:]
+r("if((b=t.closest('#v3cart [data-so]'))){slOra(b.getAttribute('data-so'));return;}","")
+r("$3('v3cart').querySelectorAll('.v3sz').forEach(function(x){x.remove();});","")
+i=c.index("var SLK=0,SLH='',");c=c[:i]+"var SLK=0;"+c[c.index("\n",i):]
+r("function slZero(k,h){SLK=k;SLH=h||'';","function slZero(k){SLK=k;");r("slZero(i,'');","slZero(i);")
+r("/* Cambiare giorno o ora non sceglie","/* Cambiare giorno non sceglie")
+c=re.sub(r"\.v3so(?: \.az| button\.on| button)?\{[^}]*\}","",c).replace(".v3so button,","")
 css=r"""
-.v3co .v3l1 .v3lb{font:inherit}.v3sq.hint{display:block!important;min-height:0!important}.v3co .v3sh{margin:0;padding:0 4px;color:#ffd7da;font:700 .84rem/36px Inter,sans-serif;text-align:center}.v3co .v3sz{line-height:1.2!important;font-size:.76rem!important}.v3sq.ora button:not([disabled]){border-color:#ff5a62!important}#v3slw.ko{border-radius:14px;box-shadow:0 0 0 2px #ff3b44}#v3slw.ko:has(.v3sq .on){box-shadow:none}
+.v3co .v3l1 .v3lb{font:inherit}#v3slw.ko{border-radius:14px;box-shadow:0 0 0 2px #ff3b44}#v3slw.ko:has(.v3sq .on){box-shadow:none}
 body:has(#v3cart.on) #v3ck{display:none!important}
+.v3co .v3s1r{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important;min-height:0!important;padding:0!important;margin:0!important}.v3co .v3s1r button{height:36px!important;padding:0!important;font:800 .84rem/1 Inter,sans-serif!important;border-radius:10px}.v3co .v3s1r .az{grid-column:span 2}
+@media(min-width:800px){.v3co .v3s1r{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
+@media(max-width:799px) and (max-height:760px){.v3co .v3s1r button{height:33px!important}}
+@media(max-width:799px) and (max-height:620px){.v3co .v3s1r{gap:4px!important}.v3co .v3s1r button{height:30px!important;font-size:13px!important}}
 .v3gm,.v3co .v3l1 .v3lb b{display:none}.v3co .v3l1 .v3lb em{font-style:normal}.v3rw span>i{font-style:normal}
 @media(max-width:799px){.v3co .v3l1 .v3lb b{display:inline;font:inherit}}
 #v3cs{white-space:nowrap;position:relative;overflow:hidden;padding-left:8px!important;padding-right:8px!important;font-size:clamp(.86rem,4.2vw,1.05rem)!important}#v3cs.go{opacity:1!important}#v3cs.go span{position:relative}#v3cs.go i{position:absolute;inset:0;background:rgba(255,255,255,.28);transform-origin:left;transform:scaleX(.04);animation:v3go 7s cubic-bezier(.1,.75,.3,1) forwards}@keyframes v3go{to{transform:scaleX(.94)}}
@@ -109,22 +126,23 @@ body:has(#v3cart.on) #v3ck{display:none!important}
 .v3co .v3fm .v3l1{display:flex!important;align-items:center;gap:8px;height:42px;padding:0 0 0 12px;border:1px solid #2a3240;border-radius:12px;background:#0b0d10;box-sizing:border-box;overflow:hidden}.v3co .v3fm .v3l1:focus-within{border-color:#2ee59d}.v3co .v3l1 .v3lb{flex:none;color:#9aa4b0;font-size:.78rem}.v3co .v3l1 .v3lb em{display:none}
 .v3co .v3fm .v3l1 input,.v3co .v3fm .v3l1 textarea{flex:1;min-width:0;width:auto;border:0!important;background:none!important;margin:0!important;padding:0 10px 0 2px!important;height:100%!important;min-height:0!important;box-shadow:none!important;border-radius:0!important;text-align:left}.v3co .v3fm .v3l1 textarea{padding-top:10px!important;resize:none}.v3co .v3l1 .v3tel{flex:1;min-width:0;height:100%!important;border:0;margin:0;background:none;border-radius:0}.v3co .v3l1 .v3tel i{padding:0 8px;background:none;border:0;border-left:1px solid #2a3240;font-size:16px}
 .v3co .v3fm>label:nth-last-of-type(2){display:none!important}
+.v3co .v3fm.v3cb{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important;column-gap:6px!important;grid-auto-flow:dense}.v3co .v3fm.v3cb>*{grid-column:1/-1!important}.v3co .v3fm.v3cb>.v3py{grid-column:1!important}.v3co .v3fm.v3cb>label:last-of-type{grid-column:2!important;height:auto!important;align-self:stretch}.v3co .v3fm.v3cb>label:last-of-type:focus-within{grid-column:1/-1!important;height:64px!important}.v3co .v3fm #v3cno{white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis}.v3co .v3fm #v3cno:focus{white-space:normal;overflow:auto!important}.v3co .v3fm label:not(:focus-within)>#v3cno::placeholder{color:transparent}.v3co .v3fm .v3py{gap:5px}.v3co .v3fm .v3py button{padding:0 4px;font-size:.84rem;white-space:nowrap}.v3co .v3fm.v3cb>label:last-of-type{padding-left:9px!important}
 }
 @media(max-width:799px){
 .v3co .v3geo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}.v3co .v3geo iframe{display:none}.v3co .v3geo p{grid-column:1;font-size:.76rem;line-height:1.25}.v3co .v3geo .v3gm{display:grid;place-items:center;grid-column:2;grid-row:1/3;width:44px;height:34px;border-radius:10px;border:1px solid #2a3240;background:#171c26;font-size:1.05rem;padding:0}.v3co .mp .v3geo iframe{display:block;grid-column:1/-1;height:170px;margin-top:6px}.v3co .mp>#v3slw,.v3co .mp>.v3py,.v3co .mp>label:last-of-type,.v3co .mp>.v3pn{display:none!important}.v3co .v3geo .v3gk~.v3gl{display:none}.v3co .v3geo .v3gk{padding-left:4px;text-align:left}
 }
 @media(max-width:799px) and (max-height:760px){
-.v3co .v3fm .v3l1{height:39px}.v3co.dl .v3fm .v3l1{height:36px}.v3co.dl .v3fm.v3cb{gap:3px!important}
+.v3co .v3fm .v3l1{height:39px}.v3co.dl .v3fm .v3l1{height:34px}.v3co.dl .v3s1r button{height:31px!important}.v3co.dl .v3fm.v3cb{gap:3px!important}
 .v3ck4 .v3rv.k{display:grid;grid-template-columns:repeat(6,1fr)!important}.v3ck4 .v3rv.k div,.v3ck4 .v3rv.k div:nth-child(even) b{text-align:left!important}.v3ck4 .v3rv.k div{grid-column:span 2;order:2}.v3ck4 .v3rv.k div.h{grid-column:span 3;order:1}.v3ck4 .v3rv.k div.w{grid-column:1/-1;order:3}
 .v3ck4 .v3ck{font-size:12.5px!important;line-height:1.25!important}.v3ck4 .v3rw .v3au{font-size:12.5px;line-height:1.27;padding:5px 9px}.v3ck4 .v3rw .v3au b{font-size:14px}.v3ck4 .v3rw .v3jn span{line-height:1.25!important}
 }
 @media(max-width:799px) and (max-height:620px){
 .v3co .v3sp{margin-bottom:4px}.v3co .v3sp span{flex-direction:row;justify-content:center;font-size:0}.v3co .v3sp .on{font-size:.72rem;flex:1.6}.v3co .v3sp i{width:22px;height:22px}.v3co .v3ch{padding:4px 16px 0!important}
-.v3co .v3cb{gap:4px;padding:2px 12px 4px}.v3co .v3fm .v3l1{height:36px}.v3co .v3fm .two{gap:4px!important}.v3co .v3sd button,.v3co .v3so button{height:30px}.v3co .v3sq button{height:32px!important}.v3co .v3sh{line-height:32px}.v3co .v3sz{line-height:1.1!important}.v3co .v3fm .v3py button{min-height:34px;height:34px}#v3slw{gap:4px!important}.v3co .v3fm .v3l1 textarea{padding-top:8px!important}
+.v3co .v3cb{gap:4px;padding:2px 12px 4px}.v3co .v3fm .v3l1{height:36px}.v3co .v3fm .two{gap:4px!important}.v3co .v3sd button{height:30px}.v3co .v3fm .v3py button{min-height:34px;height:34px}#v3slw{gap:4px!important}.v3co .v3fm .v3l1 textarea{padding-top:8px!important}
 .v3ck4 .v3ck{font-size:12px!important;padding:4px 9px}.v3ck4 .v3rw{padding:4px 7px}.v3ck4 .v3rw .v3rt button{height:30px;font-size:11.5px;padding:0 3px}.v3ck4 .v3rw input#v3rwe{min-height:32px;height:32px}.v3ck4 .v3rw:has(#v3rwe) .v3rt button{height:27px}.v3ck4 .v3rw:has(#v3rwe) .v3rp{gap:2px}.v3ck4 .v3cb:has(#v3rwe)>.v3ck{padding:2px 9px}.v3ck4 .v3cb:has(#v3rwe){gap:3px}.v3ck4 .v3rw .v3au,.v3ck4 .v3rw .v3jn span{font-size:12px!important}.v3ck4 .v3rw .v3jn{padding:4px 8px}.v3ck4 .v3rv.k div b{font-size:.8rem}.v3ck4 .v3rv.k{gap:1px 10px}.v3ck4 .v3rw>b{font-size:1rem!important}.v3ck4 .v3rw span>i{display:none}.v3ck4 .v3rw.kn>b,.v3ck4 .v3rw.kn>span{display:none}.v3ck4 .v3rw.kn .v3kgr .v3kng,.v3ck4 .v3rw.kn .v3kgr .v3knx{min-height:36px!important}.v3ck4 .v3rw.kn .v3kgr{margin-top:3px}
 .v3ck4 .v3rw.kn .v3au br{display:none}.v3ck4 .v3rw.kn .v3au b{font-size:12.5px;margin-right:4px}.v3ck4 .v3cb:has(.kn)>.v3ck{padding:2px 9px}.v3ck4 .v3cb:has(.kn){gap:3px}.v3ck4 .v3rw.kn .v3kgr .v3kng{min-height:34px!important}.v3ck4 .v3rw.kn .v3au{padding:2px 9px}.v3ck4 .v3rw.kn .v3jn{padding:2px 8px}.v3ck4 .v3cb:has(.kn)>.v3rv{padding:3px 12px}
-.v3co.dl:not(.v3ck4) .v3ch{display:none}.v3co.dl .v3fm{gap:3px!important;padding-top:5px}.v3co.dl .v3fm .v3bnd{padding:1px 8px}.v3co.dl .v3fm .v3l1{height:34px}.v3co.dl .v3sd{padding:2px}
+.v3co.dl:not(.v3ck4) .v3ch{display:none}.v3co.dl .v3fm{gap:3px!important;padding-top:5px}.v3co.dl .v3fm .v3bnd{padding:1px 8px}.v3co.dl .v3fm .v3l1{height:32px}.v3co.dl .v3sd{padding:2px}.v3co .v3s1r:has(button:nth-child(17)) button{height:28px!important}.v3co.dl .v3fm .v3bnd button{min-height:34px!important;height:34px!important}
 }
 """
 c=c.rstrip()+"\n/* I-26 (27/12/2026): Dati e Verifica in una sola videata. */\n(function(){var s=document.createElement('style');s.id='v3i26';s.textContent="+__import__('json').dumps(css)+";document.head.appendChild(s);})();\n"
-open(R+'wk202.js','w').write(c);open(B+'v3.chiaro.js','w').write(c)
+open(R+'wk207.js','w').write(c);open(B+'v3.chiaro.js','w').write(c)
