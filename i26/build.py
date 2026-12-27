@@ -97,6 +97,7 @@ r("""<span class="v3lb">'+lbA(d.addr)+'</span>""","""<span class="v3lb"><em>'+es
 r("""setTimeout(function(){GEO.q='';geoCheck(true)""","""P.classList.toggle('dl',CMODE==='delivery');setTimeout(function(){GEO.q='';geoCheck(true)""")
 css=r"""
 .v3co .v3l1 .v3lb{font:inherit}.v3sq.hint{display:block!important;min-height:0!important}.v3co .v3sh{margin:0;padding:0 4px;color:#ffd7da;font:700 .84rem/36px Inter,sans-serif;text-align:center}.v3co .v3sz{line-height:1.2!important;font-size:.76rem!important}.v3sq.ora button:not([disabled]){border-color:#ff5a62!important}#v3slw.ko{border-radius:14px;box-shadow:0 0 0 2px #ff3b44}#v3slw.ko:has(.v3sq .on){box-shadow:none}
+body:has(#v3cart.on) #v3ck{display:none!important}
 .v3gm,.v3co .v3l1 .v3lb b{display:none}.v3co .v3l1 .v3lb em{font-style:normal}.v3rw span>i{font-style:normal}
 @media(max-width:799px){.v3co .v3l1 .v3lb b{display:inline;font:inherit}}
 #v3cs{white-space:nowrap;position:relative;overflow:hidden;padding-left:8px!important;padding-right:8px!important;font-size:clamp(.86rem,4.2vw,1.05rem)!important}#v3cs.go{opacity:1!important}#v3cs.go span{position:relative}#v3cs.go i{position:absolute;inset:0;background:rgba(255,255,255,.28);transform-origin:left;transform:scaleX(.04);animation:v3go 7s cubic-bezier(.1,.75,.3,1) forwards}@keyframes v3go{to{transform:scaleX(.94)}}
