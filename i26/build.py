@@ -5,6 +5,7 @@ def r(a,b,n=1):
     global c
     assert c.count(a)==n,(c.count(a),a[:90]); c=c.replace(a,b)
 r("if(CS==='info')draftKeep();CS=b.getAttribute('data-cs')","if(CS==='info')infKeep();CS=b.getAttribute('data-cs')")
+r("m=z(m).slice(0,60);if(!m)return;","if(/navigation_performance_logger|Java object is gone/i.test(m+' '+f))return;/* strumento interno di Facebook, non e' un errore del sito */m=z(m).slice(0,60);if(!m)return;")
 # ---- 5 bottone su una riga
 for a,b in [("CONFIRMER ET ENVOYER MA COMMANDE","Envoyer ma commande"),("CONFERMA E INVIA IL MIO ORDINE","Invia il mio ordine"),("CONFIRM AND SEND MY ORDER","Send my order"),("BEVESTIGEN EN BESTELLING VERSTUREN","Bestelling versturen")]: r("send:'"+a+"'","send:'"+b+"'")
 # ---- 3 dati: quelli dell'account non si scrivono tra quelli ricordati dal telefono
