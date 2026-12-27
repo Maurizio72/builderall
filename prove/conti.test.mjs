@@ -1,6 +1,6 @@
 // ROSSO LIVE blocco 1: ogni gesto conta una volta e per quello che è.
 import test from 'node:test';import assert from 'node:assert/strict';import {bench} from './kit.mjs';let b,br;
-test.before(async()=>{b=await bench({variant:'chiaro'});await b.pin();br=await (await import('/opt/npm-tools/node_modules/playwright/index.mjs')).chromium.launch();});test.after(async()=>{await br.close();await b.stop();});
+test.before(async()=>{b=await bench({variant:'chiaro'});b.stub.ordini=true;await b.pin();br=await (await import('/opt/npm-tools/node_modules/playwright/index.mjs')).chromium.launch();});test.after(async()=>{await br.close();await b.stop();});
 const H='http://127.0.0.1:';
 async function open(q='',cart){const c=await br.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36'}),p=await c.newPage(),sent=[];
  await p.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());

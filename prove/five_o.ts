@@ -1,0 +1,15 @@
+// YouFive vero in locale, solo ordini del sito: gestori, schema e scheda del negozio del ramo (commit nel log). Nessuna rete.
+import {createServer} from 'node:http';import {readFileSync,readdirSync} from 'node:fs';import {createRequire} from 'node:module';
+const R='/home/claude/five_b/';process.chdir(R);const im=(p:string)=>import(R+p),rq=createRequire(R+'package.json');
+const {PGlite}=await import(rq.resolve('@electric-sql/pglite').replace(/\.cjs$/,'.js')),{pgcrypto}=await import(rq.resolve('@electric-sql/pglite/contrib/pgcrypto').replace(/\.cjs$/,'.js'));
+const [{siteOrder},{moveSiteOrder,siteOrderBoard,siteOrderSync},H]=await Promise.all(['src/server/orders/siteOrder.ts','src/server/orders/siteOrderBoard.ts','src/server/orders/sitePassHandler.ts'].map(im));
+const O='11111111-1111-4111-8111-111111111111',mO='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',M='dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+const pg=new PGlite({extensions:{pgcrypto}});for(const f of readdirSync('database/migrations').filter(f=>f.endsWith('.sql')).sort())await pg.exec(readFileSync('database/migrations/'+f,'utf8'));
+await pg.exec(`INSERT INTO app_user(id,email,display_name) VALUES('${O}','pv@x.be','PV');INSERT INTO network_member(id,user_id,depth,status) VALUES('${mO}','${O}',0,'active');INSERT INTO merchant(id,owner_member_id,legal_name,public_name,country_code) VALUES('${M}','${mO}','Rosso','Pizzeria ROSSO','BE');INSERT INTO user_role(user_id,role,merchant_id) VALUES('${O}','merchant_owner','${M}');INSERT INTO shop_channel(source_store_id,merchant_id,catalog_version) VALUES('store-rosso','${M}','v');`);
+const pool={sessionAffinity:'pinned',connect:async()=>({query:(s:string,v?:unknown[])=>pg.query(s,v),release(){}})} as any,g={enabled:()=>true,site:async(a:string|null)=>a?.startsWith('Bearer ')?{merchantId:M,source:'rossopizzeria.be'}:null};
+const P:any={'site-order':H.siteOrderHandler({...g,order:(s:any,i:any)=>siteOrder(s,i,{cash:pool})}),'site-order-sync':H.siteOrderSyncHandler({...g,sync:(s:any,i:any)=>siteOrderSync(s,i,{cash:pool})})};
+let last:Promise<unknown>=Promise.resolve();
+createServer((q,s)=>{const c:Buffer[]=[];q.on('data',x=>c.push(x));q.on('end',()=>{last=last.then(async()=>{const u=q.url!,b=Buffer.concat(c).toString();
+ if(u==='/__board')return s.end(JSON.stringify((await siteOrderBoard(pool,O,'store-rosso')).orders));
+ if(u==='/__move'){const {code,status}=JSON.parse(b),o=(await siteOrderBoard(pool,O,'store-rosso')).orders.find((x:any)=>x.code===code);if(!o)return s.end('null');return s.end(JSON.stringify(await moveSiteOrder(pool,O,{storeId:'store-rosso',orderId:o.id,rev:o.rev,status})));}
+ const h=P[u.split('/').pop()!];if(!h){s.writeHead(404);return s.end();}const r:Response=await h(new Request('http://x'+u,{method:'POST',headers:{authorization:q.headers.authorization||'','content-type':'application/json'},body:b}));s.writeHead(r.status,{'content-type':'application/json'});s.end(await r.text());}).catch(e=>{s.writeHead(500);s.end(String(e));});});}).listen(8981,'127.0.0.1',()=>console.log('pronto'));
