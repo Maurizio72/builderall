@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const s=readFileSync(process.env.W||new URL('../wk/wk271.js',import.meta.url),'utf8');
+const cut=(a,b)=>{const i=s.indexOf(a);assert.ok(i>0,a);return s.slice(i,s.indexOf(b,i));};
+const src=cut("const SOC_G=","const SOC_WIN=")+cut("const socSay=","/* Una chiamata a Meta")+cut("async function socMeta(","/* Pagine del")+cut("async function socPick(","/* Immagini e video della coda");
+const R='115035757883767',Y='1419125787953186';
+const run=async o=>{let saved=null;const calls=[];const f=async(u,x)=>{u=new URL(u);const p=u.pathname.replace('/v25.0/','');calls.push([p,x.headers.authorization]);const J=(j,st)=>new Response(JSON.stringify(j),{status:st||200});
+ if(p==='me/permissions')return J({data:['pages_show_list','pages_read_engagement','pages_manage_posts','instagram_basic','instagram_content_publish'].map(permission=>({permission,status:'granted'}))});
+ if(p==='me/accounts')return J({data:o.acc||[]});
+ if(p==='debug_token')return o.dbg?J({data:{granular_scopes:o.dbg}}):J({error:{code:190,message:'no'}},400);
+ if(p===R)return o.ko?J({error:{code:10,message:'negato'}},400):J({id:R,name:'ROSSO Pizzeria Gourmet Nivelles',access_token:'PT',instagram_business_account:{id:'77',username:'rosso'}});return J({error:{code:803,message:'boh'}},400);};
+ const link=new Function('fetch','ofTokPut',src+';return socLink;')(f,async(e,k,v)=>{saved=[k,v];});let k,err;try{k=await link({META_APP_ID:'1',META_APP_SECRET:'S'},'UT');}catch(e){err=e.message;}return {k,err,saved,calls};};
+const acc=[{id:Y,name:'YouOrder',access_token:'YT',tasks:['MANAGE']}],g=ids=>[{scope:'pages_show_list',target_ids:ids},{scope:'pages_manage_posts',target_ids:ids},{scope:'instagram_basic',target_ids:['77777']}];
+test('Pagina del portfolio, spuntata, si collega con Instagram',async()=>{const x=await run({acc:[],dbg:g([R])});assert.deepEqual(x.k.pages.map(p=>[p.id,p.iu]),[[R,'rosso']]);assert.equal(x.saved[0],'metapub');assert.ok(!x.calls.some(c=>c[0]==='77777'));});
+test('nessun doppione se la lista la contiene già',async()=>{const x=await run({acc,dbg:g([Y,R])});assert.deepEqual(x.k.pages.map(p=>p.id),[Y,R]);});
+test('«tutte le Pagine»: niente id, si avvisa',async()=>{const x=await run({acc,dbg:[{scope:'pages_show_list'},{scope:'pages_manage_posts'}]});assert.equal(x.k.all,true);assert.equal(x.k.pages.length,1);});
+test('Meta nega la Pagina: errore chiaro, niente salvato',async()=>{const x=await run({acc:[],dbg:g([R]),ko:1});assert.match(x.err,/negato/);assert.equal(x.saved,null);});
+test('controllo della chiave non riuscito: resta il modo di prima',async()=>{const x=await run({acc});assert.equal(x.k.pages.length,1);});
