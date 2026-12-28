@@ -78,7 +78,8 @@ function qrAsk(){if(!meIn()||QR.busy||document.hidden)return;var em=ME.email;if(
 function qrTick(){clearInterval(QRT);var n=0;QRT=setInterval(function(){if(CUR!=='sub'||SUBK!=='qr'){qrHide();return;}if(document.hidden||!meIn())return;if(QR.c&&Date.now()>QR.till){QR.c='';qrDraw();}if(!QR.no&&(!QR.c||QR.till-Date.now()<25000))qrAsk();if(++n%2===0)meLoad();},5000);}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&CUR==='sub'&&SUBK==='qr'){if(QR.c&&Date.now()>QR.till)QR.c='';qrDraw();qrAsk();}});
 function qrDraw(){var t=n7(),el=SEC.qr,h,ask=function(tx,b){return '<div class="qz"><i>▣</i><b>'+esc(tx)+'</b><button type="button" class="v3b red" data-n7="'+(b||'entra')+'">'+esc(b?t.rt:meIn()?MTL().fin:t.ent)+'</button></div>';};
- if(!meIn())h=ask(t.ql);else if(QR.no)h=ask(t.qm);else if(!QR.c)h=QR.er?ask(t.qe,'qr'):'<div class="qw"><div class="qq ld"></div></div>';
+ /* aperta prima di sapere chi è: appena si sa, si chiede subito */
+ if(meIn()&&!QR.c&&!QR.no&&!QR.er&&!QR.busy&&CUR==='sub'&&SUBK==='qr')qrAsk();if(!meIn())h=ask(t.ql);else if(QR.no)h=ask(t.qm);else if(!QR.c)h=QR.er?ask(t.qe,'qr'):'<div class="qw"><div class="qq ld"></div></div>';
  else{if(QR.p0==null&&!ME.down)QR.p0=ME.points;if(QR.p0!=null&&!ME.down&&ME.points>QR.p0)QR.got=ME.points-QR.p0;h='<div class="qw"><div class="qq">'+qrSvg(QR.c)+'</div><b>'+esc(t.qs)+'</b><small>'+esc((ME.cust&&ME.cust.name?ME.cust.name+' · ':'')+t.qn)+'</small>'+(QR.got?'<p class="qgt" role="status">✓ '+esc(t.qg.replace('{p}',rtN(QR.got)))+'</p>':'')+'</div>';}
  if(el.__h!==h){el.__h=h;el.innerHTML=h;}}
 /* ---------- I punti che l'ordine porta, già nel carrello ---------- */
