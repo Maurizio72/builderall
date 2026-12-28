@@ -14,6 +14,7 @@ rr("async function lhMeta(env,day){","async function lhMeta(env,day){return smHo
 rr("const lhGoogle=(env,day)=>","const lhGoogle=async(env,day)=>smHours(day,'gg'),lhGoogleV=(env,day)=>")
 rr("const lhBudget=env=>","const lhBudget=async()=>({fb:30,gg:10}),lhBudgetV=env=>")
 rr("for(const e of await A(\"SELECT ts,sid,type,k,item","for(const e of (await A(\"SELECT ts,sid,type,k,item");rr("ORDER BY ts LIMIT 8000\",h,t0,t1)){","ORDER BY ts LIMIT 8000\",h,t0,t1)).concat(smEv(vis)).sort((x,y)=>x.ts-y.ts)){")
+rr("const lhPast=(env,fd)=>","const lhPast=async(env,fd)=>{const o={};for(let d='2026-09-01';d<fd;d=ofAdd(d,1))o[d]=[Math.round(50+smR(d,'q')*90),0];return o;},lhPastV=(env,fd)=>");
 rr("const fd=first[0]&&first[0].d||null,mk=","const fd='2026-12-10';for(const d of days){const a=ofMid(d);if(smOn(d)&&d!==today)for(const [p,k] of [['Meta Ads','fb'],['Google Ads','gg']])spd.push({day:d,p,c:'FINTA · '+(k==='fb'?'Facebook':'Google'),s:smDay(d,k)});ords.push(...smOrd(d,a));const q=smVis(d,a);if(one){vis.push(...q);vis.sort((x,y)=>x.ts-y.ts);}else if(q.length){const o=vis.find(x=>x.day===d);if(o)o.n+=q.length;else vis.push({day:d,n:q.length});}}ords.sort((x,y)=>x.t-y.t);best[0]={m:240};const mk=")
 D=json.JSONDecoder()
 for nm,T in (('OFFICE_JS',[("spesi oggi","finti oggi"),("'spesi'","'finti'"),("incassi online","incassi finti")]),('OFFICE_JS_FR',[("dépensés auj.","fictifs auj."),("'dépensés'","'fictifs'"),("encaissés en ligne","ventes fictives")])):
