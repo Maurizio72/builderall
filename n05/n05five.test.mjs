@@ -1,0 +1,18 @@
+// N-05 andata e ritorno: sito vero in locale ↔ YouFive vero in locale (five_s.ts, porta 8987), ruolo limitato.
+import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {bench} from './kit.mjs';
+const F='http://127.0.0.1:8987',post=async(p,x)=>{const r=await fetch(F+'/'+p,{method:'POST',headers:{authorization:'Bearer x'},body:typeof x==='string'?x:JSON.stringify(x)});return r.json();},sha=(t,e)=>createHash('sha256').update(t).digest(e||'hex');
+const U='99999999-9999-4999-8999-999999999999',FT='a'.repeat(64),RME='b'.repeat(64);let b;
+test.before(async()=>{b=await bench({variant:'n05'});b.stub.ordini=F;await b.pin();await post('sql',`INSERT INTO app_user(id,email,display_name) VALUES('${U}','ana@x.be','Ana') ON CONFLICT DO NOTHING`);await post('sql',`INSERT INTO site_customer_session(token_hash,merchant_id,source,email,expires_at) VALUES('${sha(FT)}','dddddddd-dddd-4ddd-8ddd-dddddddddddd','rossopizzeria.be','ana@x.be',now()+interval '1 day') ON CONFLICT DO NOTHING`);
+ await b.J('/api/me');const d=await b.db();for(const c of ['ft TEXT'])await d.prepare('ALTER TABLE site_me ADD COLUMN '+c).run().catch(()=>{});await d.prepare('CREATE TABLE IF NOT EXISTS site_me (h TEXT PRIMARY KEY,email TEXT,ts INTEGER,exp INTEGER,ft TEXT)').run();await d.prepare('INSERT INTO site_me(h,email,ts,exp,ft) VALUES(?1,?2,?3,?4,?5)').bind(sha('me'+RME,'base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),'ana@x.be',Date.now(),Date.now()+864e5,FT).run();});
+test.after(()=>b.stop());let ip=0;
+const send=async(cookie,x)=>{const r=await b.call('/api/order',{method:'POST',headers:{'content-type':'application/json','cf-connecting-ip':'203.0.113.'+(++ip),...(cookie?{cookie:'rme='+RME}:{})},body:JSON.stringify(b.body('delivery',x))});return r.json();};
+const until=async(f)=>{for(let i=0;i<30;i++){const v=await f();if(v)return v;await new Promise(r=>setTimeout(r,300));}throw Error('mai');};const mine=async()=>(await post('mine',{user:U})).orders;
+test('entrato: l’ordine compare in YouFive, avanza con l’Office e la risposta dall’app torna al sito',async()=>{
+ const o=await send(true,{email:'ana@x.be'});assert.ok(o.ok,JSON.stringify(o));const m=await until(async()=>(await mine()).find(x=>x.code===o.code));assert.equal(m.status,'pending');
+ await b.O('siteorder',{id:o.id,status:'proposed',ptime:'20:50',time:'20:50'});const p=await until(async()=>(await mine()).find(x=>x.code===o.code&&x.status==='proposed'));assert.ok(p.proposedTime);
+ const r=await post('mine',{user:U,answer:{orderId:p.id,rev:p.rev,accept:true}});assert.equal(r.status,'confirmed');
+ await until(async()=>{await b.O('siteorders',{});await b.O('orders',{});const j=(await b.J('/api/order/st?id='+o.id+'&k='+o.k)).j;return j.status==='confirmed';});
+ for(const s of ['preparing','ready','delivering']){await b.O('siteorder',{id:o.id,status:s});await until(async()=>(await mine()).find(x=>x.code===o.code&&x.status===s));}
+ const t=(await post('avvisi',U)).map(x=>x.title);assert.ok(t.includes('Ordine in viaggio'),JSON.stringify(t));});
+test('ospite con la stessa email, o altra email nel modulo: resta ospite',async()=>{const n=(await mine()).length,a=await send(false,{email:'ana@x.be'}),c=await send(true,{email:'altra@x.be'});assert.ok(a.ok&&c.ok,JSON.stringify([a,c]));await until(async()=>(await post('sql',"SELECT count(*)::int AS n FROM shop_site_order WHERE code IN('"+a.code+"','"+c.code+"')"))[0].n===2);assert.equal((await mine()).length,n);});
+test('YouFive di prima (rifiuta il campo nuovo): l’ordine arriva lo stesso',async()=>{const L=b.stub.ordini;b.stub.ordini=true;const o=await send(true,{email:'ana@x.be'});assert.ok(o.ok);b.stub.ordini=L;});
