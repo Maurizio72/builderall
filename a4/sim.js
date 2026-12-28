@@ -1,0 +1,2 @@
+ /* Rete FINTA del cliente inventato (A4): il link porta alla pagina vera degli inviti con un codice che non esiste. */
+ if(p==='site-network'){const e=await kvG('sim_t_'+b.token);if(!e)return J({error:'SESSION_EXPIRED'},409);if((await kvG('sim_m_'+e))!=='1')return J({member:false,people:0,invited:0,levels:[0,0,0,0,0],points:0,monthPoints:0,invite:null,needsProfile:false});return J({member:true,people:14,invited:5,levels:[4,6,3,1,0],points:486,monthPoints:37,invite:'https://invito.fivex5.app/ref/PROVA-FINTA',needsProfile:false});}
