@@ -12,6 +12,9 @@ r("k==='movim'?fT().m.transazioni[0]:''","k==='movim'?fT().m.transazioni[0]:k===
 r("if(k==='ordini'||k==='movim'){s.hidden=false;mnShow(k);}","if(k==='ordini'||k==='movim'){s.hidden=false;mnShow(k);}if(k==='prof'){s.hidden=false;pfShow();}")
 r("function meSync(){","function meSync(){if(CUR==='sub'&&SUBK==='prof'){$3('v3sb').innerHTML=ICO.back+esc(meIn()?fT().mine:D3().backMore);if(meIn()&&!pfBox().v)pfShow();else pfDraw();}")
 r("var MESQ=0;function meLoad(){",open(H+'/prof.js').read()+"var MESQ=0;function meLoad(){")
+# chi è già dentro conferma con la sua email: niente «cambia email», e il titolo dice perché
+r('<button type="button" id="v3meg">\'+esc(t.chg)+\'</button></div>\'','\'+(meIn()?\'\':\'<button type="button" id="v3meg">\'+esc(t.chg)+\'</button>\')+\'</div>\'')
+r("if(MCOD){tt=MNEW?t.tn:t.ti;","if(MCOD){tt=MNEXT&&MNEXT.pf?pfT().ct:MNEW?t.tn:t.ti;")
 # confermato il telefono: si torna subito al profilo, che salva da solo
 r("MST='in';meSync();mePaint();}","MST='in';meSync();if(MNEXT&&MNEXT.pf){meGo();return;}mePaint();}")
 open(A[1],'w',newline='').write(s)
