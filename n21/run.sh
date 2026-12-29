@@ -1,0 +1,2 @@
+pkill -f five_p21.ts; cp /home/claude/rosso-media/n21/five_p21.ts /home/claude/rosso-local/; cd /home/claude/rosso-local; (node five_p21.ts > /tmp/five_p21.log 2>&1 &); for i in $(seq 60); do grep -q pronto /tmp/five_p21.log && break; sleep 0.5; done
+cp /home/claude/rosso-media/n21/n21.test.mjs bench/n21.test.mjs; cd bench; timeout ${2:-560} node --test n21.test.mjs 2>&1 | grep -vE "^#|duration|type:|\.\.\.|---|node:internal|agent-proxy" | head -${1:-70}
