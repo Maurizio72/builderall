@@ -9,7 +9,7 @@ r("if(q)s+=+q[2];}return {member:m,","if(q)s+=+q[2];}const us=await PR_DB.prepar
 r("n=Math.floor(b.grossMinor*.03);return J(m?","n=Math.floor(b.grossMinor*.03);if(b.ref==='PROVA-LUCA'&&em!==SIM_E&&m)await kvS('sim_fr',JSON.stringify({points:Math.max(1,Math.round(n*.4)),at:new Date().toISOString()}));return J(m?")
 r("https://invito.fivex5.app/ref/PROVA-FINTA","https://invito.fivex5.app/ref/PROVA-LUCA")
 r(" if(p==='site-app'){if(b.action==='count')",""" /* Percorso d'ingresso FINTO (N-15): stesse regole di YouFive sugli ordini mandati qui; il codice d'invito è inventato. */
- if(p==='site-step'){const e=await kvG('sim_t_'+b.token);if(!e)return J(b.action==='look'?{step:0,friend:null}:{step:1});const m=(await kvG('sim_m_'+e))==='1',n=(await PR_DB.prepare("SELECT COUNT(*) n FROM site_orders WHERE lower(email)=?1 AND status NOT IN ('refused','cancelled')").bind(e).first()).n,R=b.rule,ps=n>=6?1:0;
+ if(p==='site-step'){const e=await kvG('sim_t_'+b.token);if(!e)return J(b.action==='look'?{step:0,friend:null}:{step:1});const m=(await kvG('sim_m_'+e))==='1',n=(await PR_DB.prepare("SELECT COUNT(*) n FROM site_orders WHERE lower(email)=?1 AND ts>?2 AND status NOT IN ('refused','cancelled')").bind(e,+(await kvG('sim_n0')||0)).first()).n,R=b.rule,ps=n>=6?1:0;
   if(b.action==='look')return J({step:R.points&&m&&n>0?2:0,friend:m?JSON.parse(await kvG('sim_fr')||'null'):null});if(n<2)return J({step:1});const o=[];if(R.invite&&m&&(n>=R.invite||R.passes>0&&ps>=R.passes))o.push(3);if(R.home&&b.home)o.push(4);if(R.app&&ps>=R.app)o.push(5);if(!o.length)return J({step:1});const s=o[Math.max(0,n-(R.invite||2))%o.length];
   return J(s===3?{step:3,invite:'PROVA-LUCA',needsProfile:false}:s===5?{step:5,hasApp:false,store:'https://play.google.com/store/apps/details?id=app.fivex5.android&referrer='+encodeURIComponent('utm_source=prova')}:{step:4});}
  /* Punti FINTI da spendere: come YouFive, al massimo il 30 % dei prodotti e da 15 € in su. */
@@ -17,5 +17,5 @@ r(" if(p==='site-app'){if(b.action==='count')",""" /* Percorso d'ingresso FINTO 
  if(p==='site-points'&&b.action==='release')return J({released:true});
  if(p==='site-app'){if(b.action==='count')""")
 r("if(tt)return meJ({ok:true,max:0});if(!s.ft)","if(!s.ft)");r("if(use<0||(use&&test))","if(use<0)")
-r("if(u.pathname==='/nuovo'){if(req.method==='POST'){","if(u.pathname==='/nuovo'){if(req.method==='POST'){await kvS('sim_fr','null');")
+r("if(u.pathname==='/nuovo'){if(req.method==='POST'){","if(u.pathname==='/nuovo'){if(req.method==='POST'){await kvS('sim_fr','null');await kvS('sim_n0',String(Date.now()));")
 open(dst,'w',newline='').write(s)
