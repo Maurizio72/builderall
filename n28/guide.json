@@ -1,0 +1,205 @@
+[
+[
+"entrer",
+"Au début du service",
+"Entrer dans l’Office",
+[
+"Ouvrez le lien reçu et touchez <b>Installer l’app</b> : elle reste sur votre écran d’accueil.",
+"Écrivez le <b>PIN de l’équipe</b>. On vous le donne de vive voix : ne l’écrivez dans aucun message.",
+"Touchez <b>Entrer</b>."
+],
+784
+],
+[
+"signer",
+"Au début du service",
+"Signer avec son nom",
+[
+"Vous avez pointé avec le <b>QR de présence YouFive</b> ? Votre nom arrive tout seul, ou il suffit de le toucher.",
+"Sinon, écrivez <b>prénom et nom</b>, puis touchez Signer."
+],
+784
+],
+[
+"fond",
+"Au début du service",
+"Compter le fond de caisse",
+[
+"Allez dans <b>Service</b>, puis <b>Caisse</b>. Écrivez <b>combien de billets</b> vous avez, pas la somme. Les pièces : le total en euros.",
+"Le total se calcule tout seul.",
+"Touchez <b>Enregistrer</b>."
+],
+858
+],
+[
+"sonne",
+"Une commande arrive",
+"Ça sonne : on ouvre",
+[
+"Le téléphone sonne et une bande rouge apparaît, quelle que soit la page. Touchez <b>Ouvrir</b>.",
+"Ça continue de sonner tant que personne n’a répondu."
+],
+878
+],
+[
+"lire",
+"Une commande arrive",
+"Lire, puis répondre",
+[
+"L’heure, livraison ou à emporter, espèces ou carte.",
+"<b>Accepter</b> : le client est prévenu.",
+"<b>Autre horaire</b> : c’est possible, mais plus tard.",
+"<b>Refuser</b> : seulement si c’est impossible."
+],
+994
+],
+[
+"heure",
+"Une commande arrive",
+"Proposer une autre heure",
+[
+"Un seul geste : ajoutez 10, 15, 20 minutes ou plus.",
+"Ou choisissez une heure dans la ligne du dessous.",
+"Touchez <b>Proposer</b>. Le client répond, et vous voyez sa réponse ici."
+],
+725
+],
+[
+"refuser",
+"Une commande arrive",
+"Refuser demande deux gestes",
+[
+"Touchez Refuser : le bouton devient rouge. Touchez-le <b>une deuxième fois</b> pour confirmer.",
+"Vous avez touché par erreur ? Attendez, il redevient gris."
+],
+819
+],
+[
+"avancer",
+"Une commande arrive",
+"Faire avancer la commande",
+[
+"À chaque étape, <b>un seul grand bouton</b> : En préparation, En livraison, puis Livrée. À emporter : Prête, puis Retirée.",
+"Le client suit chaque étape sur son téléphone. Touchez au bon moment, pas tout à la fin."
+],
+897
+],
+[
+"pause",
+"Quand ça chauffe",
+"Mettre les commandes en pause",
+[
+"Service, <b>Pause et horaires</b>, puis Pause commandes. Choisissez la durée.",
+"Trop de travail pour les livreurs seulement ? Utilisez <b>Pause livraisons</b> : l’emporter reste ouvert."
+],
+722
+],
+[
+"article",
+"Quand ça chauffe",
+"Un produit manque",
+[
+"Service, <b>Articles</b> : touchez <b>Arrêter</b> à côté du produit.",
+"Choisissez jusqu’à quand. « Jusqu’à demain » : il revient tout seul à la prochaine ouverture."
+],
+897
+],
+[
+"salle",
+"La salle",
+"Une commande à table",
+[
+"Une table <b>rouge</b> a une commande à accepter. Touchez-la.",
+"<b>Accepter</b> envoie la commande en préparation.",
+"<b>Afficher le QR</b> : le client le scanne sur votre écran."
+],
+951
+],
+[
+"payer",
+"La salle",
+"Encaisser et fermer la table",
+[
+"Une table <b>violette</b> demande l’addition. Touchez-la, puis <b>Fermer la table</b>.",
+"Choisissez <b>Espèces</b> ou <b>Carte</b> selon ce que vous avez vraiment reçu : ce choix sert le soir, pour la caisse."
+],
+951
+],
+[
+"resa",
+"Les réservations",
+"Répondre à une réservation",
+[
+"<b>Confirmer</b> ou <b>Refuser</b> : le client reçoit la réponse.",
+"Complet à cette heure ? Proposez <b>Autre heure</b>.",
+"Quelqu’un réserve par téléphone : <b>Nouvelle</b>, et vous l’inscrivez vous-même."
+],
+838
+],
+[
+"billets",
+"La fin de la soirée · 1 sur 5",
+"Compter les billets",
+[
+"Service, <b>Caisse</b>. Comptez <b>tout le tiroir</b>, fond compris, et écrivez le nombre de billets.",
+"Vérifiez le total avec ce que vous avez en main."
+],
+924
+],
+[
+"terminal",
+"La fin de la soirée · 2 sur 5",
+"Le terminal et les paies",
+[
+"Copiez le <b>total du terminal</b> de cartes, sur son ticket de fin de journée.",
+"Quelqu’un s’est payé dans le tiroir ? Écrivez <b>son nom et le montant</b>."
+],
+916
+],
+[
+"caisse",
+"La fin de la soirée · 3 sur 5",
+"La caisse enregistreuse",
+[
+"Maintenant seulement, regardez la caisse enregistreuse et copiez les <b>espèces</b>.",
+"Puis la <b>carte</b>.",
+"Ici, l’Office montre ce que le site et la salle ont déjà vendu."
+],
+784
+],
+[
+"resultat",
+"La fin de la soirée · 4 sur 5",
+"Vert, c’est juste. Rouge, on explique",
+[
+"L’Office compare tout seul. Une ligne rouge vous dit combien il manque ou combien il y a en trop.",
+"Écrivez la raison, simplement : « eau achetée 12 € ».",
+"Touchez <b>Enregistrer</b>."
+],
+858
+],
+[
+"enveloppe",
+"La fin de la soirée · 5 sur 5",
+"L’enveloppe et son code",
+[
+"Écrivez ce <b>code en majuscules</b> sur l’enveloppe.",
+"Mettez dedans la somme indiquée. Le fond reste dans le tiroir. Fermez l’enveloppe et mettez-la dans le coffre.",
+"Le compte est déjà parti chez le titulaire."
+],
+800
+],
+[
+"regles",
+"À retenir",
+"Les cinq réflexes",
+[
+"Ouvrez chaque commande <b>dès que ça sonne</b>.",
+"Vous êtes en retard ? <b>Autre horaire</b>, jamais le silence.",
+"Changez l’étape <b>au moment où elle se passe</b>.",
+"Un doute sur l’argent ? <b>Écrivez-le</b>, ne corrigez pas les chiffres.",
+"Le PIN de l’équipe <b>reste dans l’équipe</b>."
+],
+0
+]
+]
