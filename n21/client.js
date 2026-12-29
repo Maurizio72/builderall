@@ -4,8 +4,8 @@ function spT(){return SPT[L()]||SPT.fr;}
 /* Senza l'elenco (server di prima) vale il solo profilo. Senza nome e numero, anche il numero è da confermare. */
 function spMis(v){var m=v.invite?[]:(v.missing||[]).length?v.missing.slice():v.needsProfile?['profile']:[];if(m.indexOf('profile')>=0&&m.indexOf('phone')<0)m.push('phone');return m;}
 function spBox(v){var t=spT(),m=spMis(v),X=[['email',t.e],['profile',t.p],['phone',t.c]],nx=X.filter(function(x){return m.indexOf(x[0])>=0;})[0][0];
- return '<div class="v3sp"><b>🤝 '+esc(t.t)+'</b><p>'+esc(t.s)+'</p><ol>'+X.map(function(x,i){var k=m.indexOf(x[0])<0;return '<li class="'+(k?'ok':x[0]===nx?'on':'')+'"><i aria-hidden="true">'+(k?'✓':i+1)+'</i>'+esc(x[1])+'</li>';}).join('')+'</ol>'+(nx==='profile'?'<button type="button" class="v3b red" data-sp="prof">'+esc(t.b)+'</button>':nx==='phone'&&!v.po?'<small>'+esc(t.n)+'</small>':'')+'</div>';}
+ return '<div class="v3bs"><b>🤝 '+esc(t.t)+'</b><p>'+esc(t.s)+'</p><ol>'+X.map(function(x,i){var k=m.indexOf(x[0])<0;return '<li class="'+(k?'ok':x[0]===nx?'on':'')+'"><i aria-hidden="true">'+(k?'✓':i+1)+'</i>'+esc(x[1])+'</li>';}).join('')+'</ol>'+(nx==='profile'?'<button type="button" class="v3b red" data-sp="prof">'+esc(t.b)+'</button>':nx==='phone'&&!v.po?'<small>'+esc(t.n)+'</small>':'')+'</div>';}
 /* Nella Rete una riga sola: i passi stanno nel QR «Invita», a tutta videata. */
-function spRow(){var t=spT();return '<div class="v3spr"><b>🤝 '+esc(t.t)+'</b><button type="button" class="v3b red" data-sp="qr">'+esc(t.g)+'</button></div>';}
+function spRow(){var t=spT();return '<div class="v3bsr"><b>🤝 '+esc(t.t)+'</b><button type="button" class="v3b red" data-sp="qr">'+esc(t.g)+'</button></div>';}
 function spGo(){go3('sub','qr');QRV='invita';rtBox().er=0;rtShow();qrDraw();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sp]');if(!b)return;vib(10);if(b.getAttribute('data-sp')==='qr')spGo();else{pfBox().tab='me';go3('sub','prof');}},true);
