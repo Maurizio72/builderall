@@ -1,0 +1,1 @@
+cp /home/claude/rosso-media/n25/n25.test.mjs /home/claude/rosso-local/bench/; cd /home/claude/rosso-local/bench; timeout ${1:-280} node --test n25.test.mjs 2>&1 | grep -vE "^#|duration|type:|\.\.\.|---|node:internal|agent-proxy" | head -${2:-90}
