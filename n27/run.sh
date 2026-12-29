@@ -1,0 +1,1 @@
+set -e; bash /home/claude/rosso-media/n27/mk.sh; B=/home/claude/rosso-local/bench; cp /home/claude/rosso-media/n27/n27.test.mjs $B/; cd $B; timeout 280 node --test n27.test.mjs 2>&1 | grep -E "^(not )?ok|error:|^ +[+-] |test.mjs:|^ +'" | cut -c1-300
