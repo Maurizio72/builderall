@@ -1,7 +1,7 @@
 # Guida del team dentro l'Office (Maurizio, 29/12/2026 16:21). Uso: build_n28.py src dst (da wk292 / wk292t)
 import sys,json,os,re
 src,dst=sys.argv[1:3];s=open(src,newline='').read();Q=os.path.dirname(os.path.abspath(__file__));rd=lambda f:open(Q+'/'+f).read()
-for c in ('ofGuide','gdOpen','ofGd','data-guide','ofg-'):assert c not in s,c
+for c in ('ofGuide','gdOpen','ofGd','data-guide','/img/ofg'):assert c not in s,c
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:140]);s=s.replace(a,b)
