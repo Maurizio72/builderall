@@ -32,9 +32,10 @@ T={'it':{'t':'☎ DA CHIAMARE','h':'Numero non confermato','p':'Guarda WhatsApp:
 def ojs(l):return "const PNC="+json.dumps(T[l],ensure_ascii=False)+""";
 /* Numero da confermare: finché l'etichetta è accesa restano solo questi tasti. Il controllo vero è sul server. */
 const pvW=o=>o.pv===0&&OPEN.includes(o.status),pvK=(o,k,t,c)=>'<button type="button" class="b" style="background:'+c+';color:#0b0d10" data-pv="'+k+'|'+esc(o.id)+'">'+t+'</button>';
+const ordHD=t=>{const d=new Date(t);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+' ';};
 function pvBox(o){if(!pvW(o)){const w=o.pv>0?PNC.ok+' · '+(PNC.by[o.pvw]||'')+(o.pvb?' · 👤 '+esc(o.pvb)+(o.pvv==='f'?' ('+PNC.f+')':''):'')+(o.pvw==='noto'?'':' · '+ordHm(o.pv)):'';return w?'<div class="pv-ok">✓ '+w+'</div>':'';}
  const P=OS.pw,ro=ROLE==='analyst';if(P&&P.id===o.id&&!ro)return '<div class="pv-b"><b>'+PNC.q+'</b><div class="pv-n">'+(P.names||[]).map(n=>'<button type="button" class="b bk" data-pn="'+esc(n)+'"'+(P.busy?' disabled':'')+'>'+esc(n)+'</button>').join('')+'</div><div class="pv-f"><input id="pvI" maxlength="40" autocomplete="off" placeholder="'+PNC.o+'" value="'+esc(P.v||'')+'"><button type="button" class="b bg" data-pn="">OK</button><button type="button" class="b bk" data-px="1">'+PNC.cl+'</button></div></div>';
- return '<div class="pv-b"><b>☎ '+PNC.h+'</b><p>'+esc(PNC.p.replace('{d}',String(o.phone||'').replace(/\\D/g,'').slice(-4)))+'</p><small>'+PNC.n+(o.pvt&&o.status==='pending'?' '+PNC.l.replace('{t}',ordHm(o.pvt)):'')+'</small>'+(ro?'':'<div class="pv-g"><a class="b" style="background:#ff5a62;color:#0b0d10" href="tel:'+esc(String(o.phone).replace(/\\s/g,''))+'">📞 '+PNC.c+'</a>'+pvK(o,'wa','✓ '+PNC.wa,'#2ee59d')+pvK(o,'voce','✓ '+PNC.v,'#2ee59d')+(o.status==='pending'?'<button type="button" class="b bk" data-pv="muto|'+esc(o.id)+'">✕ '+PNC.x+'</button><button type="button" class="b bk" data-pv="no|'+esc(o.id)+'">✕ '+PNC.y+'</button>':'')+'</div>')+'</div>';}
+ return '<div class="pv-b"><b>☎ '+PNC.h+'</b><p>'+esc(PNC.p.replace('{d}',String(o.phone||'').replace(/\\D/g,'').slice(-4)))+'</p><small>'+PNC.n+(o.pvt&&o.status==='pending'?' '+PNC.l.replace('{t}',(new Date(o.pvt).toDateString()===new Date().toDateString()?'':ordHD(o.pvt))+ordHm(o.pvt)):'')+'</small>'+(ro?'':'<div class="pv-g"><a class="b" style="background:#ff5a62;color:#0b0d10" href="tel:'+esc(String(o.phone).replace(/\\s/g,''))+'">📞 '+PNC.c+'</a>'+pvK(o,'wa','✓ '+PNC.wa,'#2ee59d')+pvK(o,'voce','✓ '+PNC.v,'#2ee59d')+(o.status==='pending'?'<button type="button" class="b bk" data-pv="muto|'+esc(o.id)+'">✕ '+PNC.x+'</button><button type="button" class="b bk" data-pv="no|'+esc(o.id)+'">✕ '+PNC.y+'</button>':'')+'</div>')+'</div>';}
 async function pvSend(id,k,who){const o=OS.rows.find(x=>x.id===id);if(OS.pw)OS.pw.busy=1;OS.say=null;const r=await api('siteorder',{id,check:k,...(who?{who}:{})});
  if(r.ok){OS.pw=null;if(o)Object.assign(o,r.row||{});ordAck();ordPaint();return;}
  if(r.reason==='chi'){OS.pw={id,k,names:r.names||[],v:'',busy:0};ordPaint();return;}OS.pw=null;OS.say={id,x:ordWhy(r)};if(r.reason==='altrove')await ordPoll();ordPaint();}
@@ -98,7 +99,9 @@ def client():
 /* Numero da confermare (N-30, 30/12/2026): una banda nella pagina, mai un passo in più prima dell'ordine. Lo stato lo dice il server. */
 function nvT(){return NUMT[L()]||NUMT.fr;}
 function nvS(s){var v=LAST&&LAST.nv;return !v?'':v.s==='no'?'no':v.s==='wait'&&(s==='pending'||s==='confirmed')?'wait':v.s==='ok'&&s==='pending'?'ok':'';}
-function nvBox(s){var k=nvS(s),t=nvT(),v=LAST.nv;if(k==='ok')return '<p class="v3nvk">✓ '+esc(t.ok)+'</p>';if(k!=='wait')return '';return '<div class="v3nvb"><b>📲 '+esc(t.t)+'</b><p>'+esc(t.p.replace('{d}',v.d||''))+(v.t&&s==='pending'?' <em>'+esc(t.l.replace('{t}',new Date(v.t).toLocaleTimeString('fr-BE',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit'})))+'</em>':'')+'</p></div>';}
+/* Ora di scadenza; se non è oggi si scrive anche il giorno. */
+function nvH(x){var z={timeZone:'Europe/Brussels'},d=new Date(x),k=function(y){return y.toLocaleDateString('fr-BE',z);};return (k(d)===k(new Date())?'':d.toLocaleDateString(L()==='fr'?'fr-BE':L()==='nl'?'nl-BE':L()==='en'?'en-GB':'it-IT',{timeZone:'Europe/Brussels',day:'numeric',month:'long'})+' ')+d.toLocaleTimeString('fr-BE',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit'});}
+function nvBox(s){var k=nvS(s),t=nvT(),v=LAST.nv;if(k==='ok')return '<p class="v3nvk">✓ '+esc(t.ok)+'</p>';if(k!=='wait')return '';return '<div class="v3nvb"><b>📲 '+esc(t.t)+'</b><p>'+esc(t.p.replace('{d}',v.d||''))+(v.t&&s==='pending'?' <em>'+esc(t.l.replace('{t}',nvH(v.t)))+'</em>':'')+'</p></div>';}
 function doneDraw(){""")
     c=one(c,"else if(s==='refused'||s==='cancelled')h='<div class=\"ck ko\">✕</div><h2>'+esc(d.koT)+'</h2><p>'+esc(d.ko)+'</p>';","else if((s==='refused'||s==='cancelled')&&nvS(s)==='no')h='<div class=\"ck ko\">✕</div><h2>'+esc(nvT().nt)+'</h2><p>'+esc(nvT().np)+'</p><a class=\"v3b red v3nvc\" href=\"tel:'+TEL+'\" data-c=\"tel_nonconf\">📞 '+esc(nvT().c)+'</a>';\n"+" else if(s==='refused'||s==='cancelled')h='<div class=\"ck ko\">✕</div><h2>'+esc(d.koT)+'</h2><p>'+esc(d.ko)+'</p>';")
     c=one(c,"<h2>'+esc(d.pendT.replace('{c}',LAST.code))+'</h2><p>'+esc(d.pend)+'</p>';","<h2>'+esc(d.pendT.replace('{c}',LAST.code))+'</h2>'+(nvS(s)==='wait'?'':'<p>'+esc(d.pend)+'</p>');\n h+=nvBox(s);")
@@ -107,8 +110,9 @@ function doneDraw(){""")
     c=one(c,"var rvC=rv0!==JSON.stringify(o.rv),","var nv0=JSON.stringify(o.nv||null);o.nv=j.nv||null;var rvC=rv0!==JSON.stringify(o.rv)||nv0!==JSON.stringify(o.nv),")
     c=one(c,"grOneH():LAST.pts?'<p class=\"v3rwd\">","grOneH():LAST.pts&&s!=='refused'&&s!=='cancelled'?'<p class=\"v3rwd\">")
     c=one(c,'sgShow();if(sgEnd(now))clearInterval(STT);','sgShow();if(sgEnd(now)){clearInterval(STT);setTimeout(renderTabs,0);}')
+    c=one(c,"+(grBand(s)||apHtml(LAST,s))+","+(nvS(s)==='wait'?'':grBand(s)||apHtml(LAST,s))+")
     k="'.v3b.wa";c=one(c,k,"'.v3nvb{margin:12px 0 0;padding:12px 13px;border-radius:14px;border:1px solid #25d366;background:rgba(37,211,102,.1);text-align:left}.v3nvb b{display:block;color:#fff;font:800 1.05rem/1.25 Inter,system-ui,sans-serif}.v3ok .v3nvb p{margin:5px 0 0;font-size:.95rem;line-height:1.4;color:#dfe5ee}.v3nvb em{font-style:normal;color:#fff;font-weight:700}.v3ok .v3nvk{color:#2ee59d;font-weight:800;margin:8px 0 0}.v3ok a.v3nvc{margin:12px 0 0;display:flex;align-items:center;justify-content:center;width:100%;max-width:none;box-sizing:border-box;padding:12px 14px;font-size:1rem;line-height:1.2}'+\n"+k) if c.count(k)==1 else c
     assert 'v3nvb{' in c;return c
 if __name__=='__main__':
-    for a,b in (('wk299.js','wk304.js'),('wk299t.js','wk304t.js')):open(W+b,'w').write(srv(a))
-    open(W+'wk305.js','w').write(client())
+    for a,b in (('wk299.js','wk306.js'),('wk299t.js','wk306t.js')):open(W+b,'w').write(srv(a))
+    open(W+'wk307.js','w').write(client())

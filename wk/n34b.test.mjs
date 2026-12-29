@@ -1,9 +1,9 @@
 // N-30: la scadenza conta solo a locale aperto; l'impostazione la cambia solo il titolare.
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {bench} from './kit.mjs';
 const s=readFileSync(new URL('./worker.n34.js',import.meta.url),'utf8'),cut=(a,b)=>{const i=s.indexOf(a);assert.ok(i>0,a);return s.slice(i,s.indexOf(b,i));},line=a=>cut(a,'\n');
-const HM=s.slice(s.search(/const hrM\b|function hrM\b/),s.indexOf('\n',s.search(/const hrM\b|function hrM\b/)));
-const src=[line('function pzDay('),line('function soMinAt('),line('const hrIso='),line('const hrDay='),line('function pvEnd(')].join('\n'),HRD=s.match(/HR_D=(\[[^\]]*\])/)[1],sh=s.slice(s.indexOf('const hrSh='),s.indexOf('\n',s.indexOf('const hrSh=')));
-const pvEnd=new Function((/HR_D=/.test(sh)||/HR_D=/.test(src)?'':'const HR_D='+HRD+';')+(sh.includes('hrM=')?'':HM+'\n')+sh+'\n'+src+'\nreturn pvEnd;')();
+const src=[line('function pzDay('),line('function soMinAt('),line('const hrIso='),line('const hrDay='),line('function pvEnd(')].join('\n'),sh=s.slice(s.indexOf('const hrSh='),s.indexOf('\n',s.indexOf('const hrSh=')));
+const cost=(i=>s.slice(s.lastIndexOf('\n',i)+1,s.indexOf('\n',i)))(s.indexOf('hrM='));
+const pvEnd=new Function(cost+'\n'+sh+'\n'+src+'\nreturn pvEnd;')();
 const T=(a,b)=>[{open:a,close:b}],h={w:Object.fromEntries(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>[d,{closed:false,shifts:[...T('12:00','14:00'),...T('18:00','22:00')]}])),s:[]},at=x=>Date.parse(x),show=t=>new Date(t).toLocaleString('sv-SE',{timeZone:'Europe/Brussels'}).slice(0,16);
 test('aperto, chiuso, a cavallo della chiusura, di notte, cambio d’ora, orari sconosciuti',()=>{
  assert.equal(show(pvEnd(h,at('2026-12-30T19:00:00+01:00'),15)),'2026-12-30 19:15');assert.equal(show(pvEnd(h,at('2026-12-30T10:00:00+01:00'),15)),'2026-12-30 12:15');assert.equal(show(pvEnd(h,at('2026-12-30T21:50:00+01:00'),15)),'2026-12-31 12:05');assert.equal(show(pvEnd(h,at('2026-12-31T01:00:00+01:00'),15)),'2026-12-31 12:15');
