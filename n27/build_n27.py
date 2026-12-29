@@ -9,7 +9,8 @@ r('id=\\"p_art\\" hidden><div id=\\"art\\"></div></div>','id=\\"p_art\\" hidden>
 r("if(u.pathname==='/api/banco/chi')return chOffice(","if(u.pathname==='/api/banco/cassa')return kxOffice(env,u,b,role,req);\nif(u.pathname==='/api/banco/chi')return chOffice(")
 r("async function taOffice(env,u,b,role,req){",rd('server.js')+"async function taOffice(env,u,b,role,req){")
 r("h.push([b.status,now,pt||'']);","const by=await kxWho(env,test,b.sg);h.push(by?[b.status,now,pt||'',by]:[b.status,now,pt||'']);")
-if 'Sala FINTA' in s:r("  if(b.action==='room')return J({today:","  if(b.action==='onShift')return J({people:[{name:'Marco',since:new Date(Date.now()-36e5).toISOString()}]});\n  if(b.action==='room')return J({today:")
+if 'Sala FINTA' in s:r("  if(b.action==='room')return J({today:","  if(b.action==='onShift')return J({people:[{name:'Marco Prova',since:new Date(Date.now()-36e5).toISOString()}]});if(b.action==='cashLetter')return J({received:true,repeated:false});\n  if(b.action==='room')return J({today:")
+r("Promise.all([soRing(env,0),","Promise.all([kxFlush(env),soRing(env,0),")
 T=json.loads(rd('testi.json'))
 for k,l in (('OFFICE_JS','it'),('OFFICE_JS_FR','fr')):
     m=re.search(r'^const '+k+r'=(".*?");(\r?)$',s,re.M);t=json.loads(m[1])
