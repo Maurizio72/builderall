@@ -1,7 +1,10 @@
 /* ---------- N-25 (29/12/2026): nell'Office nessuna finestra del browser. Domande = secondo tocco, esiti = scritti accanto al bottone, orario = tasti già calcolati, elenchi e date = disegnati qui. ---------- */
 const NT=__NT__;
 function nt(b,x,ok){const w=b&&b.parentElement;if(!w)return;let n=w.querySelector(':scope>.of-nt');if(!x){if(n)n.remove();return;}if(!n){n=document.createElement('small');n.setAttribute('role','status');b.after(n);}n.className='of-nt'+(ok?' ok':'');n.textContent=x;}
-function tw(b,x){const off=()=>{b._t=0;b.innerHTML=b._x;b.classList.remove('pr-q');if(x)nt(b,'');};if(b._t){if(Date.now()-b._w<300)return false;clearTimeout(b._t);off();return true;}b._x=b.innerHTML;b._w=Date.now();b.textContent=NT.two;b.classList.add('pr-q');if(x)nt(b,x);b._t=setTimeout(off,5000);return false;}
+let TWB=null;
+function tw(b,x){const off=()=>{clearTimeout(b._t);b._t=0;if(TWB===b)TWB=null;b.innerHTML=b._x;b.classList.remove('pr-q');if(x)nt(b,'');};if(b._t){if(Date.now()-b._w<300)return false;off();return true;}b._x=b.innerHTML;b._w=Date.now();b.textContent=NT.two;b.classList.add('pr-q');if(x)nt(b,x);b._t=setTimeout(off,5000);b._off=off;TWB=b;return false;}
+/* Un tocco altrove annulla la domanda: gli altri tasti rispondono subito. */
+document.addEventListener('click',e=>{if(TWB&&!TWB.contains(e.target))TWB._off();},true);
 /* Orario a un tocco: tasti grandi già calcolati, poi la fila delle fasce che scorre di lato. Lo stesso riquadro per ordini e prenotazioni. */
 const tmH=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),tmM=t=>+t.slice(0,2)*60+ +t.slice(3),tmNow=()=>tmM(new Date().toLocaleTimeString('fr-BE',{timeZone:'Europe/Brussels',hour:'2-digit',minute:'2-digit'}));
 function tmBox(a,base,steps,ok,L,sel){return (base<0?'':'<div class="tm-q">'+steps.map(s=>{const t=base+s<1440?tmH(base+s):'';return '<button type="button" '+a+' data-v="'+t+'" class="'+(t&&t===sel?'on':'')+'"'+(t&&ok(t)?'':' disabled')+'><b>'+(t||'—')+'</b><small>+'+s+' min</small></button>';}).join('')+'</div>')+(L.length?'<div class="nd tm-r">'+L.map(t=>'<button type="button" '+a+' data-v="'+t+'" class="'+(t===sel?'on':'')+'">'+t+'</button>').join('')+'</div>':'');}
