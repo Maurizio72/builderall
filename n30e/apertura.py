@@ -125,7 +125,7 @@ def office(v,l):
     v=one(v,"nf:kxNf(),fl:v.fl,","lp:kxLp(),")
     v=one(v,"if(['note','uscite'].includes(r.reason))KX.st=3;","if(['note','uscite'].includes(r.reason))KX.st=4;if(r.reason==='fondo')KX.st=3;if(r.reason==='apri')KX.d.open=null;")
     v=v.replace("KX.go=0;","").replace(",go:KX.go}","}").replace("KX.go=o.go||0;","").replace("id:'',go:0}","id:''}");assert 'KX.go' not in v,v[v.index('KX.go')-80:][:200]
-    v=one(v,"for(const q of ['fl','pos','tc','tk','nf'])KX.f[q]","for(const q of ['pos','tc','tk'])KX.f[q]");v=one(v,"kxE(f[q]).slice(0,-2);","kxE(f[q]).slice(0,-2);if(f.lz){KX.f.l={...f.lz};KX.f.lk=JSON.stringify(kxPc().o);}")
+    v=one(v,"for(const q of ['fl','pos','tc','tk','nf'])KX.f[q]","for(const q of ['pos','tc','tk'])KX.f[q]");v=one(v,"kxE(f[q]).slice(0,-2);","kxE(f[q]).slice(0,-2);{const q=kxPc();if(f.lz&&q&&q.o){KX.f.l={...f.lz};KX.f.lk=JSON.stringify(q.o);}}")
     v=one(v,"if(k==='nf'){KX.f.nf=kuE(+b.dataset.n);KX.err='';kxKeep();return kxPaint();}","")
     # l'avviso porta proprio lì: /office?cassa=<codice della chiusura o dell'apertura>
     v=one(v," el.innerHTML=h;pdBind(el);}"," el.innerHTML=h;pdBind(el);if(KX.his&&KX.tg){const t=$('kc_'+KX.tg);KX.tg='';if(t){t.classList.add('kc-on');setTimeout(()=>t.scrollIntoView({block:'center'}),60);}}}")
@@ -171,7 +171,7 @@ CSS=r"""
 @media(max-height:620px){.kx-t.kx-2:has(.b):not(:has(+.kx-s)){display:flex;min-height:44px;margin:0 0 4px}.kx-a{margin-top:3px}.ko-x{margin:0}.of-f .ko-m{padding:6px 9px;margin-bottom:6px}.ko-m span{font-size:.8rem}.kx-f .ko-m .kx-l{margin-top:4px}.kx-f .ko-e{margin-bottom:3px;font-size:.9rem}}
 """
 IERI=r"""/* Prova della cassa (30/12/2026): una chiusura FINTA di ieri con 150 € lasciati, così l'apertura ha qualcosa con cui confrontarsi. */
-if(u.pathname==='/ieri'){if(req.method==='POST'){await kxTable({DB:env.PROVA});const now=Date.now(),D=kxDay(now),Y=kxDay(now-864e5),q=(s,...v)=>env.PROVA.prepare(s).bind(...v).run();for(const t of ['office_cash','office_open','office_out'])await q('DELETE FROM '+t+' WHERE test=1 AND day IN (?1,?2)',D,Y);
+if(u.pathname==='/ieri'){if(req.method==='POST'){await kxTable(env);const now=Date.now(),D=kxDay(now),Y=kxDay(now-864e5),q=(s,...v)=>env.DB.prepare(s).bind(...v).run();for(const t of ['office_cash','office_open','office_out'])await q('DELETE FROM '+t+' WHERE test=1 AND day IN (?1,?2)',D,Y);
  await q("INSERT INTO office_cash(id,test,day,ts,who,via,fl,dr,pos,tc,tk,sys,note,pay,code,pz,lz,nf,snt) VALUES(?1,1,?2,?3,'Marco (finto)','mano',15000,41000,52000,26000,52000,'{\"site\":{\"cash\":26000,\"card\":52000,\"n\":14},\"room\":null}','','[]','01-01-PRV','{\"5\":4,\"10\":5,\"20\":3,\"50\":3,\"100\":1,\"m\":3000}','{\"5\":4,\"10\":4,\"20\":3,\"50\":0,\"100\":0,\"m\":3000}',15000,1)",meHex(12),Y,now-864e5);return new Response('{"ok":true}',{headers:{'content-type':'application/json'}});}
  return PG('<h1>🧪 Cassa di prova</h1><p>Mette una chiusura finta di ieri (150 € lasciati da Marco: 3×20, 4×10, 4×5 e 30 € di monete) e svuota la cassa di oggi, così puoi aprire da capo.</p><button id="g">Prepara la cassa</button><p id="m"></p><a class="b" href="/office">Apri l’Office di prova</a><script>document.getElementById("g").onclick=async e=>{e.target.disabled=true;const r=await fetch("/ieri",{method:"POST"}).catch(()=>null);document.getElementById("m").textContent=r&&r.ok?"✓ Pronta. Ora apri l’Office, reparto Servizio › Cassa.":"Non riuscito, riprova.";e.target.disabled=false;}</script>');}
 """
