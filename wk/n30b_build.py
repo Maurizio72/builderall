@@ -70,7 +70,8 @@ def srv(src):
     s=one(s,"const L=['🔴 ROSSO PIZZERIA GOURMET'+(test?' (TEST)':''),'',W.h","const pv=pvPub(o),L=['🔴 ROSSO PIZZERIA GOURMET'+(test?' (TEST)':''),'',...(pv&&pv.s==='wait'?[({it:'✅ Confermo il mio ordine #{c}. Il mio numero finisce per {d}.',en:'✅ I confirm my order #{c}. My number ends in {d}.',nl:'✅ Ik bevestig mijn bestelling #{c}. Mijn nummer eindigt op {d}.'}[o.lang]||'✅ Je confirme ma commande #{c}. Mon numéro finit par {d}.').replace('{c}',o.code).replace('{d}',pv.d),'']:[]),W.h")
     s=one(s,"return {ok:true,id:o.id,k:o.k,num:o.num,code:o.code,total:o.total,","return {ok:true,id:o.id,k:o.k,num:o.num,code:o.code,nv:pv,total:o.total,")
     s=one(s,"const r=await env.DB.prepare('SELECT status,num,slot,mode,code,ptime,total,hist,CASE","await pvSweep(env,u.hostname.endsWith('workers.dev')?1:0);const r=await env.DB.prepare('SELECT status,num,slot,mode,code,ptime,total,hist,pv,pvt,phone,CASE")
-    s=one(s,"delete r.hist;let rv=null;","delete r.hist;const nv=pvPub(r);delete r.pv;delete r.pvt;delete r.phone;let rv=null;");s=one(s,"return SOJ({ok:true,...r,h:hs,rv});","return SOJ({ok:true,...r,h:hs,rv,nv});")
+    s=one(s,"delete r.hist;let rv=null;","delete r.hist;const nv=pvPub(r);delete r.pv;delete r.pvt;delete r.phone;let rv=null;");k='...r,ptime:ptDay(r),h:hs,rv});' if '...r,ptime:ptDay(r),h:hs,rv});' in s else '...r,h:hs,rv});'
+    s=one(s,"return SOJ({ok:true,"+k,"return SOJ({ok:true,"+k.replace("rv});","rv,nv});"))
     # Office
     s=one(s,"async function soOffice(env,u,b){","async function soOffice(env,u,b,req){");s=one(s,"return soOffice(env,u,b);}","return soOffice(env,u,b,req);}")
     s=one(s,"'/api/banco/socap','/api/banco/sodp'","'/api/banco/socap','/api/banco/sopv','/api/banco/sodp'")
