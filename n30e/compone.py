@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""Pronta per il sito vero: wk/<online>.js + N-30 B+C+A + N-30 E+F. Uso: python3 n30e/compone.py wk314.js wk316.js"""
-import sys;sys.path[:0]=['/home/claude/rosso-media/wk','/home/claude/rosso-media/n30e']
-import n30b_build as B, build as E
-open('/home/claude/rosso-media/wk/'+sys.argv[2],'w').write(E.srv(B.srv(sys.argv[1])))
+"""Pronta per il sito vero, tutto in un comando: wk/<online>.js + N-30 B+C+A + E+F + incassi + uscite + schede + apertura + c6 (storie di Ciro, COSTRUTTORE 4).
+Uso: python3 n30e/compone.py wk314.js <uscita>.js [cartella c6]
+
+c6 è obbligatoria (COSTRUTTORE 4, 31/12/2026): senza, una storia approvata e non ancora uscita partirebbe come post normale.
+Prima di tornare a una versione senza c6: Office, «Ferma tutte». Non si pubblica finché il COSTRUTTORE 4 non conferma di aver finito e senza l'«invia» di Maurizio."""
+import os,subprocess,sys,tempfile
+R='/home/claude/rosso-media/';sys.path[:0]=[R+'wk',R+'n30e']
+import n30b_build as B, build as E, incassi, uscite, schede, apertura
+C6='ciro_in_','photo_stories'
+c6=(sys.argv[3] if len(sys.argv)>3 else R+'c6')+'/build_c6.py'
+if not os.path.exists(c6) or 'photo_stories' not in open(c6,encoding='utf8').read():sys.exit('FERMO: manca c6 (storie di Ciro, ramo c4-storie-ciro). Senza non si pubblica.')
+s=E.srv(B.srv(sys.argv[1]))
+for m in (incassi,uscite,schede,apertura):s=m.srv(s)
+if 'photo_stories' in s:sys.exit('FERMO: la base contiene già le storie, c6 non va messa due volte.')
+with tempfile.TemporaryDirectory() as d:
+    a,b=d+'/a.js',d+'/b.js';open(a,'w',newline='',encoding='utf8').write(s);subprocess.run([sys.executable,c6,a,b],check=True);s=open(b,newline='',encoding='utf8').read()
+if any(x not in s for x in C6):sys.exit('FERMO: c6 non risulta nel file finale.')
+open(R+'wk/'+sys.argv[2],'w',newline='',encoding='utf8').write(s)
