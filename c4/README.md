@@ -1,7 +1,8 @@
-# R1030 · ora sbagliata nel messaggio «confermato» · COSTRUTTORE 4, 30/12/2026
-Dopo una proposta accettata, `waCust` scriveva l'ora chiesta all'inizio (`slot`) e non quella accettata (`ptime`). Corretto nell'Office italiano e francese, 4 lingue del cliente. Nient'altro cambia (2 righe).
-- Correzione: `python3 c4/build_c4.py src dst`, vale per qualsiasi versione del worker.
-- Prova: `W=wk/file.js node --test c4/c4.test.mjs`. 32/32 dopo; prima 24 rosse su 32.
-- `wk/wk299-r1030.js` 91f34bd23d79 (base wk299, online il 30/12 alle 11:30) · `wk/wk308-r1030.js` e11de505413c · `wk/wk308t-r1030.js` db7f54bf503f (base wk308t, sul sito di prova alle 11:30)
-- Non pubblicato. Non provato: Office aperto nel browser, telefono vero, app YouFive.
-- Aperto, non corretto: ordine per un ALTRO giorno con ora proposta. `ptime` non ha il giorno, quindi `ordDue` lo mette a oggi e la stampa perde il giorno.
+# R1030 · l'ora accettata si vede ovunque, col suo giorno · COSTRUTTORE 4, 30/12/2026
+Due difetti: 1) il messaggio «confermato» scriveva l'ora chiesta (`slot`) e non quella accettata (`ptime`); 2) `ptime` è solo HH:MM, quindi un ordine per un altro giorno con ora proposta finiva a oggi e perdeva il giorno in lista, stampa, messaggi e pagina del cliente.
+Correzione: nel database e verso YouFive `ptime` resta HH:MM; verso Office e cliente esce con il giorno dello slot (`ptDay`). Office italiano e francese.
+- `python3 c4/build_c4.py src dst`: vale per qualsiasi versione del worker.
+- `W=wk/file.js node --test c4/c4.test.mjs` (32 prove, 4 lingue) · `W=wk/file.js MOD=<cartella con miniflare@4 e playwright-core> node --test c4/percorso.test.mjs` (3 percorsi, Office a 360 px)
+- `wk/wk299-r1030.js` 24a18587a1de (base wk299 f018566dfa57, online) · `wk/wk310-r1030.js` 240448ec9c59 · `wk/wk310t-r1030.js` 6458ee97eb23 (basi 69517e9e0b98 e 879bb682ef6b, commit 959e306)
+- Non pubblicato. Non provato: telefono vero, app YouFive.
+- Aperto: YouFive mostra `proposedTime` senza giorno; il bottone WhatsApp del cliente rimanda il testo scritto alla nascita dell'ordine.
