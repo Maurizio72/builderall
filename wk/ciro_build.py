@@ -116,3 +116,5 @@ def srv(src,test):
         w=one(w,"async list(){return {keys:[],list_complete:true};}});","async list(o){if(!o||!/^ciro_/.test(o.prefix||''))return {keys:[],list_complete:true};const r=await e.PROVA.prepare('SELECT k FROM kvp WHERE substr(k,1,?2)=?1 AND v IS NOT NULL LIMIT 20').bind(o.prefix,o.prefix.length).all();return {keys:(r.results||[]).map(x=>({name:x.k})),list_complete:true};}});")
     return w
 open(W+'wk310.js','w').write(srv('wk308.js',0));open(W+'wk310t.js','w').write(srv('wk308t.js',1))
+# Solo Ciro, sopra il server che è online (wk299): niente N-30 né N-27, che aspettano la parola di Maurizio.
+open(W+'wk311.js','w').write(srv('wk299.js',0))
