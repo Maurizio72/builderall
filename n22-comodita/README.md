@@ -10,3 +10,5 @@ Sopra N-21, solo per il sito di prova. NON pubblicato. `build_server.py` e `buil
 - Se arriva il pagamento online (Mollie), aggiornare il tema «Pagamento».
 ## Prove
 `n22.test.mjs` 8/8 e di nuovo `n21.test.mjs` 13/13 sopra N-22, in locale, 360 e 320 px. Indirizzi finti. NON provato: OpenStreetMap vero dal server, sito di prova online, telefono vero.
+## OpenStreetMap (aggiunto il 31/12)
+Al massimo una domanda ogni 1,1 secondi per tutto il sito (`so_gate`, chiave `osm`, serve wk330 o più nuovo); chi non trova il turno in circa 4 secondi legge «chiamaci». Nome del sito nell'intestazione, «© OpenStreetMap» accanto alla risposta. La loro regola chiede anche di non mandare dati personali: noi mandiamo solo l'indirizzo, senza nome né telefono. Per toglierlo del tutto serve la porta della consegna di YouFive (U-1).

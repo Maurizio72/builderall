@@ -8,7 +8,7 @@ def r(a,b,n=1):
 j=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'));J=lambda x:json.dumps(x,ensure_ascii=False)[1:-1]
 def o(a,b,n=2): r(J(a),J(b),n)
 v=open(D+'/server.js',encoding='utf8').read()
-for k,x in (('UI',X.UI),('DOC',X.DOC),('AL',X.AL),('AN',X.AN),('OP',X.OP)): v=v.replace('__'+k+'__',j(x))
+for k,x in (('UI',X.UI),('DOC',X.DOC),('AL',X.AL),('AN',X.AN),('OP',X.OP),('PVA',X.PVA)): v=v.replace('__'+k+'__',j(x))
 r("/* ===== ROSSO OFFICE v2 — server ===== */",v+"/* ===== ROSSO OFFICE v2 — server ===== */")
 r("async function route(req,env,ctx){","async function route(req,env,ctx){return lgPut(new URL(req.url),await route0(req,env,ctx));}\nasync function route0(req,env,ctx){")
 r("if(u.pathname==='/regolamento-tiramisu')return","if(u.pathname.startsWith('/info/')&&!OFH)return lgPage(env,u,ctx,test);if(u.pathname==='/api/opinione'&&!OFH)return opSend(req,env,test);if(u.pathname==='/regolamento-tiramisu')return")
