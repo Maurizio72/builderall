@@ -1,3 +1,4 @@
+// Banco di prova del sito, prima in n30e/prove (I-36, 31/12/2026).
 // ROSSO-01 · banco di prova LOCALE e isolato. Worker in Miniflare con KV e D1 locali vuoti; nessuna rete in uscita:
 // YouFive è uno stub locale oppure (opzione five) il server vero di YouFive avviato in locale su PostgreSQL di prova.
 // Varianti: base = rosso-media 8890e30 (byte per byte) · cand = correzioni candidate ROSSO-01.

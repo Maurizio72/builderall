@@ -22,7 +22,8 @@
    "youfive": "codici/five_cod.ts"
   },
   "n05/n05five.test.mjs": {
-   "youfive": "n05/five_s.ts"
+   "youfive": "n05/five_s.ts",
+   "giorno": "c21d6ff9b"
   },
   "n06/prove/n06.test.mjs": {
    "youfive": "n06/prove/five_n.ts"
@@ -31,10 +32,13 @@
    "youfive": "n06/prove/five_n.ts"
   },
   "n19/n15.test.mjs": {
-   "youfive": "n19/five_p.ts"
+   "youfive": "n19/five_p.ts",
+   "giorno": "0e267e3c3"
   },
   "n21/n21.test.mjs": {
-   "youfive": "n21/five_p21.ts"
+   "youfive": "n21/five_p21.ts",
+   "giorno": "4f4c26f52",
+   "nota": "«Diventa sponsor»: il finto YouFive salvato non è quello di quella prova; superata da «Porta un amico»"
   },
   "n30/n30.test.mjs": {
    "youfive": "n30/five_p30.ts"
@@ -43,7 +47,8 @@
    "youfive": "n30/five_p30.ts"
   },
   "n30e/prove/n41.test.mjs": {
-   "youfive": "n30e/prove/five_p40.ts"
+   "youfive": "n30e/prove/five_p40.ts",
+   "giorno": "88b7b3270"
   },
   "prove/vendita.test.mjs": {
    "youfive": "prove/five_o.ts"
@@ -91,9 +96,115 @@
   },
   "n12/n12.test.mjs": {
    "env": {
-    "CLIENT": "wk/wk267.js",
-    "WORKER": "wk/wk267.js",
+    "CLIENT": "wk/wk262.js",
+    "WORKER": "wk/wk264.js",
     "CHROME": "BROWSER"
+   }
+  },
+  "n30e/prove/n43.test.mjs": {
+   "cambia": [
+    [
+     "variant:'n42'",
+     "variant:'n43'"
+    ]
+   ]
+  },
+  "n14/n14.test.mjs": {
+   "cambia": [
+    [
+     "variant:'n14'",
+     "variant:'n14b'"
+    ]
+   ]
+  },
+  "n10/n10.test.mjs": {
+   "salta": "il finto YouFive che usava non è mai stato salvato nel repository"
+  },
+  "n13/n13.test.mjs": {
+   "salta": "il finto YouFive che usava non è mai stato salvato nel repository"
+  },
+  "n20/n19.test.mjs": {
+   "salta": "il finto YouFive che usava non è mai stato salvato nel repository"
+  },
+  "wk/n35.test.mjs": {
+   "salta": "il finto YouFive con «Porta un amico» che usava non è mai stato salvato nel repository"
+  },
+  "prove/facce_c.test.mjs": {
+   "salta": "il finto YouFive che usava non è mai stato salvato nel repository"
+  },
+  "n13/qr2.test.mjs": {
+   "cambia": [
+    [
+     "variant:'n10'",
+     "variant:'qr2'"
+    ]
+   ]
+  },
+  "prove/cv.test.mjs": {
+   "cambia": [
+    [
+     "variant:'chiaro'",
+     "variant:'chiaro2'"
+    ]
+   ]
+  },
+  "prove/dn.test.mjs": {
+   "cambia": [
+    [
+     "variant:'chiaro'",
+     "variant:'chiaro2'"
+    ]
+   ]
+  },
+  "prove/conti.test.mjs": {
+   "cambia": [
+    [
+     "variant:'chiaro'",
+     "variant:'chiaro1'"
+    ]
+   ]
+  },
+  "prove/porta.test.mjs": {
+   "cambia": [
+    [
+     "variant:'chiaro'",
+     "variant:'chiaro2'"
+    ]
+   ]
+  },
+  "consenso/porta.test.mjs": {
+   "cambia": [
+    [
+     "variant:'chiaro'",
+     "variant:'chiaro2'"
+    ]
+   ]
+  },
+  "prove/consenso.test.mjs": {
+   "salta": "provava la modifica del 27/12 su un file mai salvato; la stessa cosa è provata da consenso/consenso.test.mjs"
+  },
+  "a2/a2.test.mjs": {
+   "nota": "«orario proposto»: rossa anche da sola, causa non trovata; pagina del 28/12, superata"
+  },
+  "n21-piede/n21.test.mjs": {
+   "env": {
+    "W": "wk/wk330t-tre.js",
+    "C": "wk/wk309-tre.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n22-comodita/n22.test.mjs": {
+   "env": {
+    "W": "wk/wk330t-tre.js",
+    "C": "wk/wk309-tre.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n24-menu/n24.test.mjs": {
+   "env": {
+    "W": "wk/wk330t-tre.js",
+    "C": "wk/wk309-tre.js",
+    "KV": "prove/banco/archivio"
    }
   }
  }
