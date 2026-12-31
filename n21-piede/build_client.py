@@ -19,9 +19,9 @@ r("+'<p class=\"al2\">'+esc(D3().allergT)+'</p><a class=\"v3b\" href=\"tel:'+TEL
 function algH(id){var a=SO&&SO.alg&&SO.alg[String(id).split('~')[0]],l=a&&(a[L()]||a.fr),t=ALT[L()]||ALT.fr;return l&&l.length?'<div class="alg"><b>'+esc(t[0])+'</b>'+l.map(function(x){return '<i>'+esc(x)+'</i>';}).join('')+'</div><p class="al2">'+esc(t[1])+'</p>':'<p class="al2">'+esc(D3().allergT)+'</p>';}""")
 # banda cookie: «Impostazioni» accanto a «Dettagli»; i due bottoni restano uguali
 r("rel=\"noopener\">'+esc(t[1])+'</a></span><div><button type=\"button\" data-ck=\"n\">'","rel=\"noopener\">'+esc(t[1])+'</a> · <a href=\"/info/cookies?lang='+L()+'\">'+esc(CKI[L()]||CKI.fr)+'</a></span><div><button type=\"button\" data-ck=\"n\">'")
-r("function ckT(){return CKC[L()]||CKC.fr;}","var CKI="+j({k:v['s'] for k,v in X.CK.items()})+",CKP="+j({k:v['st'][2] for k,v in X.CK.items()})+";function ckT(){return CKC[L()]||CKC.fr;}")
+r("function ckT(){return CKC[L()]||CKC.fr;}","var CKI="+j({k:v['s'] for k,v in X.CK.items()})+",CKP21="+j({k:v['st'][2] for k,v in X.CK.items()})+";function ckT(){return CKC[L()]||CKC.fr;}")
 r("var t=ckT(),g=rossoCk.get();return '<div class=\"rw\">","var t=ckT(),g=rossoCk.raw?rossoCk.raw():rossoCk.get();return '<div class=\"rw\">")
-r("esc(g==='y'?t[4]:g==='n'?t[5]:t[6])","esc(g==='y'?t[4]:g==='n'?t[5]:g?CKP[L()]||CKP.fr:t[6])")
+r("esc(g==='y'?t[4]:g==='n'?t[5]:t[6])","esc(g==='y'?t[4]:g==='n'?t[5]:g?CKP21[L()]||CKP21.fr:t[6])")
 r("if(e.target.closest&&e.target.closest('#v3ckb'))ckAsk(true);","if(e.target.closest&&e.target.closest('#v3ckb'))location.href='/info/cookies?lang='+L();")
 s=s.rstrip('\n')+"""
 (function(){var s=document.createElement('style');s.id='v3n21';s.textContent="#v3more .ff .fl{margin:4px 0 0;text-align:center;color:#8b94a1;font:500 10.5px/1.3 Inter,system-ui,sans-serif}.alg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;margin:10px 0}.alg b{width:100%;font-size:.9rem}.alg i{font-style:normal;font-weight:700;font-size:.9rem;padding:6px 11px;border-radius:999px;border:1px solid #5b8dff;background:rgba(91,141,255,.16);color:#fff}";document.head.appendChild(s);})();
