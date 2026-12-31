@@ -1,5 +1,5 @@
 // Storie di Ciro, percorso intero: worker finito, archivio vero in locale, cron vero, Office a 360 px con i tasti toccati, i 15 file veri. Meta e GitHub finti: niente esce.
-// Uso: W=<worker> MOD=<cartella con miniflare@4 e playwright-core> ST=<cartella con storia-*> node --test c6/percorso.test.mjs
+// Uso: W=<worker> MOD=<cartella con miniflare@4 e playwright-core> ST=<cartella con storia-*> node --test c6-storie/percorso.test.mjs
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,readdirSync} from 'node:fs';import {createRequire} from 'node:module';
 const q=createRequire(process.env.MOD+'/x.js'),{Miniflare}=q('miniflare'),{chromium}=q('playwright-core');
 const O='https://office.rossopizzeria.be',S='https://rossopizzeria.be',PIN='123456',OUT=process.env.OUT||'/tmp',RAW='https://raw.githubusercontent.com/Maurizio72/builderall/'+'c'.repeat(40)+'/ciro/',DIR=process.env.ST;

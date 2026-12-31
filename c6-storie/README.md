@@ -16,9 +16,10 @@ Base wk314 (c52d65d3c9cc, online). Lo stesso script vale anche per wk314t, wk322
 - Meta non risponde: si guarda se è uscita, non si rimanda.
 
 ## Prove
-`W=… MOD=… ST=<cartella con storia-*> node --test c6/percorso.test.mjs` 7/7 su wk314 e wk322, con i 15 file veri. Prove di prima su wk314 + storie: c4 32/32, c4 percorso 3/3, c5 percorso 6/6.
+`W=… MOD=… ST=<cartella con storia-*> node --test c6-storie/percorso.test.mjs` 7/7 su wk314 e wk322, con i 15 file veri. Prove di prima su wk314 + storie: c4 32/32, c4 percorso 3/3, c5 percorso 6/6.
 Meta è finta. Non provato: Meta vera, telefono vero, sito di prova.
 
 ## ATTENZIONE
 - Le versioni nuove del sito devono contenere c6. Una versione SENZA c6 tratterebbe una storia approvata e non ancora uscita come un post normale. Prima di tornare indietro: «Ferma tutte».
 - Le raccolte in evidenza di Instagram si fanno a mano dall'app.
+- 31/12/2026: cartella rinominata da `c6` a `c6-storie`. In `c6` c'è già lo stato della copertina del COSTRUTTORE UNICO, che ora è di nuovo intatto. Lo script è identico: su wk322 dà d2abf172e6ce.
