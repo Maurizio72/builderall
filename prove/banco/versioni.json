@@ -37,5 +37,6 @@
  "n14b": {"server": "wk/wk273.js", "pagina": "wk/wk265.js"},
  "chiaro2": {"server": "wk/wk210.js", "pagina": "wk/wk212.js"},
  "n32": {"server": "wk/wk301.js", "pagina": "wk/wk302.js"},
- "chiaro1": {"server": "wk/wk200.js", "pagina": "wk/wk199.js"}
+ "chiaro1": {"server": "wk/wk200.js", "pagina": "wk/wk199.js"},
+ "porta28": {"server": "wk/wk251.js", "pagina": "wk/wk255.js"}
 }

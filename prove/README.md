@@ -15,7 +15,7 @@ Serve Node 22 e un Chrome (oppure `npx playwright install chromium`). `python3` 
 | provare una versione nuova | `WK=/percorso/worker.js V3=/percorso/pagina.js node tutte.mjs n41` |
 | un altro browser | `BROWSER_PROVE=/percorso/chrome` |
 | tenere le fotografie | `FOTO=/cartella` |
-| più o meno file insieme, minuti massimi per file | `INSIEME=3 MINUTI=12` |
+| più o meno file insieme, minuti massimi per file | `INSIEME=2 MINUTI=12` |
 
 ## Come è fatto
 - `banco/kit.mjs` e `banco/bench.mjs`: il sito in locale con archivio vuoto e YouFive finto. Prima il kit stava solo sul computer di un costruttore.

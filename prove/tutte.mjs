@@ -2,7 +2,7 @@
 import {spawn,execFileSync} from 'node:child_process';import {cpSync,existsSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,rmSync,symlinkSync,unlinkSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';import {basename,dirname,join,resolve} from 'node:path';import {fileURLToPath} from 'node:url';
 const QUI=dirname(fileURLToPath(import.meta.url)),REPO=dirname(QUI),arg=process.argv.slice(2),voglio=arg.filter(a=>!a.startsWith('-')),dice=arg.includes('--dettagli');
-const FIVE=process.env.YOUFIVE?resolve(process.env.YOUFIVE):'',INSIEME=Math.max(1,Number(process.env.INSIEME)||3),MAX=(Number(process.env.MINUTI)||12)*6e4;
+const FIVE=process.env.YOUFIVE?resolve(process.env.YOUFIVE):'',INSIEME=Math.max(1,Number(process.env.INSIEME)||2),MAX=(Number(process.env.MINUTI)||12)*6e4;
 if(!existsSync(QUI+'/node_modules/miniflare')){console.error('Prima, una volta sola:  cd prove && npm install');process.exit(2);}
 const chrome=process.env.BROWSER_PROVE||['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync)||'';
 const conf=JSON.parse(readFileSync(QUI+'/prove.json','utf8')),versioni=JSON.parse(readFileSync(QUI+'/banco/versioni.json','utf8'));
@@ -21,7 +21,7 @@ for(const [k,v] of Object.entries(versioni))for(const [nome,che] of [['worker.'+
 // ---- file finti: video e foto di un solo colore, allungati quando serve un file pesante (scatola «free»: un lettore MP4 la salta)
 const F=n=>readFileSync(QUI+'/banco/finti/'+n),libera=(n,k)=>{const x=Buffer.alloc(n,k);x.writeUInt32BE(n);x.write('free',4);return x;};mkdirSync(FOTO+'/ciro',{recursive:true});mkdirSync(FOTO+'/storie',{recursive:true});
 for(const n of ['a.mp4','oriz.mp4','lungo.mp4','cop.jpg'])writeFileSync(FOTO+'/ciro/'+n,F(n));writeFileSync(FOTO+'/ciro/big.mp4',Buffer.concat([F('a.mp4'),libera(conf.pesante,7)]));writeFileSync(FOTO+'/scontrino.jpg',F('cop.jpg'));
-conf.storie.forEach((n,i)=>writeFileSync(FOTO+'/storie/'+n,n.endsWith('mp4')?Buffer.concat([F('a.mp4'),libera(6e6+i*9e5,i)]):Buffer.concat([F('cop.jpg'),Buffer.alloc(9+i,i)])));
+conf.storie.forEach((n,i)=>writeFileSync(FOTO+'/storie/'+n,n.endsWith('mp4')?Buffer.concat([F('a.mp4'),libera(15e5+i*2e5,i)]):Buffer.concat([F('cop.jpg'),Buffer.alloc(9+i,i)])));
 // ---- le prove: tutti i *.test.mjs del repository
 const trova=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='node_modules'?[]:e.isDirectory()?trova(d+'/'+e.name):[d+'/'+e.name]);
 const file=trova(REPO).map(f=>f.slice(REPO.length+1)),test=file.filter(f=>f.endsWith('.test.mjs')&&(!voglio.length||voglio.some(v=>f.includes(v)))).sort();

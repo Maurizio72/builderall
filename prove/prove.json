@@ -176,7 +176,7 @@
    "cambia": [
     [
      "variant:'chiaro'",
-     "variant:'chiaro2'"
+     "variant:'porta28'"
     ]
    ]
   },
@@ -184,7 +184,13 @@
    "salta": "provava la modifica del 27/12 su un file mai salvato; la stessa cosa è provata da consenso/consenso.test.mjs"
   },
   "a2/a2.test.mjs": {
-   "nota": "«orario proposto»: rossa anche da sola, causa non trovata; pagina del 28/12, superata"
+   "perche": "la pagina di oggi ha altri tre .mp vuoti",
+   "cambia": [
+    [
+     "waitForSelector('.mp')",
+     "waitForSelector('.mp p')"
+    ]
+   ]
   },
   "n21-piede/n21.test.mjs": {
    "env": {
