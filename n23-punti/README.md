@@ -4,5 +4,5 @@ Sopra N-24. NON pubblicato. Regole e dato per YouFive: `docs/SPEC_PUNTI_IN_PIU.m
 - Costruzione: `build_server.py` e `build_client.py` sui file `-tre`. Testi in `testi.py`.
 - Archivio: `pd_on`, `pd_day` (classifica del giorno), `pd_seen` (da quando si vede una voce), `pd_no` (esclusi). Nasce spenta: sul sito di prova si accende dall'Office.
 ## Prove
-`n23.test.mjs` 12/12, `vero.test.mjs` 1/1; sopra N-23 di nuovo `n21` 15/15, `n22` 9/9, `n24` 10/10. In locale, 360 e 320 px, 4 lingue, YouFive finto.
+`n23.test.mjs` 13/13, `vero.test.mjs` 1/1; sopra N-23 di nuovo `n21` 15/15, `n22` 9/9, `n24` 10/10. In locale, 360 e 320 px, 4 lingue, YouFive finto.
 NON provato: sito di prova online, telefono vero, stima vera di YouFive (i punti delle foto sono inventati).
