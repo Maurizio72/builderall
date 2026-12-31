@@ -1,0 +1,33 @@
+# N-24 lato server, sopra N-22. Uso: build_server.py src dst
+import sys,json
+src,dst=sys.argv[1:3];s=open(src,newline='',encoding='utf8').read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:110]);s=s.replace(a,b)
+r("/* ===== ROSSO OFFICE v2 — server ===== */","""/* ===== N-24 (31/12/2026) «Da dove parte il menu»: oggi · care · prova. Nasce su «oggi». La prova conta solo le visite con il consenso, senza nomi. ===== */
+const msGet=async env=>{const v=await env.SITE.get('menu_start',{cacheTtl:30}).catch(()=>null);return ['care','prova'].includes(v)?v:'oggi';};
+async function msOffice(env,u,b,ctx){const tt=u.hostname.endsWith('workers.dev')?1:0,host=tt?u.hostname:'rossopizzeria.be';if(b.set!==undefined){if(!['oggi','care','prova'].includes(b.set))return PZJ({ok:false,reason:'bad'},400);if(b.set==='prova'&&(await env.SITE.get('menu_start'))!=='prova')await env.SITE.put('menu_start_ts',String(Date.now()));await env.SITE.put('menu_start',b.set);}
+ await fvLoad(env,!!tt,ctx);const from=Math.max(Number(await env.SITE.get('menu_start_ts'))||0,Date.now()-60*864e5),mode=b.set||await env.SITE.get('menu_start')||'oggi',pz=new Map(CATL.filter(c=>c.c===(CATL.some(x=>x.c==='pz')?'pz':CATL[0]&&CATL[0].c)).map(c=>[c.n,c.p])),q=(x,...a)=>env.DB.prepare(x).bind(...a).all().then(r=>r.results||[]).catch(()=>[]);
+ const S="FROM sess s WHERE s.host=?1 AND s.ts>=?2 AND s.var IN ('m24:a','m24:b') AND EXISTS(SELECT 1 FROM ev e WHERE e.sid=s.id AND e.host=s.host AND e.type='menu_open')",V=await q('SELECT s.var v,COUNT(*) n '+S+' GROUP BY s.var',host,from),E=await q("SELECT s.var v,e.type t,e.item i,e.v x,e.sid d FROM ev e JOIN sess s ON s.id=e.sid WHERE e.host=?1 AND s.ts>=?2 AND s.var IN ('m24:a','m24:b') AND e.type IN ('add_to_cart','order_submit') LIMIT 20000",host,from),avg=l=>l.length?Math.round(l.reduce((a,x)=>a+x,0)/l.length*100)/100:null;
+ const side=k=>{const v='m24:'+k,n=(V.find(x=>x.v===v)||{n:0}).n,e=E.filter(x=>x.v===v),o=e.filter(x=>x.t==='order_submit'),w=new Set(o.map(x=>x.d)).size;return {n,ord:w,pizza:avg(e.filter(x=>x.t==='add_to_cart'&&pz.has(x.i)).map(x=>pz.get(x.i))),tick:avg(o.map(x=>Number(x.x)||0)),out:n?Math.round(Math.max(0,n-w)/n*100):null};};
+ return PZJ({ok:true,mode,since:from,a:side('a'),b:side('b')});}
+
+/* ===== ROSSO OFFICE v2 — server ===== */""")
+r("OUT=OUT.replace('<head>',()=>'<head>'+","{const ms=await msGet(env);OUT=OUT.replace('<head>',()=>'<head>'+(ms==='oggi'?'':'<script>window.MS24=\"'+ms+'\"</script>'));}OUT=OUT.replace('<head>',()=>'<head>'+")
+r("if(u.pathname==='/api/banco/soop'){","if(u.pathname==='/api/banco/soms'){if(role!=='admin')return PZJ({ok:false,reason:'forbidden'},403);return msOffice(env,u,b);}\nif(u.pathname==='/api/banco/soop'){")
+T={'it':dict(h='🍕 Da dove parte il menu',m={'oggi':'Come oggi','care':'Dalle più care','prova':'Prova: metà e metà'},x={'oggi':'Il menu si apre nell’ordine di sempre.','care':'Il menu si apre sulla pizza più cara, passa da solo alla seconda e alla terza, poi si ferma. Un tocco del cliente lo ferma subito.','prova':'Una visita sì e una no parte dalle più care. Qui sotto vedi quale funziona meglio.'},c=['','Come oggi','Più care'],r=['Visite nel menu','Ordini inviati','Prezzo medio della pizza','Scontrino medio','Escono senza ordinare'],few='Ancora pochi dati: aspetta almeno 100 visite e 20 ordini per parte prima di scegliere.',ok='Dati sufficienti per un primo confronto.',note='Solo visite con il consenso. Nessun nome.',err='Non riesco a leggere la prova. Riprova.'),
+'fr':dict(h='🍕 Par où commence la carte',m={'oggi':'Comme aujourd’hui','care':'Par les plus chères','prova':'Test : moitié-moitié'},x={'oggi':'La carte s’ouvre dans l’ordre habituel.','care':'La carte s’ouvre sur la pizza la plus chère, passe seule à la deuxième puis à la troisième, et s’arrête. Un geste du client l’arrête tout de suite.','prova':'Une visite sur deux commence par les plus chères. Ci-dessous, vous voyez ce qui marche le mieux.'},c=['','Comme aujourd’hui','Plus chères'],r=['Visites de la carte','Commandes envoyées','Prix moyen de la pizza','Panier moyen','Partent sans commander'],few='Encore peu de données : attendez au moins 100 visites et 20 commandes par côté avant de choisir.',ok='Assez de données pour une première comparaison.',note='Seulement les visites avec consentement. Aucun nom.',err='Impossible de lire le test. Réessayez.')}
+for k,l in (('OFFICE_JS','it'),('OFFICE_JS_FR','fr')):
+    p=s.index('const '+k+'="');q=s.index('\n',p);m=json.loads(s[p+len('const '+k+'='):q].rstrip('\r').rstrip(';'))
+    def z(a,b):
+        global m
+        assert m.count(a)==1,(k,m.count(a),a[:90]);m=m.replace(a,b)
+    z("async function loadProd(){","const MST24="+json.dumps(T[l],ensure_ascii=False)+""";
+async function ms24(q){if(ROLE!=='admin')return;let el=$('ms24');if(!el){el=document.createElement('div');el.id='ms24';el.className='card ms24';$('prod').before(el);}const t=MST24,r=await api('soms',q||{});if(!r.ok){el.innerHTML='<b>'+t.h+'</b><br><small>'+t.err+'</small>';return;}
+ const f=[x=>x.n,x=>x.ord,x=>x.pizza==null?'–':eur(x.pizza),x=>x.tick==null?'–':eur(x.tick),x=>x.out==null?'–':x.out+' %'],few=Math.min(r.a.n,r.b.n)<100||Math.min(r.a.ord,r.b.ord)<20;
+ el.innerHTML='<b>'+t.h+'</b><div class="ms3" role="group">'+Object.keys(t.m).map(k=>'<button type="button" data-ms="'+k+'" aria-pressed="'+(k===r.mode)+'">'+t.m[k]+'</button>').join('')+'</div><small>'+t.x[r.mode]+'</small>'+(r.mode==='prova'||r.a.n+r.b.n?'<div class="mst">'+t.c.map(x=>'<i>'+x+'</i>').join('')+t.r.map((x,i)=>'<span>'+x+'</span><b>'+f[i](r.a)+'</b><b>'+f[i](r.b)+'</b>').join('')+'</div><small>'+(few?'⏳ '+t.few:'✓ '+t.ok)+' '+t.note+'</small>':'');
+ el.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;el.querySelectorAll('[data-ms]').forEach(x=>x.disabled=true);ms24({set:b.dataset.ms});});}
+async function loadProd(){ms24();""")
+    s=s[:p]+'const '+k+'='+json.dumps(m,ensure_ascii=False)+';'+s[q:]
+r(".op p{margin:8px 0;",".ms3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 8px}.ms3 button{min-height:52px;padding:4px;border-radius:13px;border:1.5px solid #2a3240;background:#171c26;color:#fff;font:700 .86rem/1.15 Inter,system-ui,sans-serif}.ms3 [aria-pressed=true]{border-color:#2ee59d;background:rgba(46,229,157,.15)}.mst{display:grid;grid-template-columns:1fr auto auto;gap:0 14px;margin:8px 0}.mst>*{padding:8px 0;border-bottom:1px solid #262c36;font-style:normal;font-size:.9rem;line-height:1.2}.mst i{color:#9aa4b2;font-size:.74rem;text-align:right;max-width:84px;align-self:end}.mst b{text-align:right;white-space:nowrap}.mst span{color:#cfd5db}.op p{margin:8px 0;")
+open(dst,'w',newline='',encoding='utf8').write(s)
