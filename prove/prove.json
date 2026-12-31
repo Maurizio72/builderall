@@ -1,0 +1,100 @@
+{
+ "pesante": 36000000,
+ "storie": [
+  "storia-asmr-1.jpg",
+  "storia-asmr-2.mp4",
+  "storia-commander-1.jpg",
+  "storia-commander-2.jpg",
+  "storia-commander-3.jpg",
+  "storia-comptoir-1.jpg",
+  "storia-comptoir-2.mp4",
+  "storia-comptoir-3.mp4",
+  "storia-comptoir-4.mp4",
+  "storia-comptoir-5.mp4",
+  "storia-gagnants-1.jpg",
+  "storia-gagnants-2.mp4",
+  "storia-recettes-1.jpg",
+  "storia-recettes-2.mp4",
+  "storia-recettes-3.mp4"
+ ],
+ "file": {
+  "codici/codici.test.mjs": {
+   "youfive": "codici/five_cod.ts"
+  },
+  "n05/n05five.test.mjs": {
+   "youfive": "n05/five_s.ts"
+  },
+  "n06/prove/n06.test.mjs": {
+   "youfive": "n06/prove/five_n.ts"
+  },
+  "n06/prove/n06ui.test.mjs": {
+   "youfive": "n06/prove/five_n.ts"
+  },
+  "n19/n15.test.mjs": {
+   "youfive": "n19/five_p.ts"
+  },
+  "n21/n21.test.mjs": {
+   "youfive": "n21/five_p21.ts"
+  },
+  "n30/n30.test.mjs": {
+   "youfive": "n30/five_p30.ts"
+  },
+  "n31/n31.test.mjs": {
+   "youfive": "n30/five_p30.ts"
+  },
+  "n30e/prove/n41.test.mjs": {
+   "youfive": "n30e/prove/five_p40.ts"
+  },
+  "prove/vendita.test.mjs": {
+   "youfive": "prove/five_o.ts"
+  },
+  "n30e/prove/n41t.test.mjs": {
+   "env": {
+    "WKT": "wk/wk330t.js"
+   }
+  },
+  "c4/c4.test.mjs": {
+   "env": {
+    "W": "wk/wk330.js"
+   }
+  },
+  "c4/percorso.test.mjs": {
+   "env": {
+    "W": "wk/wk330.js"
+   }
+  },
+  "c6-storie/percorso.test.mjs": {
+   "env": {
+    "W": "wk/wk330.js",
+    "ST": "FOTO/storie"
+   }
+  },
+  "c5/percorso.test.mjs": {
+   "env": {
+    "W": "wk/wk330.js",
+    "VID": "FOTO/ciro/a.mp4",
+    "COV": "FOTO/ciro/cop.jpg"
+   }
+  },
+  "consenso/consenso.test.mjs": {
+   "perche": "la pagina di oggi ha già il consenso: non si applica due volte",
+   "cambia": [
+    [
+     "import {consenso} from",
+     "import {consenso as giaFatto} from"
+    ],
+    [
+     "JSON.parse(consenso(JSON.stringify(",
+     "JSON.parse(String(JSON.stringify("
+    ]
+   ]
+  },
+  "n12/n12.test.mjs": {
+   "env": {
+    "CLIENT": "wk/wk267.js",
+    "WORKER": "wk/wk267.js",
+    "CHROME": "BROWSER"
+   }
+  }
+ }
+}
