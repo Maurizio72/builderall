@@ -1,5 +1,5 @@
 # Storie dal cassetto di Ciro (Instagram e Facebook) · COSTRUTTORE 4, 31/12/2026
-Richiesta del DIRETTORE ARTISTICO. NON pubblicato: online solo con «invia» di Maurizio.
+Richiesta del DIRETTORE ARTISTICO. **PUBBLICATO 31/12/2026 01:08** sul sito vero: ed014be6228a, versione Cloudflare 30212ec8. Parola di Maurizio: «invia» (01:06). Ritorno: versione faa5f35c (wk314), dopo «Ferma tutte». Sito di prova non toccato.
 Base wk314 (c52d65d3c9cc, online). Lo stesso script vale anche per wk314t, wk322, wk322t.
 
 ## Scheda: KV `ciro_in_<codice>`
