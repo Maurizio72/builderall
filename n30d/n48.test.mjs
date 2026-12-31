@@ -9,7 +9,7 @@ test.before(async()=>{mf=new Miniflare({modules:true,scriptPath:process.env.WKT,
 test.after(async()=>{await br?.close();await mf.dispose();setTimeout(()=>process.exit(),200);});
 const ord=async(x={})=>{const m=(await J('/api/order/menu')).j,id=n=>m.cat.find(c=>c.n===n).id;return (await J('/api/order',{lang:'it',mode:'delivery',pay:'cash',slot:m.slots.at(-1)||'asap',name:'Finto Prova',phone:'0470'+(ph++),addr:'Rue de la Preuve 12, 1400 Nivelles',email:'finto@x.be',pts:true,items:[{id:id('Margherita'),q:3}],...x})).j;};
 const B=(b,ck=own)=>O('soblock',b,ck),quanti=async()=>(await db.prepare('SELECT count(*) n FROM site_orders').first()).n;let A;
-test('spento: nessuna domanda in più e tutti ordinano; chi non è entrato o non è titolare non può',async()=>{
+test('spento: tutti ordinano; chi non è entrato o non è titolare non può',async()=>{
  A=await ord();assert.equal(A.ok,true,JSON.stringify(A));assert.equal((await J('/api/order/menu')).j.bl,undefined);
  assert.deepEqual(await O('soblock',{op:'can'}),{ok:true,in:false,can:false});assert.equal((await O('soblock',{op:'block',id:A.id,kinds:['email'],reason:'fake'})).reason,'bl_in');assert.equal((await B({op:'can'},jim)).can,false);assert.equal((await B({op:'set',on:true},jim)).reason,'bl_perm');
  const c=await B({op:'can'});assert.deepEqual([c.can,c.owner,c.ready],[true,true,true]);assert.equal((await B({op:'set',on:false})).ok,true);assert.equal((await B({op:'options',id:A.id})).reason,'bl_off');assert.equal((await B({op:'set',on:true})).ok,true);assert.equal((await J('/api/order/menu')).j.bl,1);});
@@ -19,6 +19,11 @@ test('blocca ciò che si sceglie; il rifiuto arriva prima di creare l’ordine e
  assert.deepEqual(await B({op:'block',id:A.id,kinds:['email','address'],reason:'fake'}),{ok:true,n:2});const n=await quanti();
  assert.deepEqual(await ord({addr:'Rue Autre 3, 1400 Nivelles'}),{ok:false,reason:'blocked'});assert.deepEqual(await ord({email:'altra@x.be'}),{ok:false,reason:'blocked'});assert.equal(await quanti(),n,'nessun ordine creato');
  const ok=await ord({email:'vera@x.be',addr:'Rue de la Preuve 14, 1400 Nivelles'});assert.equal(ok.ok,true,JSON.stringify(ok));assert.equal((await ord({mode:'pickup',addr:'',email:'ritiro@x.be'})).ok,true,'l’indirizzo vale solo per la consegna');});
+test('acceso o spento dall’app: il sito lo impara dall’ordine che arriva, al massimo ogni due minuti da spento',async()=>{
+ const L=JSON.parse((await db.prepare("SELECT v FROM kvp WHERE k='sim_bl'").first()).v),flag=async()=>(await db.prepare("SELECT v FROM kvp WHERE k='bl_on'").first()).v,vai=()=>db.prepare("DELETE FROM so_gate WHERE k='bl'").run();
+ await kv('sim_bl',JSON.stringify({...L,on:false}));assert.equal((await ord({addr:'Rue Autre 5, 1400 Nivelles'})).ok,true);assert.equal(await flag(),'0','spento dall’app: imparato subito');
+ await vai();assert.equal((await ord({email:'uno@x.be',addr:'Rue Autre 6, 1400 Nivelles'})).ok,true);await kv('sim_bl',JSON.stringify(L));assert.equal((await ord({addr:'Rue Autre 7, 1400 Nivelles'})).ok,true,'entro due minuti non richiede');assert.equal(await flag(),'0');
+ await vai();assert.deepEqual(await ord({addr:'Rue Autre 8, 1400 Nivelles'}),{ok:false,reason:'blocked'},'il primo ordine dopo l’accensione è già controllato');assert.equal(await flag(),'1');});
 test('YouFive che non risponde non ferma nessuno; niente dati di clienti nella memoria del sito',async()=>{
  await kv('sim_bl','rotto');assert.equal((await ord({addr:'Rue Autre 4, 1400 Nivelles'})).ok,true);await kv('sim_bl',JSON.stringify({on:true,rows:[]}));await B({op:'block',id:A.id,kinds:['email'],reason:'fake'});
  const all=(await db.prepare("SELECT k,v FROM kvp WHERE k NOT LIKE 'sim_%' AND k NOT LIKE 'prova_js%'").all()).results;assert.ok(!JSON.stringify(all).includes('finto@x.be'));assert.equal(all.find(x=>x.k==='bl_on').v,'1');});

@@ -3,7 +3,7 @@
 Uso: python3 n30d/build.py server <src> <dst> · python3 n30d/build.py pagina <src> <dst>
 
 La casa del dato è YouFive (porta site-block, PR 804). Il sito chiede solo «sì o no» prima di creare un ordine di consegna o ritiro; se YouFive non risponde l'ordine parte.
-Nasce spento: senza la voce «bl_on» il sito non fa nessuna domanda in più. Mai il motivo al cliente. Niente sul sito vero senza l'«invia» di Maurizio."""
+Nasce spento: senza la voce «bl_on» il sito chiede al massimo ogni due minuti, con un ordine in arrivo (1,5 secondi al più), se il titolare l'ha acceso dall'app o dal PC. Mai il motivo al cliente. Niente sul sito vero senza l'«invia» di Maurizio."""
 import json,re,sys
 def one(s,a,b,n=1):
     c=s.count(a);assert c==n,(c,a[:140]);return s.replace(a,b)
@@ -19,7 +19,8 @@ SRV=r"""
 const BL_L='bl_on',blOn=async env=>(await env.SITE.get(BL_L,{cacheTtl:60}).catch(()=>null))==='1',blKeep=async(env,on)=>{if(on!==((await env.SITE.get(BL_L).catch(()=>null))==='1'))await env.SITE.put(BL_L,on?'1':'0');};
 const BL_E={BLOCK_FORBIDDEN:'bl_perm',BLOCK_OFF:'bl_off',BLOCK_NOT_READY:'bl_wait',ADDRESS_INCOMPLETE:'bl_addr',NOTHING_TO_BLOCK:'bl_none',SESSION_EXPIRED:'bl_in',ORDER_NOT_FOUND:'bl_nf'},BL_K=['address','email','device','phone'],BL_D=/^[A-Za-z0-9_-]{16,80}$/;
 /* Prima di creare l'ordine. Un guasto non chiude il negozio: senza risposta entro 2,5 secondi l'ordine parte. */
-async function blStop(env,tt,x){if(!await blOn(env))return false;const r=await taFive(env,'/site-block',{action:'check',test:!!tt,phone:x.phone,...(x.addr?{address:x.addr}:{}),...(x.email?{email:x.email}:{}),...(typeof x.dv==='string'&&BL_D.test(x.dv)?{device:x.dv}:{})},2500);return r.s===200&&r.j.blocked===true;}
+/* Accesa o spenta la decide il titolare, anche dall'app o dal PC: a funzione spenta il sito lo richiede al massimo ogni due minuti, con il primo ordine che arriva. */
+async function blStop(env,tt,x){const known=await blOn(env);if(!known&&!await frnTake(env,'bl',12e4))return false;const r=await taFive(env,'/site-block',{action:'check',test:!!tt,phone:x.phone,...(x.addr?{address:x.addr}:{}),...(x.email?{email:x.email}:{}),...(typeof x.dv==='string'&&BL_D.test(x.dv)?{device:x.dv}:{})},known?2500:1500);if(r.s!==200)return false;if(typeof r.j.on==='boolean'&&r.j.on!==known)await blKeep(env,r.j.on);return r.j.blocked===true;}
 async function blOffice(env,req,test,b){const me=await ckAs(env,req),op=String(b.op||'');if(!me)return SOJ(op==='can'?{ok:true,in:false,can:false}:{ok:false,reason:'bl_in'});
  const ask=async(x,ms)=>{const r=await taFive(env,'/site-block',{...x,as:me.ft},ms||8000);if(r.j&&r.j.error==='SESSION_EXPIRED')await chDrop(env,req);return r;},no=r=>SOJ({ok:false,reason:BL_E[r.j&&r.j.error]||'bl_net'});
  if(op==='can'){const r=await ask({action:'can'},5000);if(r.j&&r.j.error==='SESSION_EXPIRED')return SOJ({ok:true,in:false,can:false});if(r.s!==200)return SOJ({ok:true,in:true,can:false,off:true});if(r.j.ready)await blKeep(env,r.j.enabled===true);return SOJ({ok:true,in:true,can:r.j.can===true,owner:r.j.owner===true,on:r.j.enabled===true,ready:r.j.ready===true});}
@@ -33,8 +34,8 @@ async function blOffice(env,req,test,b){const me=await ckAs(env,req),op=String(b
  const r=await ask({action:'block',...x,kinds,reason:b.reason});return r.s===200?SOJ({ok:true,n:Number(r.j.blocked)||0}):no(r);}
 """
 # YouFive finto della prova: stesse regole della porta vera, confronto semplice (minuscole e spazi), niente esce.
-SIM=r""" if(p==='site-block'){const A='sim_bl',L=JSON.parse(await kvG(A)||'{"on":true,"rows":[]}'),N=x=>String(x||'').toLowerCase().replace(/[^a-z0-9@]+/g,' ').trim(),V=o=>({address:N(o.addr||o.address),email:N(o.email),phone:String(o.phone||'').replace(/\D/g,'').slice(-9),device:o.device||''}),hit=f=>L.rows.filter(r=>r.until>Date.now()&&f[r.kind]&&r.v===f[r.kind]).map(r=>r.kind);
-  if(b.action==='check')return J({blocked:L.on&&hit(V(b)).length>0});const e=await kvG('sim_s_'+b.as),st=SIM_ST[e],own=e===SIM_OWN;if(!st)return J({error:'SESSION_EXPIRED'},409);if(b.action==='can')return J({name:st[0],can:own,owner:own,enabled:L.on,ready:true});if(!own)return J({error:'BLOCK_FORBIDDEN'},409);
+SIM=r""" if(p==='site-block'){const A='sim_bl',L=JSON.parse(await kvG(A)||'{"on":false,"rows":[]}'),N=x=>String(x||'').toLowerCase().replace(/[^a-z0-9@]+/g,' ').trim(),V=o=>({address:N(o.addr||o.address),email:N(o.email),phone:String(o.phone||'').replace(/\D/g,'').slice(-9),device:o.device||''}),hit=f=>L.rows.filter(r=>r.until>Date.now()&&f[r.kind]&&r.v===f[r.kind]).map(r=>r.kind);
+  if(b.action==='check')return J({blocked:L.on&&hit(V(b)).length>0,on:L.on});const e=await kvG('sim_s_'+b.as),st=SIM_ST[e],own=e===SIM_OWN;if(!st)return J({error:'SESSION_EXPIRED'},409);if(b.action==='can')return J({name:st[0],can:own,owner:own,enabled:L.on,ready:true});if(!own)return J({error:'BLOCK_FORBIDDEN'},409);
   if(b.action==='set'){L.on=b.enabled;await kvS(A,JSON.stringify(L));return J({ok:true});}if(b.action==='list')return J({rows:L.rows.filter(r=>r.until>Date.now()).map(r=>({id:r.id,kind:r.kind,hint:r.hint,reason:r.reason,code:r.code,by:'Maurizio',at:new Date(r.at).toISOString(),until:new Date(r.until).toISOString()}))});
   if(b.action==='unblock'||b.action==='renew'){const r=L.rows.find(x=>x.id===b.id);if(r)r.until=b.action==='renew'?Date.now()+365*864e5:0;L.rows=L.rows.filter(x=>x.until>0);await kvS(A,JSON.stringify(L));return J({ok:true});}
   if(!L.on)return J({error:'BLOCK_OFF'},409);const o=await PR_DB.prepare('SELECT code,phone,addr,email FROM site_orders WHERE id=?1').bind(b.orderId).first();if(!o)return J({error:'ORDER_NOT_FOUND'},404);const f=V({...o,device:b.device}),H={address:f.address.replace(/[^a-z]/g,'').slice(0,1).toUpperCase()+'…',email:f.email.slice(0,1).toUpperCase()+'…',phone:'…'+f.phone.slice(-3),device:''},now=hit(f);
