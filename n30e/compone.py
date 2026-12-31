@@ -3,6 +3,7 @@
 Uso: python3 n30e/compone.py wk314.js <uscita>.js [cartella delle storie]
 
 c6 è obbligatoria (COSTRUTTORE 4, 31/12/2026): senza, una storia approvata e non ancora uscita partirebbe come post normale.
+ONLINE dal 31/12/2026 10:42: wk324 = cd9b3400fdc3, Cloudflare f37f96d3 («Mettila direttamente live» 10:29; pausa pranzo «mettila live subito» 10:30). Ritorno: 30212ec8.
 Prima di tornare a una versione senza c6: Office, «Ferma tutte». Le storie sono online dal 31/12/2026 01:08 (wk314 + storie = ed014be6228a, Cloudflare 30212ec8). Base sempre wk314.js pulito. Niente sul sito vero senza l'«invia» di Maurizio."""
 import os,subprocess,sys,tempfile
 R='/home/claude/rosso-media/';sys.path[:0]=[R+'wk',R+'n30e']
