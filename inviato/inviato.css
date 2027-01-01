@@ -55,6 +55,7 @@
 #v3cart:has(.v3ok.j3) .bf{gap:5px!important;padding-top:4px!important}
 #v3cart:has(.v3ok.j3) .bf .v3b{min-height:38px!important;height:38px!important}
 .v3ok.dnt.j4>.v3tl{display:none!important}
+.v3ok.dnt.j4{overflow-y:auto!important}
 .v3ok.dnt.j3>.v3win{padding:5px 10px!important}
 .v3ok.dnt.j3>.v3win>b{font-size:.92rem!important}
 .v3ok.dnt.j3>.dnb button{min-height:38px}

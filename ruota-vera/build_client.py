@@ -1,4 +1,4 @@
-# La ruota sulla pagina vera in linea (wk343p-grafica, b75168af7473). Uso: build_client.py src dst. Solo n23-punti e la frase per l'ordine arrivato a posti finiti.
+# La ruota sulla pagina vera in linea (wk345p-grafica, a8e6f4a49650). Uso: build_client.py src dst. Solo n23-punti e la frase per l'ordine arrivato a posti finiti.
 import sys,os,json,subprocess,importlib.util as iu
 D=os.path.dirname(os.path.abspath(__file__));sp=iu.spec_from_file_location('tv',D+'/testi.py');X=iu.module_from_spec(sp);sp.loader.exec_module(X)
 subprocess.run([sys.executable,D+'/../n23-punti/build_client.py',*sys.argv[1:3]],check=True)

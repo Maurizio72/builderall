@@ -312,7 +312,7 @@
   "grafica/grafica.test.mjs": {
    "env": {
     "W": "wk/wk341t.js",
-    "C": "wk/wk343p-grafica.js",
+    "C": "wk/wk345p-grafica.js",
     "V": "wk/wk341-n23.js",
     "KV": "prove/banco/archivio"
    }
@@ -376,7 +376,7 @@
   "ruota-vera/vera.test.mjs": {
    "env": {
     "V": "wk/wk344-ruota.js",
-    "C": "wk/wk344p-ruota.js",
+    "C": "wk/wk346p-ruota.js",
     "KV": "prove/banco/archivio"
    }
   }
