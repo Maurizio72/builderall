@@ -212,6 +212,155 @@
     "C": "wk/wk309-tre.js",
     "KV": "prove/banco/archivio"
    }
+  },
+  "i26a/i26a.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "i51/i51.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "inviato/inviato.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n23-punti/five.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n23-punti/n23.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n23-punti/vero.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n29/n29.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "ordina-prima/ordina.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "punti-qui/punti.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "senza-codice/link.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "verifica/verifica.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "misura/misura.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "grafica/grafica.test.mjs": {
+   "env": {
+    "W": "wk/wk341t.js",
+    "C": "wk/wk343p-grafica.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "banda/schermate.test.mjs": {
+   "env": {
+    "WKT": "wk/wk341t.js",
+    "PAG": "wk/wk342p.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "interruttori/interruttori.test.mjs": {
+   "env": {
+    "WKT": "wk/wk341t-n23.js",
+    "PAG": "wk/wk342p-punti.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n30d/n48.test.mjs": {
+   "env": {
+    "WKT": "wk/wk333t.js",
+    "PAG": "wk/wk333p.js"
+   }
+  },
+  "n31/n49.test.mjs": {
+   "env": {
+    "WKT": "wk/wk341t.js",
+    "PAG": "wk/wk342p.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n32/schermate.test.mjs": {
+   "env": {
+    "WKT": "wk/wk341t.js",
+    "PAG": "wk/wk342p.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "n31/commento.test.mjs": {
+   "env": {
+    "W": "wk/wk341.js"
+   }
+  },
+  "n32/percorso.test.mjs": {
+   "five": true,
+   "env": {
+    "W": "wk/wk341.js"
+   }
   }
  }
 }
