@@ -18,6 +18,8 @@ r("bndPaint();if(CS==='info'){fitF();","pdMount();bndPaint();if(CS==='info'){fit
 r("else CART[id]=Math.min(20,q);cSave();}","else CART[id]=Math.min(20,q);cSave();if(SO&&SO.pd)pdLoad();}")
 r("var nv0=JSON.stringify([o.nv||null,o.pe||null]);o.nv=j.nv||null;o.pe=j.pe||null;","var nv0=JSON.stringify([o.nv||null,o.pe||null,o.po||null]);o.nv=j.nv||null;o.pe=j.pe||null;o.po=j.po||null;")
 r("nv0!==JSON.stringify([o.nv,o.pe])","nv0!==JSON.stringify([o.nv,o.pe,o.po])")
-r(".replace('{e}',eur(q.eur)+' €');}",".replace('{e}',eur(q.eur)+' €');if(ok&&$3('v3pdh')){var z=13;b.style.fontSize='13px';while(b.scrollWidth>b.clientWidth+1&&z>9.5){z-=.5;b.style.fontSize=z+'px';}}}")
+r(".replace('{e}',eur(q.eur)+' €');}",".replace('{e}',eur(q.eur)+' €');if(ok&&$3('v3pdh')){var z=13;b.style.fontSize='13px';while(b.scrollWidth>b.clientWidth+1&&z>9.5){z-=.5;if(z<11&&/\\)$/.test(b.textContent)){b.textContent=b.textContent.replace(/\\s*\\([^)]*\\)$/,'');z=13;}b.style.fontSize=z+'px';}}}")
+# i punti dell'offerta presa si sommano alla riga «vous gagnez»: 105 + 1 000
+r("b.textContent='⭐ '+n7().earn.replace('{p}',rtN(q.points)).replace('{e}',eur(q.eur)+' €')","b.textContent='⭐ '+n7().earn.replace('{p}',rtN(q.points)+(pdOrd()?' + '+rtN(pdPick().x.x):'')).replace('{e}',eur(q.eur+(pdOrd()?pdPick().x.x/100:0))+' €')")
 r('var CSS_STAGE="','var CSS_STAGE="'+css)
 open(sys.argv[2],'w',newline='',encoding='utf8').write(s)
