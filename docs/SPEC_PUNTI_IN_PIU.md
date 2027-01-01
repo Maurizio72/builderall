@@ -1,6 +1,16 @@
 # N-23 · Offerta del momento nel carrello (la «roulette») · specifica corta
 COSTRUTTORE 4, 31/12/2026. Parole di Maurizio: 17:24 «prendi anche questo»; 17:26 «le cose che si vendono meno»; 20:33 «un giochino che scorre tutti i prodotti e quando si ferma, se lui carica quel prodotto avrà l'equivalente in punti… lo facciamo a quelli che non vincono il tiramisù»; 20:39 tre al giorno, «tt il locale».
 
+## Aggiornata l'1/1/2027 (vale questo, dove il testo sotto dice altro)
+- Al posto della banda e del rullo c'è la RUOTA: la gira il cliente, si ferma sempre sul prodotto deciso dal server.
+- **Legge il carrello** (Maurizio, 15:34): si offre solo una categoria che MANCA; fra più categorie mancanti prima la scelta del titolare, poi il meno venduto. Carrello completo = niente ruota. Le categorie che si completano sono un dato del locale: `suggest` nel menu di YouFive, altrimenti la chiave `pd_grp`.
+- **Scelta del titolare** (fino a 7 prodotti, uno al giorno): comanda nella sua categoria.
+- Serve almeno un altro prodotto nell'ordine (scheda 51).
+- **Contrassegno** (`k`, `plusk`): il server lo dà solo con un'offerta che ha proposto. Con il contrassegno l'offerta presa resta anche se il carrello cambia; senza, si accetta solo se la categoria manca davvero.
+- **Rifiuto**: il server non dice mai perché. «L'hai già avuta oggi» lo scrive solo il telefono che l'ha presa. Resta deducibile da chi prova: offerte ancora disponibili e rifiuto = quel numero oggi l'ha presa (da leggere prima del sito vero).
+- **Segreto**: impronta del cliente e contrassegno sono firmati con `FIVE_SITE_PASS_SECRET`. Se manca, l'offerta è spenta.
+- Punto 8 superato: finite le offerte la ruota non c'è e tornano i suggerimenti.
+
 ## Il cliente
 Primo passo del carrello, dentro la banda gialla (mai un popup): i prodotti scorrono 2 secondi e si fermano su uno. Prodotto, prezzo, punti, quante offerte restano oggi (numero vero), «Aggiungi». Un tocco ferma il rullo; il tasto compare solo a rullo fermo. Una volta per visita; con «meno movimento» niente rullo. Dopo il tocco: «Aggiunto» e «Togli».
 Nella ricevuta: «N punti a ordine concluso», poi «sono arrivati».
