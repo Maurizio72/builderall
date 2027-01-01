@@ -393,6 +393,9 @@
     "C": "wk/wk342p-punti.js",
     "KV": "prove/banco/archivio"
    }
+  },
+  "prove/corsa.test.mjs": {
+   "alle": "13:00"
   }
  }
 }
