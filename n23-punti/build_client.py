@@ -14,7 +14,7 @@ r("prize:j.prize||null,id:j.id,","prize:j.prize||null,plus:(j.plus&&pdHad(1),j.p
 r("CART={};CHG=[];SNAP=null;CHK=false;PTS=PTC","pdSet('');PD.t=0;CART={};CHG=[];SNAP=null;CHK=false;PTS=PTC")
 r("+sum+pzh+(s==='done'&&LAST.pts","+sum+pzh+pdDone(s)+(s==='done'&&LAST.pts")
 css=''.join(l.strip() for l in open(D+'/ruota.css',encoding='utf8'))
-r("bndPaint();if(CS==='info'){fitF();","pdMount();bndPaint();if(CS==='info'){fitF();")
+k="bndPaint();"+("if(CS==='done')dnFit();" if "if(CS==='done')dnFit();" in s else '')+"if(CS==='info'){fitF();";r(k,"pdMount();"+k) # anche sopra la pagina di sola grafica
 r("else CART[id]=Math.min(20,q);cSave();}","else CART[id]=Math.min(20,q);cSave();if(SO&&SO.pd)pdLoad();}")
 r("var nv0=JSON.stringify([o.nv||null,o.pe||null]);o.nv=j.nv||null;o.pe=j.pe||null;","var nv0=JSON.stringify([o.nv||null,o.pe||null,o.po||null]);o.nv=j.nv||null;o.pe=j.pe||null;o.po=j.po||null;")
 r("nv0!==JSON.stringify([o.nv,o.pe])","nv0!==JSON.stringify([o.nv,o.pe,o.po])")

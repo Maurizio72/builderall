@@ -372,6 +372,13 @@
   },
   "n30e/prove/n47.test.mjs": {
    "prima": "16:30"
+  },
+  "ruota-vera/vera.test.mjs": {
+   "env": {
+    "V": "wk/wk344-ruota.js",
+    "C": "wk/wk344p-ruota.js",
+    "KV": "prove/banco/archivio"
+   }
   }
  }
 }
