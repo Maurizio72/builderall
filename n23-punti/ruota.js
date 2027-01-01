@@ -1,11 +1,11 @@
 /* N-23 (1/1/2027) La ruota nel carrello, disegnata da Maurizio alle 11:57. Al posto delle bibite suggerite: l'arco alto di una ruota vista di fronte, i prodotti in cerchi, la linguetta in alto, un piolino fra un prodotto e l'altro.
    La gira il cliente, ma NON è un sorteggio: prodotto, punti e quante ne restano li dice il server, uguali per tutti, e la ruota si ferma sempre lì. Spenta o finita: tornano le bibite. */
-var PD={t:0,b:0,on:false,l:[],left:0,tira:false},PDS='',PDN=false,PDV=false;try{PDS=sessionStorage.getItem('rosso_pd')||'';PDN=!!sessionStorage.getItem('rosso_pdn');PDV=!!sessionStorage.getItem('rosso_pdv');}catch(_){}
+var PD={t:0,b:0,on:false,l:[],left:0,tira:false},PDS='',PDN=false,PDV=false;/* L'offerta presa vive quanto il carrello: chi chiude la pagina e torna in giornata ritrova prodotto E punti, e non gliene viene proposta un'altra. */function pdDay(){return new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Brussels'});}try{var PD0=(localStorage.getItem('rosso_pd')||'').split('|');PDS=PD0[1]===pdDay()?PD0[0]:'';PDN=!!sessionStorage.getItem('rosso_pdn');PDV=!!sessionStorage.getItem('rosso_pdv');}catch(_){}
 /* p = posto in alto, in prodotti; N prodotti che si ripetono, il numero 0 è quello deciso. */
 var PDW={N:14,G:13,g:1,p:4,st:'',id:null,el:null,sl:[],raf:0,lv:-1,tk:0,S:1};
 function pdT(){return PDT[L()]||PDT.fr;}
 function pdF(m,n,x){return esc(m).replace('{n}','<span translate="no">'+esc(n)+'</span>').replace('{x}',rtN(x)).replace('{e}',eur(x/100)+'\u00a0€');}
-function pdSet(id){PDS=id;try{id?sessionStorage.setItem('rosso_pd',id):sessionStorage.removeItem('rosso_pd');}catch(_){}}
+function pdSet(id){PDS=id;try{id?localStorage.setItem('rosso_pd',id+'|'+pdDay()):localStorage.removeItem('rosso_pd');}catch(_){}}
 function pdLoad(){if(TM||TAV||PD.b||Date.now()-PD.t<60000)return;PD.b=1;var h=JSON.stringify([PD.on,PD.l,PD.left,PD.tira,!PD.t]);fetch('/api/order/plus',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){PD.on=!!(j&&j.ok&&j.on);PD.l=PD.on&&Array.isArray(j.l)?j.l:[];PD.left=PDN?0:+(j&&j.left)||0;PD.tira=!!(j&&j.t);}).catch(function(){PD.on=false;PD.l=[];}).then(function(){PD.b=0;PD.t=Date.now();if(h!==JSON.stringify([PD.on,PD.l,PD.left,PD.tira,false])&&CUR==='carrello'&&CS==='cart')renderCart();});}
 /* Uno solo: quello preso (si conferma lì), altrimenti il primo che non è già nel carrello. Una promessa già fatta non sparisce da sola: se i posti finiscono, lo dice il server all'invio. */
 function pdPick(){var a=PD.l.filter(function(x){return cItem(x.id);}),mine=PDS&&CART[PDS]?a.filter(function(x){return x.id===PDS;})[0]:null;return mine?{x:mine,got:true}:{x:PD.left>0?a.filter(function(x){return !CART[x.id];})[0]:null};}
