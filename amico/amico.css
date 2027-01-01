@@ -1,0 +1,24 @@
+.v3gr.sh{display:grid}
+.v3gr.sh .v3b{gap:6px;font-size:14px}
+.v3gr.sh .v3b i{font:900 17px/1 Inter,system-ui,sans-serif;font-style:normal}
+.v3gr.sh .v3b u{text-decoration:none;white-space:nowrap}
+.v3gr.sh .fb{border:1.5px solid #9cc7ff!important;background:linear-gradient(#4593ff,#1877f2 55%,#0d52ad)!important;color:#fff!important;box-shadow:0 0 14px rgba(24,119,242,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.v3gr.sh .wa{border:1.5px solid #a5ffc6!important;background:linear-gradient(#35cf7e,#16a34a 55%,#0e7434)!important;color:#fff!important;box-shadow:0 0 14px rgba(37,211,102,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.v3gr.sh .cp{border:1.5px solid #5b6a84!important;background:linear-gradient(#232b39,#151a24)!important;color:#fff!important;box-shadow:0 0 12px rgba(91,106,132,.45),inset 0 1px 0 rgba(255,255,255,.14);flex:0 1 auto;padding:0 11px!important}
+.v3gr.sh .v3b:active{transform:scale(.97);filter:brightness(1.25)}
+.v3gr.sh p{grid-column:1/-1;margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 12.5px/1.3 Inter,system-ui,sans-serif;color:#d7fbe9;text-align:left}
+.v3gr.sh p .v3b{flex:none!important;width:auto;padding:0 14px!important;border:1.5px solid #8dffc2!important;background:linear-gradient(#35cf7e,#16a34a 55%,#0e7434)!important;color:#fff!important}
+.v3kl.sk{animation:shk .5s ease-in-out 2}
+@keyframes shk{50%{box-shadow:0 0 22px 2px #2ee59d}}
+.dnb button.pl{border-color:#8dffc2;animation:dnp 1.2s ease-in-out infinite}
+@keyframes dnp{50%{box-shadow:0 0 20px 3px rgba(46,229,157,.75);filter:brightness(1.3)}}
+@media(prefers-reduced-motion:reduce){.dnb button.pl,.v3kl.sk{animation:none}}
+#v3cart .v3cb.v3ok.dnt>.v3tt{flex:none!important}
+.dnb.n5{gap:4px}
+.dnb.n5 button{flex-direction:column;gap:2px;padding:0 2px}
+.dnb.n5 button i{font-size:15px}
+.dnb.n5 button b{font-size:clamp(10.5px,3vw,12.5px)}
+.v3sgb b{flex:none!important}
+.v3sgb span{flex:1;min-width:0;line-height:1.15}
+@media(max-width:400px){.v3gr.sh .v3b{font-size:13px;gap:5px}.v3sgb{font-size:.82rem!important;gap:7px!important;padding:0 10px!important}}
+@media(max-width:345px){.v3gr.sh>div{gap:5px}.v3gr.sh .v3b{font-size:12px;gap:4px;padding:0 5px!important}.v3gr.sh .v3b i{font-size:14px}}
