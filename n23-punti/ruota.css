@@ -79,3 +79,4 @@
 #v3cart:has(#v3pdh) .v3hw{font-size:clamp(10.5px,3.2vw,12px);flex-wrap:nowrap;white-space:nowrap}
 #v3cart:has(#v3pdh) .v3li3 .tx b{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:.88rem;line-height:1.08}
 @media(max-width:345px){#v3cart:has(#v3pdh) .v3li3{gap:6px;grid-template-columns:30px minmax(0,1fr) auto 52px}#v3cart:has(#v3pdh) .v3li3 .im{width:30px;height:30px}#v3cart:has(#v3pdh) .v3li3 .v3st{gap:2px}#v3cart:has(#v3pdh) .v3li3 .v3st button{width:29px}#v3cart:has(#v3pdh) .v3li3>strong{font-size:.84rem}#v3cart:has(#v3pdh) .v3li3 .tx b{font-size:.82rem}}
+#v3cart:not(:has(#v3pdh)) .v3cl .v3li3 .tx b{white-space:normal;overflow-wrap:anywhere;line-height:1.15}

@@ -6,15 +6,21 @@ var PDW={N:14,G:13,g:1,p:4,st:'',id:null,el:null,sl:[],raf:0,lv:-1,tk:0,S:1};
 function pdT(){return PDT[L()]||PDT.fr;}
 function pdF(m,n,x){return esc(m).replace('{n}','<span translate="no">'+esc(n)+'</span>').replace('{x}',rtN(x)).replace('{e}',eur(x/100)+'\u00a0€');}
 function pdSet(id){PDS=id;try{id?localStorage.setItem('rosso_pd',id+'|'+pdDay()):localStorage.removeItem('rosso_pd');}catch(_){}}
-function pdLoad(){if(TM||TAV||PD.b||Date.now()-PD.t<60000)return;PD.b=1;var h=JSON.stringify([PD.on,PD.l,PD.left,PD.tira,!PD.t]);fetch('/api/order/plus',{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){PD.on=!!(j&&j.ok&&j.on);PD.l=PD.on&&Array.isArray(j.l)?j.l:[];PD.left=PDN?0:+(j&&j.left)||0;PD.tira=!!(j&&j.t);}).catch(function(){PD.on=false;PD.l=[];}).then(function(){PD.b=0;PD.t=Date.now();if(h!==JSON.stringify([PD.on,PD.l,PD.left,PD.tira,false])&&CUR==='carrello'&&CS==='cart')renderCart();});}
-/* Uno solo: quello preso (si conferma lì), altrimenti il primo che non è già nel carrello. Una promessa già fatta non sparisce da sola: se i posti finiscono, lo dice il server all'invio. */
-function pdPick(){var a=PD.l.filter(function(x){return cItem(x.id);}),mine=PDS&&CART[PDS]?a.filter(function(x){return x.id===PDS;})[0]:null;return mine?{x:mine,got:true}:{x:PD.left>0?a.filter(function(x){return !CART[x.id];})[0]:null};}
+/* Cosa c'è nel carrello, senza l'offerta già presa. La scelta è del server: qui si sa solo quali gruppi si completano (SO.pd, dato del locale), per non disegnare una ruota che poi sparirebbe. */
+function pdIds(){var h={};Object.keys(CART).forEach(function(k){var i=k.split('~')[0];if((k!==PDS)&&cItem(k))h[i]=1;});return Object.keys(h).sort().join(',');}
+function pdNow(){return !!PD.t&&PD.k===pdIds();}
+function pdMiss(){var h={},i=pdIds();if(!i)return false;i.split(',').forEach(function(x){h[(cItem(x)||{}).c]=1;});return !!(SO&&Array.isArray(SO.pd))&&SO.pd.some(function(g){return !g.some(function(c){return h[c];});});}
+/* C'è già tutto: niente ruota e niente suggerimenti, il carrello resta pulito. */
+function pdFull(){return !TM&&!TAV&&!!(SO&&SO.pd&&SO.pd.length)&&!!pdIds()&&!pdMiss();}
+function pdLoad(){if(TM||TAV||PD.b||pdNow()&&Date.now()-PD.t<60000)return;PD.b=1;var k=pdIds(),m=PDS&&CART[PDS]?PDS:'',h=JSON.stringify([PD.on,PD.l,PD.left,PD.tira,pdNow()]);fetch('/api/order/plus?c='+encodeURIComponent(k)+(m?'&m='+encodeURIComponent(m):''),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){PD.on=!!(j&&j.ok&&j.on);PD.l=PD.on&&Array.isArray(j.l)?j.l:[];PD.left=PDN?0:+(j&&j.left)||0;PD.tira=!!(j&&j.t);}).catch(function(){PD.on=false;PD.l=[];}).then(function(){PD.b=0;PD.t=Date.now();PD.k=k;if(k!==pdIds()){pdLoad();return;}if(h!==JSON.stringify([PD.on,PD.l,PD.left,PD.tira,true])&&CUR==='carrello'&&CS==='cart')renderCart();});}
+/* Uno solo: quello preso (si conferma lì), altrimenti il primo che il server ha deciso per questo carrello; finché non ha risposto, nessuno. Una promessa già fatta non sparisce da sola: se i posti finiscono, lo dice il server all'invio. */
+function pdPick(){var a=PD.l.filter(function(x){return cItem(x.id);}),mine=PDS&&CART[PDS]?a.filter(function(x){return x.id===PDS;})[0]:null;return mine?{x:mine,got:true}:{x:PD.left>0&&pdNow()?a.filter(function(x){return !CART[x.id];})[0]:null};}
 /* Cosa si manda con l'ordine: solo l'offerta presa con il suo tasto e ancora nel carrello. */
 function pdOrd(){var k=PD.on&&!TM&&!TAV?pdPick():{};return k.got&&pdAlt(k.x.id)?k.x.id:undefined;}
 /* Regola del locale: i punti arrivano solo se nell'ordine c'è anche un altro prodotto. */
 function pdAlt(id){return Object.keys(CART).some(function(x){return x!==id&&cItem(x);});}
 /* C'è la ruota? Finché il server non ha risposto il posto è già suo, con la ruota disegnata: niente riquadri vuoti e niente salti. */
-function pdHas(){return !TM&&!TAV&&!!window.MENU&&(PD.t?PD.on&&!!pdPick().x:!!(SO&&SO.pd)&&!PDN);}
+function pdHas(){return !TM&&!TAV&&!!window.MENU&&(pdNow()?PD.on&&!!pdPick().x:PD.t&&pdPick().got||!!(SO&&SO.pd)&&!PDN&&!(PD.t&&PD.left<1)&&pdMiss());}
 function pdImg(p){return p&&(p.mini||p.top)||'';}
 /* Bibita, pizza, dolce, e da capo. Niente alcolici in vetrina finché l'avvocato non li ha visti. */
 function pdItems(){var g={bi:[],pz:[],de:[]},l=[],i,k;(window.MENU&&MENU.products||[]).forEach(function(p){if(g[p.cat]&&pdImg(p)&&cItem(p.id)&&!/bi[eè]re|birr|beer|jupiler|ichnusa|peroni/i.test(p.name+' '+(p.descr||'')))g[p.cat].push(p);});

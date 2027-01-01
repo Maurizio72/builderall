@@ -6,7 +6,7 @@ def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:110]);s=s.replace(a,b)
 r("function smartSug(ids){","var PDT="+json.dumps(X.PD,ensure_ascii=False)+";\n"+open(D+'/ruota.js',encoding='utf8').read()+"function smartSug(ids){")
-r("(sug.length?'<div class=\"v3sug v3s1\">","(pdHas()?'<div id=\"v3pdh\"></div>':sug.length?'<div class=\"v3sug v3s1\">")
+r("(sug.length?'<div class=\"v3sug v3s1\">","(pdHas()?'<div id=\"v3pdh\"></div>':sug.length&&!pdFull()?'<div class=\"v3sug v3s1\">")
 r("cpPaint();cpLoad();g2Paint();","if(CS==='cart')pdLoad();cpPaint();cpLoad();g2Paint();")
 r("var body={ref:amRef(),","var body={plus:pdOrd(),ref:amRef(),")
 r("if(k==='points'||k==='pointslog'){","if(k==='plus'){var pn=(cItem(PDS)||{}).n||'';pdSet('');/* non si ripropone in questa visita ciò che è appena stato rifiutato */PDN=true;try{sessionStorage.setItem('rosso_pdn','1');}catch(_){}PD.t=0;PD.left=0;pdLoad();window.__sig=null;CHK=false;renderCart();cErr((j.why==='one'?pdT().e1:pdT().er).replace('{n}',pn));return;}if(k==='points'||k==='pointslog'){")
