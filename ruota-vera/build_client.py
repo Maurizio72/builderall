@@ -8,3 +8,4 @@ assert s.count(a)==1
 s=s.replace(a,"||o==='closed')return '';if(o==='full'){var fl="+json.dumps(X.FULL,ensure_ascii=False)+";return '<p class=\"v3pdd\" role=\"status\">'+esc(fl[L()]||fl.fr)+'</p>';}return '<p class=\"v3pdd\"")
 for no in ("v3qs","Mandami il link","shBand"):assert no not in s,no
 open(sys.argv[2],'w',newline='',encoding='utf8').write(s)
+subprocess.run([sys.executable,D+'/../girato/build_client.py',sys.argv[2],sys.argv[2]],check=True) # telefono girato: il tasto «avanti» si raggiunge
