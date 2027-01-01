@@ -361,6 +361,14 @@
    "env": {
     "W": "wk/wk341.js"
    }
+  },
+  "oggi/oggi.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "V": "wk/wk341-n23.js",
+    "KV": "prove/banco/archivio"
+   }
   }
  }
 }
