@@ -7,4 +7,4 @@ function shBand(){var t=shT(),f=faOn(),a=faT(),u=shUrl(),m=((LAST.g||{}).x||{})[
  return '<div class="v3gr fa sh" data-gr="3"><i aria-hidden="true">🎁</i><span><b>'+esc(x?f.f===20000&&f.s===10000?a.t:a.p:t.t)+'</b>'+(no?'':'<small>'+esc(x?a.s+' '+faLine(f):t.s)+'</small>')+'</span>'+no+'<div>'+k('fb','f','Facebook',u&&'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u))+k('wa','💬','WhatsApp',u&&'https://wa.me/?text='+encodeURIComponent((m?m+' ':'')+u))+k('cp','🔗',u?a.c:t.c,'')+'</div></div>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sh]'),a=b&&b.getAttribute('data-sh');if(!b||!LAST)return;e.preventDefault();e.stopPropagation();vib(12);grM('gr3_tocco');
  if(a==='rete'){go3('sub','rete');return;}if(a!=='io'){SHO=LAST.id;renderDone();return;}
- DNO={id:LAST.id,k:'k'};renderDone();var k=document.querySelector('#v3cart .v3kl');if(k){k.classList.remove('sk');void k.offsetWidth;k.classList.add('sk');}},true);
+ DNO={id:dnId(),k:'k'};renderDone();var k=document.querySelector('#v3cart .v3kl');if(k){k.classList.remove('sk');void k.offsetWidth;k.classList.add('sk');}},true);

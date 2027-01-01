@@ -10,8 +10,8 @@ r("function grHome(){",open(D+'amico.js',encoding='utf8').read()+"function grHom
 r("ks=['w','l','a','i','p','k','d']","ks=['w','a','l','i','p','k','d']")
 # con il regalo aperto, il tasto dell'amico pulsa finché non lo si è aperto
 r("""data-dn="'+k+'" aria-selected=""","""data-dn="'+k+'"'+(k==='a'&&DNO.k!=='a'&&DNA!==o.id?' class="pl"':'')+' aria-selected=""")
-r("DNO={id:LAST.id,k:b.getAttribute('data-dn')};vib(8);","DNO={id:LAST.id,k:b.getAttribute('data-dn')};if(DNO.k==='a')DNA=LAST.id;vib(8);")
-r("DNM=null;\nfunction dnKey","DNM=null,DNA='';\nfunction dnKey")
+r("DNO={id:dnId(),k:b.getAttribute('data-dn')};vib(8);","DNO={id:dnId(),k:b.getAttribute('data-dn')};if(DNO.k==='a')DNA=LAST.id;vib(8);")
+r("DNM=null;\n/* A ordine","DNM=null,DNA='';\n/* A ordine")
 r("bar.className='dnb';","bar.className='dnb'+(ks.length>4?' n5':'');")
 css=''.join(open(D+'amico.css',encoding='utf8').read().splitlines());assert '"' not in css and '\\' not in css
 k=".v3ok.dnt.j3>.dnb button{min-height:38px}";r(k,k+css)

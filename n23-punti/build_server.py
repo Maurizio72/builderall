@@ -8,7 +8,7 @@ def r(a,b,n=1):
 r("/* ===== ROSSO OFFICE v2 — server ===== */",open(D+'/server.js',encoding='utf8').read()+"/* ===== ROSSO OFFICE v2 — server ===== */")
 # ordine: l'offerta si prende prima di scriverlo; se è finita il cliente lo sa e conferma di nuovo. Chi la prende non partecipa al tiramisù.
 r("let win=false;if(elig&&PZ0.first)","const pq=typeof b.plus==='string'?b.plus.slice(0,40):'';let win=false;if(pq){}else if(elig&&PZ0.first)")
-r("const gfNo=async reason=>{","if(pq&&!await pdTake(env,test,ctx,pq,id,items,phone,email)){for(let i=0;rk&&i<3;i++){const x=await env.DB.prepare('SELECT * FROM site_orders WHERE rk=?1 AND test=?2').bind(rk,tt).first();if(x)return again(x);await new Promise(r=>setTimeout(r,250));}return SOJ({ok:false,reason:'plus'});}\n const gfNo=async reason=>{if(pq)await pdDrop(env,id);")
+r("const gfNo=async reason=>{","if(pq&&!await pdTake(env,test,ctx,pq,id,items,phone,email)){for(let i=0;rk&&i<3;i++){const x=await env.DB.prepare('SELECT * FROM site_orders WHERE rk=?1 AND test=?2').bind(rk,tt).first();if(x)return again(x);await new Promise(r=>setTimeout(r,250));}return SOJ({ok:false,reason:'plus',why:await pdWhy(env,test,phone)});}\n const gfNo=async reason=>{if(pq)await pdDrop(env,id);")
 r(" if(!o)return SOJ({ok:false,reason:'net'},503);"," if(pq&&(!o||o.id!==id))await pdDrop(env,id);\n if(!o)return SOJ({ok:false,reason:'net'},503);")
 r("const wa=(await env.SITE.get('so_wa'))||SO_WA;","const wa=(await env.SITE.get('so_wa'))||SO_WA,pl=await pdOf(env,test,o.id);")
 r("again:rep,prize:{elig:","again:rep,...(pl?{plus:pl}:{}),prize:{elig:!pl&&")

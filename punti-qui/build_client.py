@@ -28,6 +28,8 @@ r("function rwPaint(){pnPaint();var b=$3('v3rw');","function rwPaint(){rwDraw();
 r("pdMount();bndPaint();if(CS==='info')","pdMount();bndPaint();if(CS==='check')ckFit();if(CS==='info')")
 # ordine nuovo: niente resta acceso
 r("CART={};CHG=[];SNAP=null;CHK=false;P","CART={};CHG=[];SNAP=null;USF=USO=false;CHK=false;P")
+# un avviso sopra i tasti non spinge fuori il totale: la pagina si restringe e resta tutta in vista
+r("e.style.display=t?'block':'none';}}","e.style.display=t?'block':'none';}if(CS==='check'){ckFit();var c=document.querySelector('#v3cart .v3cb');if(c)c.scrollTop=0;}}")
 # stile: via quello del tasto vecchio
 import re
 n=len(s)
