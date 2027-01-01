@@ -27,7 +27,7 @@ function pdHand(e){var on=null,ar=e.firstChild;ar.addEventListener('pointerdown'
 /* Un «tic» a ogni piolino: fitto quando corre, rado quando rallenta, perché lo fa il piolino e non un orologio. */
 function pdTic(f){if(!SND||!AX)return;var t=AX.currentTime;if(t-PDW.tk<.022)return;PDW.tk=t;osc(2100,900,.018,.1+.1*f,.001,.03,t);noise('highpass',2600,0,.09+.08*f,.014,t);}
 function pdGo(p,lev){var o=Math.floor(PDW.p+.5),n=Math.floor(p+.5),s=p>PDW.p?1:p<PDW.p?-1:0,q=s>0?p+.5-n:n+1-p-.5;if(o!==n){pdTic(Math.min(1,Math.abs(p-PDW.p)*3));}PDW.p=p;pdPaint(lev!=null?lev:s*26*Math.max(0,1-q/.4));}
-function pdPaint(lev){var w=PDW,R=358*w.S,i,d,a,e;for(i=0;i<w.N;i++){d=((i-w.p)%w.N+w.N*1.5)%w.N-w.N/2;a=d*w.G;e=w.sl[i];if(Math.abs(a)>37){if(e.style.display!=='none')e.style.display=w.pg[i].style.display='none';continue;}e.style.display=w.pg[i].style.display='';w.pg[i].style.transform='rotate('+(a-w.G/2).toFixed(2)+'deg) translateY('+(-397*w.S).toFixed(1)+'px)';e.style.transform='rotate('+a.toFixed(2)+'deg) translateY('+(-R).toFixed(1)+'px)';e.lastChild.style.transform='scale('+(1+.3*Math.max(0,1-Math.abs(d))).toFixed(3)+')';}
+function pdPaint(lev){var w=PDW,R=358*w.S,i,d,a,e;for(i=0;i<w.N;i++){d=((i-w.p)%w.N+w.N*1.5)%w.N-w.N/2;a=d*w.G;e=w.sl[i];if(Math.abs(a)>52){if(e.style.display!=='none')e.style.display=w.pg[i].style.display='none';continue;}e.style.display=w.pg[i].style.display='';w.pg[i].style.transform='rotate('+(a-w.G/2).toFixed(2)+'deg) translateY('+(-397*w.S).toFixed(1)+'px)';e.style.transform='rotate('+a.toFixed(2)+'deg) translateY('+(-R).toFixed(1)+'px)';e.lastChild.style.transform='scale('+(1+.3*Math.max(0,1-Math.abs(d))).toFixed(3)+')';}
  w.el.children[1].style.transform='rotate('+(lev||0).toFixed(1)+'deg)';}
 /* Corre, rallenta, supera appena il prodotto, il piolino la rimanda e dondola finché si posa. */
 function pdSpin(v){var w=PDW;if(w.st!=='idle'||!w.id)return;aInit();w.st='spin';pdText();var s=v<0?-1:1,V=Math.max(30,Math.min(62,Math.abs(v))),p0=w.p,F=Math.round((p0+s*V*1.35)/w.N)*w.N;if((F-p0)*s<w.N*1.5)F+=s*w.N;var E=F+s*.42,T=3*Math.abs(E-p0)/V*1000,t0=0;
@@ -40,8 +40,8 @@ function pdText(){var w=PDW,e=w.el,t=pdT(),k=PD.t?pdPick():{},x=k.x,c=x&&cItem(x
  if(b.innerHTML!==h)b.innerHTML=h;var n=b.firstChild,f=17;n.style.fontSize='';while(n.scrollWidth>n.clientWidth+1&&f>11){f--;n.style.fontSize=f+'px';}}
 /* La ruota è un pezzo solo che resta: il carrello si ridisegna attorno e lei non si ferma e non lampeggia. */
 function pdMount(){var h=$3('v3pdh'),w=PDW,k,id,l,i;if(!h){if(w.st==='spin'){w.st='idle';}return;}if(!w.el)pdMake();k=PD.t?pdPick():{};id=k.x?k.x.id:'';
- if(w.ln!==(window.MENU&&MENU.products)){w.ln=MENU.products;l=pdItems();if(!l.length)l=MENU.products.slice(0,w.N);for(i=0;i<w.N;i++)pdSlot(w.sl[i],l[i%l.length]);w.id=null;}
- if(id&&w.id!==id){w.id=id;pdSlot(w.sl[0],prodOf(id));if(w.st==='spin')w.st='idle';}
+ if(w.ln!==(window.MENU&&MENU.products)){w.ln=MENU.products;l=pdItems();if(!l.length)l=MENU.products.slice(0,w.N);for(i=0;i<w.N;i++)pdSlot(w.sl[i],l[i%l.length]);w.it=l;w.id=null;}
+ if(id&&w.id!==id){w.id=id;/* il prodotto deciso sta in un posto solo, e da ferma non è mai lui in alto */l=w.it.filter(function(p){return p.id!==id;});for(i=1;i<w.N;i++)if((w.it[i%w.it.length]||{}).id===id&&l.length)pdSlot(w.sl[i],l[(i+3)%l.length]);pdSlot(w.sl[0],prodOf(id));if(w.st==='spin')w.st='idle';}
  if(w.st!=='spin'){w.st=id&&(k.got||PDV||matchMedia('(prefers-reduced-motion: reduce)').matches)?'done':'idle';w.p=w.st==='done'?0:(w.p||5);if(w.st==='done'&&!PDV)pdEnd();}
  h.appendChild(w.el);pdSize(h,k.got);pdPaint(0);pdText();}
 addEventListener('resize',function(){if($3('v3pdh')&&PDW.el){pdMount();}});
