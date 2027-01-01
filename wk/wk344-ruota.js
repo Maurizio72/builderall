@@ -12,7 +12,7 @@ h=h.replace('<a class="btn btn-glass" data-wa="j4" href="#"><svg><use href="#i-w
 h=h.replace('wa_j4:"Bonjour ROSSO','j4b:"Découvrir le projet",wa_j4:"Bonjour ROSSO').replace('wa_j4:"Ciao ROSSO','j4b:"Scopri il progetto",wa_j4:"Ciao ROSSO');
 NP=0;try{for(const [x,y] of JSON.parse(pt||'[]')){if(h.split(x).length===2){h=h.replace(x,()=>y);NP++;}}}catch(e){}
 H=h;
-const st=(h.match(/<style>[\s\S]*?<\/style>/)||[''])[0];
+const st=(h.match(/<style>[\s\S]*?<\/style>/g)||['']).reduce((a,b)=>b.length>a.length?b:a);/* il primo è quello dell'attesa: serve lo stile vero */
 const sv=(h.match(/<svg width="0" height="0"[\s\S]*?<\/svg>/)||[''])[0];
 ST=st;SV=sv;const bd=body.split('{{B}}').join(B).split('{{L}}').join(L);
 F='<!DOCTYPE html>\n<html lang="fr" translate="no">\n<head>\n<meta charset="utf-8">\n<meta name="google" content="notranslate">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>Franchise ROSSO · Pizzeria gourmet à Nivelles</title>\n<meta name="description" content="Développer un projet de pizzeria gourmet ou de gelateria autour de ROSSO, né à Nivelles. Présentez votre idée à l’équipe ROSSO.">\n<link rel="icon" href="'+L+'">\n<meta name="theme-color" content="#0b0d10">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n'+st+'\n<style>'+css+'</style>\n</head>\n<body>\n'+sv+'\n'+bd+'\n<script>\n'+js+'\n</script>\n</body>\n</html>\n';

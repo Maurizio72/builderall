@@ -379,6 +379,20 @@
     "C": "wk/wk346p-ruota.js",
     "KV": "prove/banco/archivio"
    }
+  },
+  "stile/stile.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "KV": "prove/banco/archivio"
+   }
+  },
+  "caratteri/caratteri.test.mjs": {
+   "env": {
+    "W": "wk/wk341t-n23.js",
+    "C": "wk/wk342p-punti.js",
+    "KV": "prove/banco/archivio"
+   }
   }
  }
 }

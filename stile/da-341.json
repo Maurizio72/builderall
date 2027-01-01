@@ -1,0 +1,1 @@
+[[2139,2196,"const st=(h.match(/<style>[\\s\\S]*?<\\/style>/g)||['']).reduce((a,b)=>b.length>a.length?b:a);/* il primo è quello dell'attesa: serve lo stile vero */\n"]]
