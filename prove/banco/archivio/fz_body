@@ -1,0 +1,105 @@
+<header class="hdr solid" id="hdr">
+<div class="wrap hdr-in">
+<a href="/" class="hdr-logo" aria-label="ROSSO"><img src="{{L}}/v1/fit/w_240,h_160,q_90,enc_auto/logo.png" alt="ROSSO Pizza Caffè Gelato" width="69" height="46"></a>
+<nav class="nav">
+<a href="#esprit" data-i18n="n1"></a>
+<a href="#projet" data-i18n="n2"></a>
+<a href="#contact" data-i18n="n3"></a>
+</nav>
+<div class="lang" role="group" aria-label="Langue"><button data-lang="fr" class="on">FR</button><button data-lang="it">IT</button><button data-lang="en">EN</button><button data-lang="nl">NL</button></div>
+<a class="btn btn-glass fz-back" href="/"><svg><use href="#i-arl"/></svg><span data-i18n="back"></span></a>
+</div>
+</header>
+<section class="fz-hero">
+<img src="{{B}}29651a0ad0471263dd559df152a37bb7_rosso-salle-clients.png" alt="La salle de ROSSO à Nivelles" class="fz-bg">
+<div class="fz-shade"></div>
+<div class="wrap fz-hero-in">
+<span class="eyebrow" data-i18n="h_e"></span>
+<h1 data-i18n-html="h_t"></h1>
+<p class="lead" data-i18n="h_l"></p>
+<div class="fz-row">
+<a class="btn btn-red" href="#contact"><svg><use href="#i-globe"/></svg><span data-i18n="h_b1"></span></a>
+<a class="btn btn-glass" href="tel:+3267844007"><svg><use href="#i-phone"/></svg>067 84 40 07</a>
+</div>
+<span class="fz-tag" data-i18n="h_tag"></span>
+</div>
+</section>
+<section class="sec" id="esprit">
+<div class="wrap">
+<div class="rv"><span class="eyebrow">01 / <span data-i18n="s1_e"></span></span>
+<h2 style="margin-top:14px" data-i18n-html="s1_t"></h2>
+<p class="lead" style="margin-top:16px" data-i18n="s1_l"></p></div>
+<div class="join">
+<div class="jc rv"><span class="ic c1"><svg><use href="#i-dough"/></svg></span><h3 data-i18n="k1"></h3><p data-i18n="k1p"></p></div>
+<div class="jc rv"><span class="ic c2"><svg><use href="#i-cone"/></svg></span><h3 data-i18n="k2"></h3><p data-i18n="k2p"></p></div>
+<div class="jc rv"><span class="ic c3"><svg><use href="#i-wa"/></svg></span><h3 data-i18n="k3"></h3><p data-i18n="k3p"></p></div>
+<div class="jc rv"><span class="ic c4"><svg><use href="#i-pin"/></svg></span><h3 data-i18n="k4"></h3><p data-i18n="k4p"></p></div>
+</div>
+</div>
+</section>
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="rv"><span class="eyebrow">02 / <span data-i18n="s2_e"></span></span>
+<h2 style="margin-top:14px" data-i18n-html="s2_t"></h2></div>
+<div class="fz-two">
+<div class="fz-card rv"><div class="fz-ph"><img src="{{B}}af56936127aebbafcef1e3245d8f7153_rosso-burrata.jpeg" alt="Pizza ROSSO" loading="lazy"></div><div class="fz-cb"><h3 data-i18n="w1"></h3><p data-i18n="w1p"></p></div></div>
+<div class="fz-card rv"><div class="fz-ph"><img src="{{B}}a002e75dd222731b816597a57525bd31_rosso-evenements-gelateria.jpeg" alt="Gelateria ROSSO" loading="lazy"></div><div class="fz-cb"><h3 data-i18n="w2"></h3><p data-i18n="w2p"></p></div></div>
+</div>
+</div>
+</section>
+<section class="sec" style="padding-top:0">
+<div class="wrap fz-split">
+<div class="rv"><span class="eyebrow">03 / <span data-i18n="s3_e"></span></span>
+<h2 style="margin-top:14px" data-i18n-html="s3_t"></h2>
+<p class="lead" style="margin-top:16px" data-i18n="s3_l"></p>
+<div class="fz-row"><a class="btn btn-glass" href="/#carte"><svg><use href="#i-arr"/></svg><span data-i18n="s3_b"></span></a></div></div>
+<div class="rv"><span class="eyebrow">04 / <span data-i18n="s4_e"></span></span>
+<h2 style="margin-top:14px" data-i18n-html="s4_t"></h2>
+<p class="lead" style="margin-top:16px" data-i18n="s4_l"></p>
+<img class="fz-logo" src="{{L}}/v1/fit/w_600,h_400,q_90,enc_auto/logo.png" alt="ROSSO Pizza Caffè Gelato" loading="lazy"></div>
+</div>
+</section>
+<section class="sec" id="projet" style="padding-top:0">
+<div class="wrap">
+<div class="rv"><span class="eyebrow">05 / <span data-i18n="s5_e"></span></span>
+<h2 style="margin-top:14px" data-i18n-html="s5_t"></h2></div>
+<div class="join">
+<div class="jc rv"><span class="ic c1"><svg><use href="#i-store"/></svg></span><h3 data-i18n="q1"></h3><p data-i18n="q1p"></p></div>
+<div class="jc rv"><span class="ic c2"><svg><use href="#i-bag"/></svg></span><h3 data-i18n="q2"></h3><p data-i18n="q2p"></p></div>
+<div class="jc rv"><span class="ic c3"><svg><use href="#i-cal"/></svg></span><h3 data-i18n="q3"></h3><p data-i18n="q3p"></p></div>
+<div class="jc rv"><span class="ic c4"><svg><use href="#i-globe"/></svg></span><h3 data-i18n="q4"></h3><p data-i18n="q4p"></p></div>
+</div>
+<p class="fz-note rv" data-i18n="s5_n"></p>
+</div>
+</section>
+<section class="sec" id="contact" style="padding-top:0">
+<div class="wrap fz-split">
+<div class="rv"><span class="eyebrow">06 / <span data-i18n="s6_e"></span></span>
+<h2 style="margin-top:14px" data-i18n-html="s6_t"></h2>
+<p class="lead" style="margin-top:16px" data-i18n="s6_l"></p>
+<div class="fz-row"><a class="btn btn-glass" href="tel:+3267844007"><svg><use href="#i-phone"/></svg>067 84 40 07</a></div>
+<p class="fz-small" data-i18n="s6_p"></p></div>
+<form class="form fz-form rv" id="fzForm" novalidate>
+<div class="fld"><label for="zName" data-i18n="f1"></label><input id="zName" autocomplete="name" required></div>
+<div class="fld"><label for="zMail" data-i18n="f2"></label><input id="zMail" type="email" autocomplete="email" inputmode="email"></div>
+<div class="fld"><label for="zCity" data-i18n="f3"></label><input id="zCity" required></div>
+<div class="fld"><label for="zFmt" data-i18n="f4"></label><select id="zFmt"><option value="o1" data-i18n="o1"></option><option value="o2" data-i18n="o2"></option><option value="o3" data-i18n="o3"></option><option value="o4" data-i18n="o4"></option></select></div>
+<div class="fld"><label for="zTxt" data-i18n="f5"></label><textarea id="zTxt"></textarea></div>
+<button class="btn btn-red" type="submit"><svg><use href="#i-wa"/></svg><span data-i18n="f_go"></span></button>
+<div class="form-msg" id="zMsg" aria-live="polite"></div>
+<p class="fz-small" data-i18n="f_pv"></p>
+</form>
+</div>
+</section>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-in">
+<a href="/"><img src="{{L}}/v1/fit/w_300,h_200,q_90,enc_auto/logo.png" alt="ROSSO Pizza Caffè Gelato" loading="lazy"></a>
+<div class="cols">
+<ul><h4>ROSSO</h4><li><a href="/" data-i18n="back"></a></li><li><a href="/#carte" data-i18n="s3_b"></a></li><li><a href="/#rejoindre" data-i18n="ft_j"></a></li></ul>
+<ul><h4>Contact</h4><li><a href="tel:+3267844007">067 84 40 07</a></li><li><a href="https://wa.me/32495883938" target="_blank" rel="noopener">WhatsApp</a></li><li>Rue du Messager d’Anvers 5<br>1400 Nivelles</li></ul>
+</div>
+</div>
+<div class="legal"><span>© <span id="yr"></span> Rosso Group SRL · BE1020414165</span><span data-i18n="h_tag"></span></div>
+</div>
+</footer>

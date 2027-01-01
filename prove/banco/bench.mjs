@@ -1,15 +1,17 @@
+// Banco di prova del sito, prima in n30e/prove (I-36, 31/12/2026).
 // ROSSO-01 · banco di prova LOCALE e isolato. Worker in Miniflare con KV e D1 locali vuoti; nessuna rete in uscita:
 // YouFive è uno stub locale oppure (opzione five) il server vero di YouFive avviato in locale su PostgreSQL di prova.
 // Varianti: base = rosso-media 8890e30 (byte per byte) · cand = correzioni candidate ROSSO-01.
 import {Miniflare,Response as MfResponse} from 'miniflare';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
-const F={n42:{w:'worker.n42.js',v:'v3.n34.js'},n41:{w:'worker.n41.js',v:'v3.n34.js'},n41b:{w:'worker.n41b.js',v:'v3.n31.js'},n40:{w:'worker.n40.js',v:'v3.n31.js'},n39:{w:'worker.n39.js',v:'v3.n31.js'},n38:{w:'worker.n38.js',v:'v3.n31.js'},n37:{w:'worker.n37.js',v:'v3.n35.js'},n35:{w:'worker.n35.js',v:'v3.n35.js'},n34:{w:'worker.n34.js',v:'v3.n34.js'},n33:{w:'worker.n33.js',v:'v3.n33.js'},n32:{w:'worker.n32.js',v:'v3.n32.js'},n31:{w:'worker.n30.js',v:'v3.n31.js'},n30:{w:'worker.n30.js',v:'v3.n30.js'},n29:{w:'worker.n29.js',v:'v3.n29.js'},n28:{w:'worker.n28.js',v:'v3.n28.js'},n27:{w:'worker.n27.js',v:'v3.n27.js'},n26:{w:'worker.n26.js',v:'v3.n26.js'},n25:{w:'worker.n25.js',v:'v3.n25.js'},n21:{w:'worker.n21.js',v:'v3.n21.js'},n20:{w:'worker.n20.js',v:'v3.n20.js'},n19:{w:'worker.n19.js',v:'v3.n19.js'},n18:{w:'worker.n18.js',v:'v3.n18.js'},n17:{w:'worker.n17.js',v:'v3.n17.js'},n14:{w:'worker.n14.js',v:'v3.n10.js'},n10:{w:'worker.n10.js',v:'v3.n10.js'},n12:{w:'worker.n12.js',v:'v3.n12.js'},n8:{w:'worker.n8.js',v:'v3.n8.js'},cod:{w:'worker.cod.js',v:'v3.ck.js'},ck28:{w:'worker.ck.js',v:'v3.ck.js'},ck0:{w:'worker.n7.js',v:'v3.ck.js'},n7:{w:'worker.n7.js',v:'v3.n7.js'},a5:{w:'worker.a5.js',v:'v3.a5.js'},a4:{w:'worker.a4.js',v:'v3.a4.js'},a3:{w:'worker.a3.js',v:'v3.a3.js'},a2:{w:'worker.a2.js',v:'v3.a2.js'},n05:{w:'worker.n05.js',v:'v3.n05.js'},lv2:{w:'worker.lv2.js',v:'v3.n06.js'},lv2t:{w:'worker.lv2t.js',v:'v3.n06.js'},n06:{w:'worker.n06.js',v:'v3.n06.js'},online:{w:'worker.online.js',v:'v3.online.js'},chiaro:{w:'worker.chiaro.js',v:'v3.chiaro.js'},base:{w:'worker.js',v:'v3.js'},cand:{w:'worker.candidato.js',v:'v3.candidato.js'},n01:{w:'worker.n01.js',v:'v3.n01.js'},prog:{w:'worker.prog.js',v:'v3.n01.js'},menu:{w:'worker.menu.js',v:'v3.menu.js'},uni:{w:'worker.uni2.js',v:'v3.menu.js'},facile:{w:'worker.facile.js',v:'v3.facile.js'},cell:{w:'worker.cell.js',v:'v3.cell.js'},num:{w:'worker.num.js',v:'v3.num.js'},foto:{w:'worker.num.js',v:'v3.foto.js'},misura:{w:'worker.misura.js',v:'v3.misura.js'},token:{w:'worker.token.js',v:'v3.vivo.js'},ora:{w:'worker.ora.js',v:'v3.facce.js'},facce:{w:'worker.facce.js',v:'v3.facce.js'},google:{w:'worker.google.js',v:'v3.google.js'},vivo:{w:'worker.vivo.js',v:'v3.vivo.js'},ads:{w:'worker.ads.js',v:'v3.facce.js'},banda:{w:'worker.banda.js',v:'v3.banda.js'}};
+/* Quale server e quale pagina prova ogni variante: versioni.json. Una versione nuova si aggiunge lì, una riga. */
+const F=JSON.parse(readFileSync(new URL('./versioni.json',import.meta.url),'utf8'));
 const HWs=(...a)=>({closed:!a.length,shifts:a.map(x=>({open:x.slice(0,5),close:x.slice(6)}))}),HWK=Object.fromEntries(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map((d,i)=>[d,i===0||i===6?HWs('18:00-22:00'):HWs('12:00-14:00','18:00-22:00')]));
 export async function start({variant=process.env.VARIANT||'base',port=0,secret='chiave-finta-solo-locale-0000000000000000000000',passUrl='https://youfive.stub.invalid/api/public/site-pass',extra={},host='https://rossopizzeria.be',five=null,cap=false}={}){
  const calls=[],quotes=[],blocked=[],codes=[],balances=[],stub={mode:'credited',points:122,queue:[],dropNext:false,quote:'ok'};
  const bindings={...(secret?{FIVE_SITE_PASS_SECRET:secret}:{}),...(passUrl?{FIVE_PASS_URL:passUrl}:{}),...extra};
- const OPZ={modules:true,scriptPath:process.env.WK||new URL('./'+F[variant].w,import.meta.url).pathname,compatibilityDate:'2026-08-01',kvNamespaces:['SITE'],d1Databases:['DB'],bindings,
+ const OPZ={modules:true,scriptPath:process.env.WK||new URL('./worker.'+variant+'.js',import.meta.url).pathname,compatibilityDate:'2026-08-01',kvNamespaces:['SITE'],d1Databases:['DB'],bindings,
   outboundService:async req=>{const u=new URL(req.url);
    if(u.hostname==='googleads.googleapis.com'&&typeof stub.gads==='function'){const r=stub.gads(JSON.parse(await req.text()).query);return r?MfResponse.json({results:r}):MfResponse.json({error:{}},{status:500});}
    if(u.hostname==='searchconsole.googleapis.com'&&stub.gsc)return MfResponse.json({rows:stub.gsc});
@@ -68,11 +70,12 @@ export async function start({variant=process.env.VARIANT||'base',port=0,secret='
  const call=(path,init,h=host)=>mf.dispatchFetch(h+path,init);
  // Le prove nate prima del tetto mettono molti ordini sullo stesso orario: lavorano senza tetto (so_cap=0); la prova del tetto passa cap:true.
  if(!cap)await (await mf.getKVNamespace('SITE')).put('so_cap','0');
- const html=readFileSync('/home/claude/v3/t.html');
+ const html=readFileSync(new URL('./casa.html',import.meta.url));
  const server=createServer(async(q,s)=>{try{
   const u=new URL(q.url,'http://x');
   if(u.pathname==='/'||u.pathname==='/t.html'){s.writeHead(200,{'content-type':'text/html; charset=utf-8'});return s.end(html);}
-  if(u.pathname==='/v3.js'){s.writeHead(200,{'content-type':'application/javascript; charset=utf-8'});return s.end(readFileSync(new URL('./'+F[variant].v,import.meta.url)));}
+  if(u.pathname==='/v2.js'){s.writeHead(200,{'content-type':'application/javascript; charset=utf-8'});return s.end(readFileSync(new URL('../wk/v2.js',import.meta.url)));}
+  if(u.pathname==='/v3.js'){s.writeHead(200,{'content-type':'application/javascript; charset=utf-8'});return s.end(readFileSync(process.env.V3||new URL('./v3.'+variant+'.js',import.meta.url)));}
   const chunks=[];for await(const c of q)chunks.push(c);
   const r=await call(u.pathname+u.search,{method:q.method,headers:{'content-type':q.headers['content-type']||'application/json','cookie':q.headers.cookie||'','cf-connecting-ip':'203.0.113.'+(1+Math.floor(Math.random()*200))},body:['GET','HEAD'].includes(q.method)?undefined:Buffer.concat(chunks),redirect:'manual'});
   const h={};r.headers.forEach((v,k)=>{if(!['content-encoding','transfer-encoding','content-length'].includes(k))h[k]=v;});
