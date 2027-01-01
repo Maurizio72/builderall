@@ -1,12 +1,12 @@
 # N-23 · offerta del momento nel carrello · COSTRUTTORE 4
 ## 1/1/2027 · collegata al contratto YouFive, sopra wk341
-- Base: `wk341t` / `wk341` / `wk337p` del COSTRUTTORE UNICO (quelli online sul sito vero dalle 10:20). File: `wk/wk341t-n23.js` e7803e0f297f, `wk/wk337p-n23.js` 46f7191d25de; `wk/wk341-n23.js` cbc99dfdd098 è per il sito vero, NON pubblicato, funzione chiusa nel codice (`PD_LIVE=false`).
+- Base: `wk341t` / `wk341` e `wk342p` (I-51) del COSTRUTTORE UNICO. File: `wk/wk341t-n23.js` e7803e0f297f, `wk/wk342p-n23.js` 5cb875de25ae; `wk/wk341-n23.js` cbc99dfdd098 è per il sito vero, NON pubblicato, funzione chiusa nel codice (`PD_LIVE=false`).
 - Se YouFive manda `offer` in `site-menu` ({day,left,items:[{itemId,points}]}) valgono il suo prodotto, i suoi punti e i suoi posti. Oggi non lo manda: resta la scelta fatta qui.
 - **Il posto si prenota prima di scrivere l'ordine**, con `/site-offer` `hold` / `release`, come già si fa per i punti usati con `/site-points`. Motivo: il sito scrive l'ordine e solo dopo lo manda a YouFive, quindi un 409 in `site-order` arriverebbe a ordine già confermato al cliente. `site-order` non cambia: YouFive riconosce la prenotazione dal riferimento `s-<id>`.
   - domanda: `{"action":"hold","orderRef":"s-<id>","itemId","points","items":[{"itemId","quantity"}],"phone","email"?,"test"?}` → 200 `{"held":<points>}` oppure 409 `OFFER_UNAVAILABLE`, sempre lo stesso motivo.
   - `{"action":"release","orderRef"}` se l'ordine non parte. Nessuna risposta = nessuna promessa.
 - Dopo un rifiuto l'offerta non si ripropone in quella visita. Con YouFive la ricevuta non dice «sono arrivati»: lo dirà solo quando YouFive lo dice.
-- Prove in locale, YouFive finto: five 9/9, n23 17/17, vero 1/1, ordina 6/6, n21 15/15, n22 9/9, n24 10/10, interruttori 4/4, banda punti 3/3, n49 4/4.
+- Prove in locale, YouFive finto: five 9/9, n23 17/17, vero 1/1, ordina 6/6, n21 15/15, n22 9/9, i51 11/11 (sostituisce n24: senza consenso la sua prova 8 ora è rossa per scelta), interruttori 4/4, banda punti 3/3, n49 4/4.
 
 ## 31/12/2026 · N-23 · offerta del momento nel carrello · COSTRUTTORE 4, 31/12/2026
 Regole: `docs/SPEC_PUNTI_IN_PIU.md`. Base: `wk338t` / `wk338` / `wk337p` del COSTRUTTORE UNICO.
