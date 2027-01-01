@@ -27,7 +27,7 @@ Serve Node 22 e un Chrome (oppure `npx playwright install chromium`). `python3` 
 
 ## Ultimo giro (1/1/2027, 19:25–20:25, copia scaricata da zero, commit b1f060e)
 83 file: 66 provati, 17 saltati. **447 verdi, 6 rosse**, tutte di un file solo.
-- Rosse: `n30e/prove/n47` (6 su 7). Ordina «per le 18:00 di oggi» con l'orologio vero e il giro era di sera: le 18:00 erano passate e il sito offriva giustamente domani. Ora il file ha `prima: 16:30` in `prove.json` e la sera si salta da solo (`LOSTESSO=1` lo forza). **Da rilanciare di giorno: in questo giro non è provato.**
+- Rosse: `n30e/prove/n47` (6 su 7). Ordina «per le 18:00 di oggi» con l'orologio vero e il giro era di sera: le 18:00 erano passate e il sito offriva giustamente domani. **Chiuso la sera stessa (I-36-c): 7 verdi su 7.** In `prove.json` ora c'è `alle: 13:00`: l'orologio della prova, del programma del sito e del browser segna sempre le 13 di oggi, quindi gira a qualunque ora e non si salta mai.
 - Saltate perché serve YouFive vero (11): `codici`, `n05five`, `n06` (2), `n15`, `n21`, `n30`, `n41`, `n31/n31`, `n32/percorso`, `vendita`.
 - Saltate perché non si possono rifare (6): `n10`, `n13/n13`, `n20`, `wk/n35`, `facce_c` (finto YouFive mai salvato) e `prove/consenso` (superata).
 - Dopo il giro è entrata `oggi/oggi.test.mjs`: 5 verdi, lanciata da sola.

@@ -11,7 +11,7 @@ const HWs=(...a)=>({closed:!a.length,shifts:a.map(x=>({open:x.slice(0,5),close:x
 export async function start({variant=process.env.VARIANT||'base',port=0,secret='chiave-finta-solo-locale-0000000000000000000000',passUrl='https://youfive.stub.invalid/api/public/site-pass',extra={},host='https://rossopizzeria.be',five=null,cap=false}={}){
  const calls=[],quotes=[],blocked=[],codes=[],balances=[],stub={mode:'credited',points:122,queue:[],dropNext:false,quote:'ok'};
  const bindings={...(secret?{FIVE_SITE_PASS_SECRET:secret}:{}),...(passUrl?{FIVE_PASS_URL:passUrl}:{}),...extra};
- const OPZ={modules:true,scriptPath:process.env.WK||new URL('./worker.'+variant+'.js',import.meta.url).pathname,compatibilityDate:'2026-08-01',kvNamespaces:['SITE'],d1Databases:['DB'],bindings,
+ const OPZ={modules:true,...(process.env.SPOSTA?{scriptPath:'w.mjs',script:'const Date=(D=>class extends D{constructor(...a){a.length?super(...a):super(D.now()+'+(+process.env.SPOSTA)+');}static now(){return D.now()+'+(+process.env.SPOSTA)+';}})(globalThis.Date);\n'+readFileSync(process.env.WK||new URL('./worker.'+variant+'.js',import.meta.url).pathname,'utf8')}:{scriptPath:process.env.WK||new URL('./worker.'+variant+'.js',import.meta.url).pathname}),compatibilityDate:'2026-08-01',kvNamespaces:['SITE'],d1Databases:['DB'],bindings,
   outboundService:async req=>{const u=new URL(req.url);
    if(u.hostname==='googleads.googleapis.com'&&typeof stub.gads==='function'){const r=stub.gads(JSON.parse(await req.text()).query);return r?MfResponse.json({results:r}):MfResponse.json({error:{}},{status:500});}
    if(u.hostname==='searchconsole.googleapis.com'&&stub.gsc)return MfResponse.json({rows:stub.gsc});
