@@ -16,3 +16,4 @@
 #v3cart .v3ok.dnt.j3>.v3pk .v3b{min-height:34px!important;height:34px!important;font-size:13px}
 .v3ok.dnt.j3>.v3pk input{height:36px}
 @media(orientation:landscape) and (max-height:430px){#v3cart .v3ok.dnt:has(>.v3pk)>.v3dh{padding-top:3px;padding-bottom:3px}#v3cart .v3ok.dnt:has(>.v3pk)>.v3dh p{display:none}}
+@media(max-width:345px){#v3cart .v3ok.dnt:has(>.v3pk)>.v3kl>b{display:none}#v3cart .v3ok.dnt:has(>.v3pk) .v3nvb{margin-top:3px;padding:6px 10px}}
