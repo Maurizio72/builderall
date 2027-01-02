@@ -1,0 +1,15 @@
+/* Punti mai promessi a vuoto (2/1/2027). Prima dell'ordine nessuna scelta è già accesa: un tasto «Prendi N punti» con l'email già scritta. Dopo l'ordine, a chi non li ha presi e non ha toccato «Senza», una banda con lo stesso tasto, per sette giorni. «Senza» vale per quell'ordine e non si salva. */
+var PKT=@@T@@,PKE='',PKB=0,PKX='',PKC=null;
+function pkT(){return PKT[L()]||PKT.fr;}
+function pkQ(){var q=RWQ;if(!q||!q.ok)return null;var up=upOn(),k=up?Math.max(0,1-up/Math.round(totals().sub*100)):1,p=Math.floor(q.points*k+1e-6);return p>0?{p:p,e:Math.floor(q.eur*100*k+1e-6)/100}:null;}
+function pkMe(){return !!(meIn()&&ME.member);}
+function pkOn(s){return !!(LAST&&LAST.cl&&!TAV&&!TM&&s!=='refused'&&s!=='cancelled'&&nvS(s)!=='wait'&&Date.now()-LAST.ts<6048e5);}
+function pkBand(s){if(!pkOn(s))return '';var t=pkT(),c=LAST.cl;return '<div class="v3pk" role="group"><span><b>⭐ '+esc(t.w.replace('{p}',rtN(c.p)).replace('{e}',eur(c.e)+' €'))+'</b>'+(PKX?'<small role="alert">'+esc(PKX)+'</small>':'')+'</span>'+(c.m?'':'<input id="v3pke" type="email" inputmode="email" autocomplete="email" aria-label="'+esc(t.m)+'" placeholder="'+esc(t.m)+'" value="'+esc(PKE)+'">')+'<button type="button" class="v3b" id="v3pkb"'+(PKB?' disabled':'')+'>'+(PKB?'…':esc(t.g))+'</button></div>';}
+function pkTake(){var o=LAST,t=pkT(),e=PKE.trim();if(!o||!o.cl||PKB)return;if(!o.cl.m&&!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(e)){PKX=t.x;renderDone();var i=$3('v3pke');if(i)i.focus();return;}PKB=1;PKX='';vib(10);renderDone();var fine=function(){PKB=0;if(LAST===o&&CS==='done')renderDone();};
+ fetch('/api/order/points',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:o.id,k:o.k,email:o.cl.m?undefined:e})}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok){o.pts=o.cl.e;o.pn=o.cl.p;o.aut=false;o.cl=null;if(j.pe)o.pe=j.pe;PKE='';lastSave();vib([20,40,20]);if(LAST===o)stPoll();}else if(j&&(j.reason==='late'||j.reason==='no')){o.cl=null;lastSave();}else{PKX=j&&j.reason==='email'?t.x:t.r;if(j&&j.reason==='email')o.cl.m=0;}fine();}).catch(function(){PKX=t.r;fine();});}
+/* Il tasto verde nella riga dei punti del riepilogo: con l'email scritta basta un tocco; senza, si apre il campo lì sotto. */
+function pkPick(){var f=window.__form||{};vib(10);if(f.email){PTS=PTC=true;JN=AUT=NOP=false;RWV='';rwPaint();return;}RWV='p';if(typeof QO!=='undefined')QO='r';rwPaint();var i=$3('v3rwe');if(i)i.focus();}
+window.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('[data-pkn]')){e.preventDefault();e.stopPropagation();pkPick();}else if(t.closest('#v3pkb')){e.preventDefault();e.stopPropagation();pkTake();}},true);
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='v3pke')PKE=e.target.value;},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='v3pke'){e.preventDefault();pkTake();}},true);
+document.addEventListener('focusin',function(e){if(e.target&&e.target.id==='v3pke')setTimeout(function(){var i=$3('v3pke');if(i)i.scrollIntoView({block:'center'});},300);});
