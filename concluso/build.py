@@ -36,10 +36,12 @@ for k,l in (('OFFICE_JS','it'),('OFFICE_JS_FR','fr')):
     i=m.index("'<p>📝 '+esc(r.note)+'</p>':'')+(ROLE==='admin'&&!old&&r.code?");j=m.index("+'</div>';",i);m=m[:i]+"'<p>📝 '+esc(r.note)+'</p>':'')+(old?'':kfFin(r,''))"+m[j:]
     z("function kxPaint(){","const KF_T="+json.dumps(T[l],ensure_ascii=False)+";\n"+R('office.js')+"function kxPaint(){")
     # in cima alla Cassa, mai dentro i passi di una chiusura
-    z(" if(KX.his&&adm){const days="," if(adm&&!KX.his&&!(KX.v==='c'&&st<9))h+=kfTop();\n if(KX.his&&adm){if(KX.tg){const x=kfFind(KX.tg);if(x)KX.od=x.day;}const days=")
+    z(" if(KX.his&&adm){const days="," if(adm&&!KX.his&&!KX.cm&&!(KX.v==='c'&&st<9))h+=kfTop();\n if(KX.his&&adm){if(KX.tg){const x=kfFind(KX.tg);if(x)KX.od=x.day;}const days=")
     z("'</small></div>';h+=days.length?days.map(d=>{","'</small></div>';h+=kfMon()+(KF.err?'<small class=\"of-nt\" role=\"alert\">'+KF.err+'</small>':'');h+=days.length?days.map(d=>{const c=kfDay(d),on=KX.od===d,w=D.rows.find(x=>x.day===d),top='<button type=\"button\" class=\"kf-t\" data-kb=\"kfd\" data-d=\"'+d+'\" aria-expanded=\"'+on+'\">'+(c?kfDot(c):'')+'<span><b>'+kxDt(d)+'</b>'+(w&&w.code?' · '+w.code:'')+'</span><em>'+(w?kxE(w.dr-w.fl+w.pos+kxPd(w)):'')+' '+(on?'⌃':'⌄')+'</em></button>';if(!on)return top;")
     z("return '<div class=\"kx-d\"><b>'+kxDt(d)+'</b>'+","return top+'<div class=\"kx-d\">'+")
     z("+(koD(x)||koMix(x)?koCut(x.left,x):'')).join('')","+(koD(x)||koMix(x)?koCut(x.left,x):'')+(i===o.length-1?kfFin(x,KT.op):'')).join('')")
+    z("KX.st=0;KX.ro=0;KX.cm=1;KX.v='u';kxKeep();dvib(20);kxPaint();","KX.st=0;KX.ro=0;KX.cm=1;KX.v='u';kxKeep();dvib(20);kxPaint();kfPull();")
+    z("KX.re=0;KX.v='u';KX.st=9;dvib(20);kxPaint();","KX.re=0;KX.v='u';KX.st=9;dvib(20);kxPaint();kfPull();")
     i=m.index("return top+'<div class=\"kx-d\">'");j=m.index('o.map(x=>',i);m=m[:j]+'o.map((x,i)=>'+m[j+len('o.map(x=>'):]
     for w in ('kxNews','kxNwV','DKS.cz','kx_ap','kxNw'):assert w not in m,(k,w)
     s=s[:p]+'const '+k+'='+json.dumps(m,ensure_ascii=False)+';'+s[q:]

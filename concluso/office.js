@@ -24,3 +24,5 @@ async function kfGo(k,b){const id=b.dataset.id;KF.err='';
   const x=kfFind(id);if(x)x.fin=r.fin;if(r.mon)KX.d.mon=r.mon;KF.op='';KF.q=0;KF.w='';dvib(20);kxPaint();}}
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.kf){KF.w=e.target.value;document.querySelectorAll('.kf-s button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===KF.w));}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.kf)e.target.blur();});
+/* Dopo un'apertura o una chiusura il titolare rilegge subito i fatti: la scheda compare senza ricaricare. Chi sta scrivendo non viene interrotto. */
+async function kfPull(){if(ROLE!=='admin')return;const r=await api0('cassa',{});if(!r.ok||!KX.d||TAB!=='cassa')return;KX.d.rows=r.rows;KX.d.opens=r.opens;KX.d.mon=r.mon;const a=document.activeElement;if(!KX.busy&&!(a&&a.closest&&a.closest('#cassa')&&a.matches('input,textarea')))kxPaint();}
